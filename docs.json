@@ -4982,6 +4982,286 @@
     {
       "source": "/zh/general/account-and-billing/active-sessions-1",
       "destination": "/zh/general/account-and-billing/active-sessions"
+    },
+    {
+      "source": "/overview-1",
+      "destination": "/gologin-android-overview"
+    },
+    {
+      "source": "/de/overview-1",
+      "destination": "/de/gologin-android-overview"
+    },
+    {
+      "source": "/es/overview-1",
+      "destination": "/es/gologin-android-overview"
+    },
+    {
+      "source": "/fr/overview-1",
+      "destination": "/fr/gologin-android-overview"
+    },
+    {
+      "source": "/ja/overview-1",
+      "destination": "/ja/gologin-android-overview"
+    },
+    {
+      "source": "/pl/overview-1",
+      "destination": "/pl/gologin-android-overview"
+    },
+    {
+      "source": "/pt/overview-1",
+      "destination": "/pt/gologin-android-overview"
+    },
+    {
+      "source": "/ru/overview-1",
+      "destination": "/ru/gologin-android-overview"
+    },
+    {
+      "source": "/vi/overview-1",
+      "destination": "/vi/gologin-android-overview"
+    },
+    {
+      "source": "/zh/overview-1",
+      "destination": "/zh/gologin-android-overview"
+    },
+    {
+      "source": "/getting-started/setup/untitled-page",
+      "destination": "/getting-started/setup/creating-gologin-account"
+    },
+    {
+      "source": "/de/getting-started/setup/untitled-page",
+      "destination": "/de/getting-started/setup/creating-gologin-account"
+    },
+    {
+      "source": "/es/getting-started/setup/untitled-page",
+      "destination": "/es/getting-started/setup/creating-gologin-account"
+    },
+    {
+      "source": "/fr/getting-started/setup/untitled-page",
+      "destination": "/fr/getting-started/setup/creating-gologin-account"
+    },
+    {
+      "source": "/ja/getting-started/setup/untitled-page",
+      "destination": "/ja/getting-started/setup/creating-gologin-account"
+    },
+    {
+      "source": "/pl/getting-started/setup/untitled-page",
+      "destination": "/pl/getting-started/setup/creating-gologin-account"
+    },
+    {
+      "source": "/pt/getting-started/setup/untitled-page",
+      "destination": "/pt/getting-started/setup/creating-gologin-account"
+    },
+    {
+      "source": "/ru/getting-started/setup/untitled-page",
+      "destination": "/ru/getting-started/setup/creating-gologin-account"
+    },
+    {
+      "source": "/vi/getting-started/setup/untitled-page",
+      "destination": "/vi/getting-started/setup/creating-gologin-account"
+    },
+    {
+      "source": "/zh/getting-started/setup/untitled-page",
+      "destination": "/zh/getting-started/setup/creating-gologin-account"
+    },
+    {
+      "source": "/browser-profiles/profile-features/browser-cookies/untitled-page",
+      "destination": "/browser-profiles/profile-features/cookie-bot"
+    },
+    {
+      "source": "/de/browser-profiles/profile-features/browser-cookies/untitled-page",
+      "destination": "/de/browser-profiles/profile-features/cookie-bot"
+    },
+    {
+      "source": "/es/browser-profiles/profile-features/browser-cookies/untitled-page",
+      "destination": "/es/browser-profiles/profile-features/cookie-bot"
+    },
+    {
+      "source": "/fr/browser-profiles/profile-features/browser-cookies/untitled-page",
+      "destination": "/fr/browser-profiles/profile-features/cookie-bot"
+    },
+    {
+      "source": "/ja/browser-profiles/profile-features/browser-cookies/untitled-page",
+      "destination": "/ja/browser-profiles/profile-features/cookie-bot"
+    },
+    {
+      "source": "/pl/browser-profiles/profile-features/browser-cookies/untitled-page",
+      "destination": "/pl/browser-profiles/profile-features/cookie-bot"
+    },
+    {
+      "source": "/pt/browser-profiles/profile-features/browser-cookies/untitled-page",
+      "destination": "/pt/browser-profiles/profile-features/cookie-bot"
+    },
+    {
+      "source": "/ru/browser-profiles/profile-features/browser-cookies/untitled-page",
+      "destination": "/ru/browser-profiles/profile-features/cookie-bot"
+    },
+    {
+      "source": "/vi/browser-profiles/profile-features/browser-cookies/untitled-page",
+      "destination": "/vi/browser-profiles/profile-features/cookie-bot"
+    },
+    {
+      "source": "/zh/browser-profiles/profile-features/browser-cookies/untitled-page",
+      "destination": "/zh/browser-profiles/profile-features/cookie-bot"
+    },
+    {
+      "source": "/reddit-linked-in-quora",
+      "destination": "/reddit-quora"
+    },
+    {
+      "source": "/de/reddit-linked-in-quora",
+      "destination": "/de/reddit-quora"
+    },
+    {
+      "source": "/es/reddit-linked-in-quora",
+      "destination": "/es/reddit-quora"
+    },
+    {
+      "source": "/fr/reddit-linked-in-quora",
+      "destination": "/fr/reddit-quora"
+    },
+    {
+      "source": "/ja/reddit-linked-in-quora",
+      "destination": "/ja/reddit-quora"
+    },
+    {
+      "source": "/pl/reddit-linked-in-quora",
+      "destination": "/pl/reddit-quora"
+    },
+    {
+      "source": "/pt/reddit-linked-in-quora",
+      "destination": "/pt/reddit-quora"
+    },
+    {
+      "source": "/ru/reddit-linked-in-quora",
+      "destination": "/ru/reddit-quora"
+    },
+    {
+      "source": "/vi/reddit-linked-in-quora",
+      "destination": "/vi/reddit-quora"
+    },
+    {
+      "source": "/zh/reddit-linked-in-quora",
+      "destination": "/zh/reddit-quora"
+    },
+    {
+      "source": "/browser-profiles/profile-management/untitled-page",
+      "destination": "/browser-profiles/profile-management/folders"
+    },
+    {
+      "source": "/de/browser-profiles/profile-management/untitled-page",
+      "destination": "/de/browser-profiles/profile-management/folders"
+    },
+    {
+      "source": "/es/browser-profiles/profile-management/untitled-page",
+      "destination": "/es/browser-profiles/profile-management/folders"
+    },
+    {
+      "source": "/fr/browser-profiles/profile-management/untitled-page",
+      "destination": "/fr/browser-profiles/profile-management/folders"
+    },
+    {
+      "source": "/ja/browser-profiles/profile-management/untitled-page",
+      "destination": "/ja/browser-profiles/profile-management/folders"
+    },
+    {
+      "source": "/pl/browser-profiles/profile-management/untitled-page",
+      "destination": "/pl/browser-profiles/profile-management/folders"
+    },
+    {
+      "source": "/pt/browser-profiles/profile-management/untitled-page",
+      "destination": "/pt/browser-profiles/profile-management/folders"
+    },
+    {
+      "source": "/ru/browser-profiles/profile-management/untitled-page",
+      "destination": "/ru/browser-profiles/profile-management/folders"
+    },
+    {
+      "source": "/vi/browser-profiles/profile-management/untitled-page",
+      "destination": "/vi/browser-profiles/profile-management/folders"
+    },
+    {
+      "source": "/zh/browser-profiles/profile-management/untitled-page",
+      "destination": "/zh/browser-profiles/profile-management/folders"
+    },
+    {
+      "source": "/overview-2",
+      "destination": "/gologin-web-overview"
+    },
+    {
+      "source": "/de/overview-2",
+      "destination": "/de/gologin-web-overview"
+    },
+    {
+      "source": "/es/overview-2",
+      "destination": "/es/gologin-web-overview"
+    },
+    {
+      "source": "/fr/overview-2",
+      "destination": "/fr/gologin-web-overview"
+    },
+    {
+      "source": "/ja/overview-2",
+      "destination": "/ja/gologin-web-overview"
+    },
+    {
+      "source": "/pl/overview-2",
+      "destination": "/pl/gologin-web-overview"
+    },
+    {
+      "source": "/pt/overview-2",
+      "destination": "/pt/gologin-web-overview"
+    },
+    {
+      "source": "/ru/overview-2",
+      "destination": "/ru/gologin-web-overview"
+    },
+    {
+      "source": "/vi/overview-2",
+      "destination": "/vi/gologin-web-overview"
+    },
+    {
+      "source": "/zh/overview-2",
+      "destination": "/zh/gologin-web-overview"
+    },
+    {
+      "source": "/export-and-import-overvoew",
+      "destination": "/export-and-import-overview"
+    },
+    {
+      "source": "/de/export-and-import-overvoew",
+      "destination": "/de/export-and-import-overview"
+    },
+    {
+      "source": "/es/export-and-import-overvoew",
+      "destination": "/es/export-and-import-overview"
+    },
+    {
+      "source": "/fr/export-and-import-overvoew",
+      "destination": "/fr/export-and-import-overview"
+    },
+    {
+      "source": "/ja/export-and-import-overvoew",
+      "destination": "/ja/export-and-import-overview"
+    },
+    {
+      "source": "/pl/export-and-import-overvoew",
+      "destination": "/pl/export-and-import-overview"
+    },
+    {
+      "source": "/pt/export-and-import-overvoew",
+      "destination": "/pt/export-and-import-overview"
+    },
+    {
+      "source": "/ru/export-and-import-overvoew",
+      "destination": "/ru/export-and-import-overview"
+    },
+    {
+      "source": "/vi/export-and-import-overvoew",
+      "destination": "/vi/export-and-import-overview"
+    },
+    {
+      "source": "/zh/export-and-import-overvoew",
+      "destination": "/zh/export-and-import-overview"
     }
   ]
 }
