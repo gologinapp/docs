@@ -5262,6 +5262,46 @@
     {
       "source": "/zh/export-and-import-overvoew",
       "destination": "/zh/export-and-import-overview"
+    },
+    {
+      "source": "/browser-profiles/fingerprint/what-is-a-fingerprint",
+      "destination": "/how-browser-fingerprints-work"
+    },
+    {
+      "source": "/de/browser-profiles/fingerprint/what-is-a-fingerprint",
+      "destination": "/de/how-browser-fingerprints-work"
+    },
+    {
+      "source": "/es/browser-profiles/fingerprint/what-is-a-fingerprint",
+      "destination": "/es/how-browser-fingerprints-work"
+    },
+    {
+      "source": "/fr/browser-profiles/fingerprint/what-is-a-fingerprint",
+      "destination": "/fr/how-browser-fingerprints-work"
+    },
+    {
+      "source": "/ja/browser-profiles/fingerprint/what-is-a-fingerprint",
+      "destination": "/ja/how-browser-fingerprints-work"
+    },
+    {
+      "source": "/pl/browser-profiles/fingerprint/what-is-a-fingerprint",
+      "destination": "/pl/how-browser-fingerprints-work"
+    },
+    {
+      "source": "/pt/browser-profiles/fingerprint/what-is-a-fingerprint",
+      "destination": "/pt/how-browser-fingerprints-work"
+    },
+    {
+      "source": "/ru/browser-profiles/fingerprint/what-is-a-fingerprint",
+      "destination": "/ru/how-browser-fingerprints-work"
+    },
+    {
+      "source": "/vi/browser-profiles/fingerprint/what-is-a-fingerprint",
+      "destination": "/vi/how-browser-fingerprints-work"
+    },
+    {
+      "source": "/zh/browser-profiles/fingerprint/what-is-a-fingerprint",
+      "destination": "/zh/how-browser-fingerprints-work"
     }
   ]
 }
