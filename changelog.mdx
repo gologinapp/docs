@@ -84,6 +84,304 @@ export const ChangelogBoard = () => {
 2026-10|Oct 6|App 4.22.2|desktop|Fixed|Tag creation with Enter|Confirming a new |tag| with the Enter key creates it correctly.|browser-profiles/profile-management/notes-and-tags
 2026-10|Oct 6|App 4.22.2|desktop|Fixed|Traffic package discount|The discount on |proxy traffic packages| is calculated correctly.|proxy/gologin-proxies/purchasing-gologin-proxies
 2026-10|Oct 6|App 4.22.2|desktop|Fixed|Session saved on new Free-plan profiles|New profiles on the Forever Free plan now keep their |browser session| between launches.|browser-profiles/profile-management/restore-browser-sessions
+2026-09|Sep 28|App 4.18.3|desktop|Improved|Redesigned pricing page for new users|Newly registered users see a redesigned |pricing page|.|general/account-and-billing/pricing
+2026-09|Sep 28|App 4.18.3|ai|New|AI Goless inside the main app window|The AI Assistant is now called AI Goless and opens as a page inside Gologin instead of a separate page. See |AI Goless|.|ai/ai-assistant
+2026-09|Sep 28|App 4.18.3|ai|New|AI assistant can run local profiles|The |AI assistant| can now launch and work in browser profiles that run locally on your computer.|ai/ai-assistant
+2026-09|Sep 28|App 4.18.3|desktop|Fixed|Email field when sharing profiles|You can type an email again when you |share a profile|.|general/team-collaboration/sharing-profiles
+2026-09|Sep 28|App 4.18.3|desktop|Fixed|Pricing when buying extra proxy traffic|Billing and Plans shows the correct price and currency when you |buy additional proxy traffic|.|proxy/gologin-proxies/purchasing-gologin-proxies
+2026-09|Sep 28|App 4.18.3|desktop|Fixed|Add-on payments after a subscription expired||Add-on payments| that arrive after the subscription has expired are now processed correctly.|general/account-and-billing/payment-methods
+2026-09|Sep 28|App 4.18.3|desktop|Fixed|Wrong "Trial ended" banner|Users whose paid subscription expired no longer see the |Trial ended banner|.|general/account-and-billing/pricing
+2026-09|Sep 28|App 4.18.3|desktop|Fixed|"+" icon in the Custom proxy section|The "+" icon in the |Custom proxy| section is aligned properly.|proxy/proxy-management/adding-proxies
+2026-09|Sep 28|App 4.18.3|desktop|Fixed|Errors in payments, traffic purchases and profile settings|A group of errors that affected |payment management|, proxy traffic purchases and profile settings has been fixed.|general/account-and-billing/payment-methods
+2026-09|Sep 28|Android app 2.18.151|android|New|YooKassa payments for users in Russia|The Android app now accepts payments through |YooKassa| for users in Russia.|account-and-app-settings
+2026-09|Sep 28|Android app 2.18.151|android|New|Choose the protocol for Gologin proxies|Select HTTP, HTTPS or SOCKS5 for |Gologin proxies| in the Android app.|account-and-app-settings
+2026-09|Sep 21|App 4.14.1|desktop|New|Warning when buying a plan for the workspace owner|Workspace members are warned when a |subscription purchase| would apply to the workspace owner's account and not to their own.|general/account-and-billing/pricing
+2026-09|Sep 21|App 4.14.1|desktop|New|Remove all workspace members at once|A new button removes every |workspace member| in one step.|general/team-collaboration/team-members
+2026-09|Sep 21|App 4.14.1|desktop|Fixed|Quick Fix for proxies||Quick Fix| for a proxy that stopped working does its job again.|proxy/proxy-management/adding-proxies
+2026-09|Sep 21|App 4.14.1|desktop|Fixed|Profile status with Active Session Lock|Profile status is displayed correctly when |Active Session Lock| is on.|
+2026-09|Sep 21|App 4.14.1|desktop|Fixed|Horizontal scrolling in the profiles table|The |profiles table| scrolls sideways properly.|browser-profiles/profile-management/add-more-info-columns
+2026-09|Sep 21|App 4.14.1|desktop|Fixed|Tags added by workspace members|Tags created by |workspace members| are shown in the profiles table.|general/team-collaboration/team-members
+2026-09|Sep 18|App 4.12.4|desktop|Fixed|Password reset||Reset password| works again.|general/account-and-billing/changing-your-email-and-pass
+2026-09|Sep 18|App 4.12.4|desktop|Fixed|Billing page errors on unpaid plans|Users with an unpaid plan can open the |Billing page| without errors.|general/account-and-billing/pricing
+2026-09|Sep 15|Android app 2.16.151|android|Improved|No mandatory email confirmation at sign-up|New users can start using the Android app without first |confirming their email|.|account-and-app-settings
+2026-09|Sep 15|Android app 2.16.151|android|Fixed|Language detection with a proxy|The fingerprint |language| is now detected correctly from the proxy location.|creating-and-managing-profiles
+2026-09|Sep 11|Android app 2.15.151|android|New|Onboarding for new users|New users get welcome screens that explain |how the browser works|.|gologin-android-overview
+2026-09|Sep 11|Android app 2.15.151|android|Fixed|User-Agent data in Client Hints||Client Hints| now carry the correct User-Agent parameters, which keeps the fingerprint consistent.|user-agent-on-android
+2026-09|Sep 11|Android app 2.15.151|android|Fixed|App crashes|Fixed crashes of the |Android app|.|gologin-android-overview
+2026-09|Sep 3|App 4.11.3|desktop|New|Buy several static proxies from one country|You can now purchase |static proxies| from the same country more than once.|proxy/gologin-proxies/purchasing-gologin-proxies
+2026-09|Sep 3|App 4.11.3|desktop|Fixed|Error in the profiles table and Cookies window|Fixed an application error that appeared while working with the profiles table and the |Cookies window|.|browser-profiles/profile-features/browser-cookies/cookies-import-and-export
+2026-09|Sep 3|App 4.11.3|cbrowser|Fixed|Cloud Browser updates with new Orbita versions||Cloud Browser| updates automatically again when a new Orbita version is released.|browser-profiles/profile-features/browser-cookies/run-in-cloud
+2026-09|Sep 3|App 4.11.3|desktop|Fixed|Theme kept after an app update|Your selected |app theme| is no longer reset when the application updates.|general/updating-the-gologin-app
+2026-09|Sep 3|App 4.11.3|desktop|Fixed|Profile order in bulk creation|Profiles made with |bulk creation| appear in the right order.|browser-profiles/profile-management/bulk-actions
+2026-09|Sep 3|Android app 2.14.151|android|Improved|Chromium 151|The Android browser is updated to |Chromium 151| with the latest web technologies, security and performance improvements.|gologin-android-overview
+2026-09|Sep 3|Android app 2.14.151|android|Improved|Better screen resolution fingerprint||Screen resolution| fingerprinting is more reliable and private.|creating-and-managing-profiles
+2026-09|Sep 3|Android app 2.14.151|android|New|Choose which session to keep|If a profile was used on several devices at once, a window asks whether to keep the |local or the cloud session|.|creating-and-managing-profiles
+2026-09|Sep 3|Android app 2.14.151|android|Improved|New pin icon|The |profile pin| icon has a new design.|creating-and-managing-profiles
+2026-09|Sep 3|Android app 2.14.151|android|Fixed|Profiles table UI fixes|Minor interface issues in the |profiles table| are fixed.|creating-and-managing-profiles
+2026-09|Sep 3|Android app 2.14.151|android|Fixed|Instagram rendering|Instagram pages render correctly in the |Android browser|.|gologin-android-overview
+2026-08|Aug 31|App 4.8.2|desktop|New|Tips for profile quick settings|Tooltips now explain how to use |profile quick settings|.|
+2026-08|Aug 31|App 4.8.2|desktop|Improved|Proxies page interface|The |Proxies page| and the choice of traffic type are easier to use.|proxy/proxy-management/proxy-manager/proxies-page
+2026-08|Aug 31|App 4.8.2|desktop|New|Proxies page in the desktop app|The full |Proxies page| is now available in the desktop application, not only in the web app.|proxy/proxy-management/proxy-manager/proxies-page
+2026-08|Aug 31|App 4.8.2|desktop|Improved|Updated window title bar|The desktop app has an updated |window header| on Mac and Windows.|
+2026-08|Aug 31|App 4.8.2|cloud|New|Session persistence for Cloud Android||Cloud Android| profiles now keep the browser session between launches.|cloud-android/overview
+2026-08|Aug 31|App 4.8.2|desktop|Fixed|Dark theme icons on the Proxies page|Icons on the |Proxies page| now support the dark theme.|proxy/proxy-management/proxy-manager/proxies-page
+2026-08|Aug 31|App 4.8.2|desktop|Improved|More stable PayPal subscription payments||PayPal| payments for subscriptions go through more reliably.|general/account-and-billing/payment-methods
+2026-08|Aug 31|App 4.8.2|desktop|Fixed|Column widths on Settings & Members|Columns on the |Settings & Members| page have the right width.|general/team-collaboration/team-members
+2026-08|Aug 31|App 4.8.2|desktop|Fixed|Proxy Manager position while scrolling|The |Proxy Manager| stays in place when you scroll after searching for a proxy country.|proxy/proxy-management/proxy-manager/overview
+2026-08|Aug 31|App 4.8.2|cbrowser|Fixed|Max parallel launches on Cloud Browser Usage|The |Cloud Browser Usage| page shows the correct maximum number of parallel launches.|general/account-and-billing/cloud-browser-usage
+2026-08|Aug 31|App 4.8.2|desktop|Fixed|Text on the password reset page|Corrected the text on the |password reset| page.|general/account-and-billing/changing-your-email-and-pass
+2026-08|Aug 13|Android app 2.13.148|android|New|Warning for non-Android profiles|The app warns you when you launch a profile whose |operating system| is not Android.|creating-and-managing-profiles
+2026-08|Aug 13|Android app 2.13.148|android|Fixed|Returning to the profiles table|Fixed errors that appeared when going back to the |profiles table| from a running profile.|creating-and-managing-profiles
+2026-08|Aug 13|Android app 2.13.148|android|Fixed|Visual fixes|Small visual errors in the profiles table and the |account menu| are fixed.|gologin-android-overview
+2026-08|Aug 12|App 4.4.0|desktop|New|Buy static IPs on the Proxies page||Static IP proxies| can now be purchased directly on the Proxies page.|proxy/gologin-proxies/purchasing-gologin-proxies
+2026-08|Aug 12|App 4.4.0|desktop|New|Several static IPs in one transaction|Buy multiple |static IP addresses| from one or more countries in a single purchase.|proxy/gologin-proxies/purchasing-gologin-proxies
+2026-08|Aug 12|App 4.4.0|desktop|New|See who is running a profile|The app shows the email of the user who currently |runs a profile|.|browser-profiles/profile-management/creating-and-launching-profiles
+2026-08|Aug 12|App 4.4.0|desktop|New|Screen resolution for Android profiles|Choose the |screen resolution| for profiles that use Android as the operating system.|profile-fingerprint-settings
+2026-08|Aug 12|App 4.4.0|desktop|New|macOS M5 as OS version||macOS M5| can be selected as the operating system version of a profile.|profile-fingerprint-settings
+2026-08|Aug 12|App 4.4.0|desktop|New|New Custom plans|New |Custom plans| are available.|general/account-and-billing/pricing
+2026-08|Aug 12|App 4.4.0|desktop|New|Install App button in the web app|The web app has an |Install App| button for installing Gologin on your device.|gologin-web-overview
+2026-08|Aug 12|App 4.4.0|desktop|Fixed|Profile numbering with mixed creation|New profiles are numbered correctly when standard and |Cloud Android profiles| are created at the same time.|cloud-android/using-the-phone
+2026-08|Aug 12|App 4.4.0|cbrowser|Fixed|Cloud Browser usage time on Custom plans||Cloud Browser usage time| is calculated correctly for Custom plans.|general/account-and-billing/cloud-browser-usage
+2026-08|Aug 12|App 4.4.0|desktop|Fixed|CPU kept when switching OS|The selected CPU is saved when you switch between |operating systems| during profile creation.|profile-fingerprint-settings
+2026-08|Aug 12|App 4.4.0|desktop|Fixed|Proxy search with uppercase letters|Search in the |Proxy Manager| finds proxies whose names contain uppercase letters.|proxy/proxy-management/proxy-manager/overview
+2026-08|Aug 12|App 4.4.0|desktop|Fixed|Search shared profiles by ID||Shared profiles| can be found by profile ID.|general/team-collaboration/sharing-profiles
+2026-08|Aug 7|Android app 2.12.148|android|Fixed|Geolocation handling||Geolocation| is handled more consistently with the rest of the fingerprint.|creating-and-managing-profiles
+2026-08|Aug 7|Android app 2.12.148|android|New|Workspace settings|The Android app now includes |workspace settings|.|account-and-app-settings
+2026-08|Aug 7|Android app 2.12.148|android|Improved|Refreshed Advanced profile settings|The |Advanced profile settings| are reorganized to be easier to understand.|account-and-app-settings
+2026-08|Aug 7|Android app 2.12.148|android|Improved|Interface refinements|Further small improvements to the |Android app| interface.|gologin-android-overview
+2026-08|Aug 5|App 4.3.11|desktop|New|Static IP proxies for everyone||Static IP proxies| can now be purchased by all Gologin users.|proxy/gologin-proxies/purchasing-gologin-proxies
+2026-08|Aug 5|App 4.3.11|desktop|Improved|Active Session Lock always on||Active Session Lock| is now enabled for all profiles. It prevents mistakes when several people open the same profile at the same time.|
+2026-08|Aug 5|App 4.3.11|desktop|New|Local currencies in 11 countries|Prices are shown in |local currency| in Brazil, Canada, India, Kenya, Morocco, Nigeria, Switzerland, Thailand, Turkey, the United Kingdom and Vietnam.|general/account-and-billing/pricing
+2026-08|Aug 5|App 4.3.11|cbrowser|Fixed|Buying extra Cloud Browser sessions and hours|Purchasing additional |Cloud Browser sessions and hours| works smoothly even with large values in the limit fields.|upgrading-cloud-browser-limits
+2026-07|Jul 30|Android app 2.8.148|android|New|Browser Settings section|A new |Browser Settings| section lets you hide the button that returns to the profiles table and turn off redirects to third-party apps installed on the phone.|account-and-app-settings
+2026-07|Jul 30|Android app 2.8.148|android|New|Connection status and offline handling|The app shows your |internet connection status| and handles network drops more gracefully.|gologin-android-overview
+2026-07|Jul 24|Android app 2.7.148|android|New|Local profile cache for faster launch|Profiles are cached on the device, so |profile launch| is faster.|account-and-app-settings
+2026-07|Jul 24|Android app 2.7.148|android|New|Profile cache settings|A new |Profile cache| section in settings shows storage use and lets you clear the cache.|account-and-app-settings
+2026-07|Jul 24|Android app 2.7.148|android|Improved|New app icon|The Android app has a |new icon|.|gologin-android-overview
+2026-07|Jul 24|Android app 2.7.148|android|Fixed|Platform and model in Client Hints|Platform and model values sent through |Client Hints| now match the rest of the fingerprint.|user-agent-on-android
+2026-07|Jul 24|Android app 2.7.148|android|Fixed|Crash on profile launch|Fixed a crash that happened when |launching a profile|.|creating-and-managing-profiles
+2026-07|Jul 24|Android app 2.7.148|android|Fixed|Profiles table refresh|The |profiles table| updates automatically after changes.|creating-and-managing-profiles
+2026-07|Jul 24|Android app 2.7.148|android|Fixed|Proxy type when editing a profile without proxy|Editing a profile set to "Without proxy" no longer shows |User proxy| as selected.|creating-and-managing-profiles
+2026-07|Jul 24|Android app 2.7.148|android|Fixed|Minor UI fixes|Small interface bugs in the |Android app| are fixed.|gologin-android-overview
+2026-07|Jul 17|Android app 2.6.148|android|Improved|Chromium 148|The Android browser now runs on |Chromium 148| for current web technologies, security and better speed and memory use.|gologin-android-overview
+2026-07|Jul 14|App 4.3.10|desktop|Fixed|Switching to the Forever Free plan|Paid users can switch to the |Forever Free plan| again.|general/account-and-billing/change-plan
+2026-07|Jul 10|Android app 2.5.145|android|Improved|New profiles table design|The |profiles table| has a new design with folder and settings navigation and an updated account menu.|account-and-app-settings
+2026-07|Jul 10|Android app 2.5.145|android|New|Running profile pinned to the top|The profile you are running is |pinned to the top| of the list for quick access.|creating-and-managing-profiles
+2026-07|Jul 10|Android app 2.5.145|android|New|Icons for shared profiles and notes|Profiles show icons for |sharing and notes|, which makes them easier to find.|creating-and-managing-profiles
+2026-07|Jul 10|Android app 2.5.145|android|New|Screen resolution choice|Choose the |screen resolution| for profiles with different operating systems.|creating-and-managing-profiles
+2026-07|Jul 10|Android app 2.5.145|android|New|Automatic resolution for Android profiles|New Android profiles take their |screen resolution| from your phone automatically.|creating-and-managing-profiles
+2026-07|Jul 10|Android app 2.5.145|android|New|Warning when launching without a proxy|The app warns you if a profile is |launched without a proxy|.|creating-and-managing-profiles
+2026-07|Jul 9|App 4.3.9|desktop|Improved|New Proxies page in the web app|The |Proxies page| in the web app has a new design and a faster way to top up traffic.|proxy/proxy-management/proxy-manager/proxies-page
+2026-07|Jul 9|App 4.3.9|orbita|Improved|Faster Orbita updates for subscribers|Users with an active subscription receive |Orbita updates| more reliably.|updating-your-browser-profile
+2026-07|Jul 9|App 4.3.9|desktop|New|Switch to Free after a subscription expires|When a subscription ends you can move to the |Free plan| yourself.|general/account-and-billing/change-plan
+2026-07|Jul 9|App 4.3.9|desktop|Fixed|Profile transfer from Dolphin Anty||Importing profiles| from Dolphin Anty works again.|profile-export-and-import
+2026-07|Jul 9|App 4.3.9|desktop|Fixed|Error text for isDisabled: true|Profiles with the |isDisabled: true| option now return the correct error message.|api-reference/introduction/quickstart
+2026-07|Jul 9|App 4.3.9|cloud|Fixed|Cloud Android banner frequency|The |Cloud Android| promo banner is shown less often.|cloud-android/overview
+2026-07|Jul 6|Android app 2.4.145|android|Fixed|Profiles deleted after repeating the quiz|Profiles are no longer deleted when the welcome quiz is shown again after |Google sign-in|.|account-and-app-settings
+2026-07|Jul 2|App 4.3.8|desktop|Fixed|Tax in traffic payment receipts||Receipts for proxy traffic| now include the correct tax calculation.|general/account-and-billing/invoices
+2026-07|Jul 2|App 4.3.8|orbita|Fixed|Bulk launch with a missing Orbita version||Bulk launch| works even if some profiles do not have the selected Orbita version installed.|browser-profiles/profile-management/bulk-actions
+2026-07|Jul 2|App 4.3.8|cbrowser|Fixed|Cloud Browser Usage page localization|The |Cloud Browser Usage| page is translated correctly.|general/account-and-billing/cloud-browser-usage
+2026-07|Jul 2|Android app 2.3.145|android|Fixed|Registration fixed, email verification added|Sign-up for new users works again and now includes |email verification|.|account-and-app-settings
+2026-06|Jun 30|App 4.3.7|desktop|New|MacBook Neo support|The desktop app now runs on |MacBook Neo|.|getting-started/setup/supported-platforms-installation
+2026-06|Jun 29|App 4.3.6|cbrowser|New|Buy extra Cloud Browser hours and launches|Add more hours and concurrent profile launches on the |Cloud Browser Usage| page when your plan limits are not enough.|general/account-and-billing/cloud-browser-usage
+2026-06|Jun 29|App 4.3.6|desktop|New|More screen resolution options|Profile settings offer new |screen resolution| options.|profile-fingerprint-settings
+2026-06|Jun 29|App 4.3.6|desktop|Fixed|Switching screen resolutions|Changing the |screen resolution| in profile settings now applies correctly.|profile-fingerprint-settings
+2026-06|Jun 29|App 4.3.6|desktop|Fixed|Launching profiles with Cookie Bot|Profiles start correctly when you use |Cookie Bot|.|browser-profiles/profile-features/cookie-bot
+2026-06|Jun 29|App 4.3.6|desktop|Fixed|White screen on the backup domain|The app opens normally through the backup domain when the |primary app domain| is blocked.|
+2026-06|Jun 29|App 4.3.6|desktop|Fixed|Profile counter after quick creation|The |profile counter| in the menu updates when you quickly create a profile in an empty list.|browser-profiles/profile-management/creating-and-launching-profiles
+2026-06|Jun 29|App 4.3.6|desktop|Fixed|Flag for Bermuda proxies||Bermuda proxies| show the right country flag.|proxy/gologin-proxies/purchasing-gologin-proxies
+2026-06|Jun 26|Android app 2.2.145|android|Improved|More stable profiles and session saving|Profiles in the Android app are more stable and |save the session| reliably.|creating-and-managing-profiles
+2026-06|Jun 26|Android app 2.2.145|android|Fixed|Activating the Free plan|The |Free plan| can be selected again.|account-and-app-settings
+2026-06|Jun 26|Android app 2.2.145|android|Fixed|Plan purchase from a Free account|Free accounts can |buy a plan| without being blocked.|account-and-app-settings
+2026-06|Jun 26|Android app 2.2.145|android|Fixed|Old proxy used after switching to No proxy|A profile switched to |No proxy| no longer launches with its previous proxy.|creating-and-managing-profiles
+2026-06|Jun 26|Android app 2.2.145|android|Fixed|Go to profiles button after payment|The |Go to profiles| button returns you to the app after a purchase.|account-and-app-settings
+2026-06|Jun 26|Android app 2.2.145|android|Fixed|Proxy creation on the Free plan|Fixed a bug in |proxy creation| for Free-plan users.|account-and-app-settings
+2026-06|Jun 22|App 4.3.4|desktop|Improved|More detail in the Proxy Type column|The |Proxy Type column| now explains more clearly which proxy a profile uses.|proxy/proxy-management/adding-proxies
+2026-06|Jun 22|App 4.3.4|desktop|New|Lightweight installer for macOS and Linux|A new small |installer| is available for the desktop app on macOS and Linux.|getting-started/setup/supported-platforms-installation
+2026-06|Jun 22|App 4.3.4|desktop|Fixed|Quick settings for members' profiles||Quick settings| display correctly for profiles created by workspace members.|
+2026-06|Jun 22|App 4.3.4|desktop|Fixed|Members' tags visible to the owner|The workspace owner sees |tags| created by workspace members.|browser-profiles/profile-management/notes-and-tags
+2026-06|Jun 22|App 4.3.4|cbrowser|Fixed|Cloud session ends when its profile is deleted|Deleting a profile that is running in the cloud now also stops its |cloud session|.|browser-profiles/profile-features/browser-cookies/run-in-cloud
+2026-06|Jun 22|App 4.3.4|desktop|Fixed|Profile sharing links|Creating and opening |profile sharing links| works again.|general/team-collaboration/sharing-profiles
+2026-06|Jun 22|App 4.3.4|desktop|Fixed|Text on the password reset page|The |password reset| page shows its text correctly.|general/account-and-billing/changing-your-email-and-pass
+2026-06|Jun 22|App 4.3.4|desktop|Fixed|Profile import template download|The |profile import template| downloads again.|profile-export-and-import
+2026-06|Jun 22|App 4.3.4|desktop|Fixed|Link to import documentation|The link to the |profile import documentation| opens the right page.|profile-export-and-import
+2026-06|Jun 22|App 4.3.4|desktop|Fixed|Data Center proxy icon|The |Data Center proxy| icon in the traffic purchase window is corrected.|proxy/gologin-proxies/purchasing-gologin-proxies
+2026-06|Jun 22|App 4.3.4|desktop|Fixed|Spacing and layout|Spacing of text and icons is tidied up across the |app interface|.|
+2026-06|Jun 22|App 4.3.4|desktop|Fixed|Support contact buttons||Support contact| buttons are shown correctly, including where the chat is unavailable in your location.|
+2026-06|Jun 19|Android app 2.0.148|android|Improved|Chromium 148|The Android browser core is upgraded to |Chromium 148|.|gologin-android-overview
+2026-06|Jun 19|Android app 2.0.148|android|Fixed|Free plan activation|Fixed problems with activating the |Free plan|.|account-and-app-settings
+2026-06|Jun 19|Android app 2.0.148|android|Fixed|Profile data kept when switching profiles||Profile data| is no longer lost when you switch between profiles.|creating-and-managing-profiles
+2026-06|Jun 19|Android app 2.0.148|android|Fixed|Proxy not applied|Fixed an error that could leave a |proxy| unapplied to a profile.|creating-and-managing-profiles
+2026-06|Jun 10|App 4.3.2|desktop|Fixed|Proxy assigned during proxy check|A proxy is attached to the profile even if the profile was created while the |proxy check| was still running.|proxy/proxy-management/proxy-testing-and-troubleshooting
+2026-06|Jun 10|App 4.3.2|desktop|Fixed|Full geolocation and timezone lists||Profile quick settings| load the complete lists of geolocations and timezones.|
+2026-06|Jun 10|App 4.3.2|desktop|Fixed|Drag-and-drop profile order|Reordering profiles by |drag and drop| works correctly.|browser-profiles/profile-management/profile-sorting
+2026-06|Jun 10|App 4.3.2|desktop|Fixed|Enterprise payment window|The Enterprise payment window no longer appears when a different |plan| was selected.|general/account-and-billing/pricing
+2026-06|Jun 10|App 4.3.2|desktop|Fixed|Clearer error when the app domain is blocked|Launching a profile while the |primary app domain| is blocked now shows an understandable error.|
+2026-06|Jun 10|App 4.3.2|desktop|Fixed|Notes on read-only shared profiles|The Notes field looks correct when you cannot edit a |shared profile|.|general/team-collaboration/sharing-profiles
+2026-06|Jun 10|App 4.3.2|desktop|Fixed|Cookie upload by drag and drop|Dropping cookie files into the app opens the |cookies upload| window.|browser-profiles/profile-features/browser-cookies/cookies-import-and-export
+2026-06|Jun 10|App 4.3.2|desktop|Fixed|Limits in large bulk operations||Bulk operations| on a large number of profiles apply the right limits.|browser-profiles/profile-management/bulk-actions
+2026-06|Jun 10|App 4.3.2|desktop|Fixed|Proxies added in bulk are shown|Proxies added through |bulk operations| appear on the profiles without refreshing the table.|browser-profiles/profile-management/bulk-actions
+2026-05|May 22|Android app 1.90.6|android|New|Cancel subscription and remove card|The |Billing plans| page lets you cancel the subscription and remove a saved card.|account-and-app-settings
+2026-05|May 22|Android app 1.90.6|android|New|Change your password|You can change the account password on the |Overview page|.|account-and-app-settings
+2026-05|May 22|Android app 1.90.6|android|Improved|Stability where access is restricted|The app works more reliably in regions with |blocking and unstable internet|.|gologin-android-overview
+2026-05|May 22|Android app 1.90.6|android|Improved|Faster first profile at sign-up|The first profile is created faster during |registration|.|account-and-app-settings
+2026-05|May 22|Android app 1.90.6|android|New|Profile creation progress bar|New accounts see a |progress bar| while their first profile is being created.|creating-and-managing-profiles
+2026-05|May 22|Android app 1.90.6|android|Fixed|Login to an existing account|Fixed an error when |logging in| to an existing account.|account-and-app-settings
+2026-05|May 22|Android app 1.90.6|android|Fixed|Crash with 2FA enabled|Launching profiles no longer crashes on accounts with |2FA| enabled.|account-and-app-settings
+2026-05|May 22|Android app 1.90.6|android|Fixed|Sign-up and login page UI|Interface bugs on the |registration and login pages| are fixed.|account-and-app-settings
+2026-05|May 22|Android app 1.90.6|android|Improved|Payment history and promo code form|The |Billing plans| page shows payment history more clearly and keeps the promo code form in view.|account-and-app-settings
+2026-05|May 21|App 4.2.9|ai|New|AI Assistant in the desktop app|The |AI Assistant| is now available in the desktop application for every user with an active subscription.|ai/ai-assistant
+2026-05|May 21|App 4.2.9|cloud|New|Message when no Cloud Android devices are free|If a |Cloud Android profile| cannot start because all devices are busy, the app now says so.|cloud-android/using-the-phone
+2026-05|May 21|App 4.2.9|orbita|Fixed|WebGL1 and WebGL2 values||WebGL| 1 and 2 parameters are passed to the browser and displayed correctly.|profile-fingerprint-settings
+2026-05|May 21|App 4.2.9|desktop|Fixed|Extra workspaces for invited users|Invited users no longer get several unnecessary |workspaces|.|general/team-collaboration/workspaces
+2026-05|May 21|App 4.2.9|desktop|Fixed|"Folder not found" on drag and drop|Reordering profiles by drag and drop no longer fails with a |Folder not found| error.|browser-profiles/profile-management/folders
+2026-05|May 21|App 4.2.9|desktop|Fixed|Search history window layout|Spacing in the |profile search| history window is fixed.|browser-profiles/profile-management/profile-search
+2026-05|May 21|App 4.2.9|desktop|Fixed|Run profile link|Launching a profile from a |Run profile link| works again.|browser-profiles/profile-management/creating-and-launching-profiles
+2026-05|May 14|App 4.2.8|cloud|New|Cloud Android in the desktop app||Cloud Android| is now built into the desktop application and no longer opens as an external page.|cloud-android/overview
+2026-05|May 14|App 4.2.8|orbita|Fixed|Orbita versions after a new release|The |Orbita version selector| lists versions correctly after a new Orbita release.|updating-your-browser-profile
+2026-05|May 14|App 4.2.8|orbita|Fixed|Duplicate Orbita versions|The same |Orbita version| no longer appears under both Beta Versions and Latest Stable Version.|updating-your-browser-profile
+2026-05|May 14|App 4.2.8|desktop|Fixed|Profile data duplicated in quick settings|Switching quickly between the |quick settings| of different profiles no longer copies data from one profile to another.|
+2026-05|May 14|App 4.2.8|ai|Improved|AI Assistant opens in the same tab|In the web version the |AI Assistant| opens in the tab where you were working with profiles.|ai/ai-assistant
+2026-05|May 14|App 4.2.8|cloud|Fixed|Cloud Android creation window closes|The |Cloud Android profile| creation window closes once the profile is created.|cloud-android/using-the-phone
+2026-05|May 14|App 4.2.8|desktop|Improved|No expiry date on proxy traffic payments|The expiration date is no longer shown for |proxy traffic payments|.|general/account-and-billing/payment-methods
+2026-05|May 14|App 4.2.8|desktop|Fixed|Profile sorting|Problems with applying |profile sorting| and displaying profiles are fixed.|browser-profiles/profile-management/profile-sorting
+2026-05|May 14|App 4.2.8|desktop|Fixed|Proxy Manager layout|Spacing in the |Proxy Manager| window is fixed.|proxy/proxy-management/proxy-manager/overview
+2026-05|May 14|App 4.2.8|desktop|Fixed|StartUrl for API users|The |StartUrl| parameter works correctly for profiles launched through the API.|api-reference/introduction/quickstart
+2026-05|May 14|Android app 1.90.5|android|Improved|New design for buying proxy traffic|The |Gologin Proxies| page has a new purchase design.|account-and-app-settings
+2026-05|May 14|Android app 1.90.5|android|New|Proxy traffic as a subscription|Buy Residential, Mobile and Data Center |proxy traffic| as a subscription right on the Gologin Proxies page.|account-and-app-settings
+2026-05|May 14|Android app 1.90.5|android|New|Separate traffic balance per workspace|Each |workspace| now has its own proxy traffic balance.|account-and-app-settings
+2026-05|May 14|Android app 1.90.5|android|New|Crypto payments for traffic and members|Traffic and member seats on the Pricing page can be paid with |cryptocurrency|.|account-and-app-settings
+2026-05|May 14|Android app 1.90.5|android|Fixed|Payment buttons during purchases|Button states and logic during |purchases and plan changes| are corrected.|account-and-app-settings
+2026-05|May 7|App 4.2.7|desktop|Improved|Clearer proxy connection window|The |proxy connection| window has updated explanatory text.|proxy/proxy-management/adding-proxies
+2026-05|May 7|App 4.2.7|desktop|New|AI Automation video guide|The |Automations| window now includes a video guide to AI Automation.|ai/ai-assistant
+2026-05|May 7|App 4.2.7|desktop|Fixed|Grouping per folder|Turning off |grouping| in one folder no longer turns it off in all folders.|browser-profiles/profile-management/folders
+2026-05|May 7|App 4.2.7|orbita|Fixed|maxTouchPoints matches the device|The |maxTouchPoints| parameter is passed to the browser according to your device.|
+2026-05|May 7|App 4.2.7|desktop|Fixed|Transfer of profiles removed from the workspace||Transferring a profile| that no longer belongs to the workspace but is still displayed no longer throws an error.|general/team-collaboration/how-you-can-share-access
+2026-05|May 4|App 4.2.6|ai|New|AI Assistant button in the web app|The web app menu has a button that opens the |AI Assistant| for managing profiles through a chatbot.|ai/ai-assistant
+2026-05|May 4|App 4.2.6|cloud|New|Cloud Android (beta) button in the web app|Users with an active subscription can open |Cloud Android| (beta) from the web app.|cloud-android/overview
+2026-05|May 4|App 4.2.6|desktop|Fixed|Payments credited to the right workspace|Payments are now applied to the |workspace| you selected.|general/team-collaboration/workspaces
+2026-05|May 4|App 4.2.6|desktop|Fixed|Proxy flag on shared profiles|Users who received a |shared profile| see the correct proxy flag.|general/team-collaboration/sharing-profiles
+2026-05|May 4|App 4.2.6|desktop|Fixed|Traffic accrual follows the billing cycle||Proxy traffic| is added according to your billing cycle.|proxy/gologin-proxies/purchasing-gologin-proxies
+2026-04|Apr 22|App 4.2.5|desktop|New|Download cookies for all profiles|Export |cookies| from all selected profiles at once.|browser-profiles/profile-features/browser-cookies/cookies-import-and-export
+2026-04|Apr 22|App 4.2.5|orbita|New|Run with Sync requires one Orbita version||Run with Sync| will not start profiles that use different Orbita versions, which prevents sync errors.|browser-profiles/profile-features/run-with-sync
+2026-04|Apr 22|App 4.2.5|desktop|New|Quick fix for a failing third-party proxy|When your own proxy stops working, a button in the popup offers a |quick proxy fix|.|proxy/proxy-management/adding-proxies
+2026-04|Apr 22|App 4.2.5|desktop|New|Feedback on Gologin proxy errors|You can send feedback straight from the app when a |Gologin proxy| returns an error.|proxy/gologin-proxies/purchasing-gologin-proxies
+2026-04|Apr 22|App 4.2.5|desktop|New|Choose the protocol for Gologin proxies|Select the protocol used by |Gologin proxies|.|proxy/gologin-proxies/purchasing-gologin-proxies
+2026-04|Apr 22|App 4.2.5|desktop|Fixed|Traffic payment with 2FA enabled|Accounts with |two-factor authentication| are redirected to the traffic payment page correctly.|general/account-and-billing/two-factor-authentication
+2026-04|Apr 22|App 4.2.5|desktop|Fixed|Tabs saved on Android-OS profiles|Profiles with Android as the OS keep their |browser tabs| for the next session.|
+2026-04|Apr 22|App 4.2.5|desktop|Fixed|Promo codes|Problems with applying |promo codes| are fixed.|general/account-and-billing/promo-codes
+2026-04|Apr 17|Android app 1.90.2|android|New|City-level Gologin proxies|Pick a specific city, not only a country, for Residential, Mobile and Data Center |Gologin proxies|.|account-and-app-settings
+2026-04|Apr 17|Android app 1.90.2|android|New|Two-factor authentication is back||Two-factor authentication| works again in the Android app.|account-and-app-settings
+2026-04|Apr 17|Android app 1.90.2|android|Fixed|Chat input on Android 15+|The message field in the |support chat| no longer breaks on Android 15 and newer.|account-and-app-settings
+2026-04|Apr 17|Android app 1.90.2|android|Fixed|Saving a Gologin proxy without a check|A |Gologin proxy| selected while editing a profile is saved even without the proxy status check.|account-and-app-settings
+2026-04|Apr 17|Android app 1.90.2|android|Fixed|Proxy selection menu closes|The |Gologin proxy| drop-down closes when you tap it again.|account-and-app-settings
+2026-04|Apr 17|Android app 1.90.2|android|Fixed|Error on vercel.com|Fixed an error that appeared when browsing |vercel.com|.|gologin-android-overview
+2026-04|Apr 15|App 4.2.4|desktop|Fixed|Delete profiles after a subscription expires|You can |delete profiles| even when your subscription has expired.|browser-profiles/profile-management/creating-and-launching-profiles
+2026-04|Apr 15|App 4.2.4|desktop|Fixed|Settings shown on shared profiles|Language, Geolocation and Timezone in the sidebar show correct values on a |shared profile|.|general/team-collaboration/sharing-profiles
+2026-04|Apr 9|Android Orbita 145.0.7632.75|android|Improved|Chromium 145|Android Orbita moves to |Chromium 145| for current web technologies, security, speed and privacy.|gologin-android-overview
+2026-04|Apr 9|App 4.2.3|desktop|New|Warning before changing the fingerprint|The app warns you before you change |fingerprint settings| of a profile.|profile-fingerprint-settings
+2026-04|Apr 9|App 4.2.3|desktop|Fixed|White screen after losing workspace access|Opening a |workspace| you were removed from no longer ends in a blank screen.|general/team-collaboration/workspaces
+2026-04|Apr 2|App 4.2.2|desktop|Fixed|"Profile has been deleted" in bulk extension add|Adding an extension through |bulk actions| to a new profile no longer fails after you deleted the previous one.|browser-profiles/profile-management/bulk-actions
+2026-04|Apr 2|App 4.2.2|desktop|Fixed|Actual traffic usage with proxy devices||Traffic usage| is shown correctly for users with connected proxy devices.|proxy/gologin-proxies/purchasing-gologin-proxies
+2026-04|Apr 2|App 4.2.2|desktop|Fixed|Endless "preparing profile"|Profiles no longer hang in the |preparing profile| status when opened.|browser-profiles/profile-management/creating-and-launching-profiles
+2026-04|Apr 2|App 4.2.2|desktop|Fixed|"Couldn't prepare your profile"|Fixed the |Couldn't prepare your profile| error on launch.|browser-profiles/profile-management/creating-and-launching-profiles
+2026-04|Apr 2|App 4.2.2|desktop|Fixed|Start URL|Problems with the |Start URL| are fixed.|browser-profiles/profile-management/creating-and-launching-profiles
+2026-04|Apr 2|App 4.2.2|desktop|Fixed|Traffic window after re-login|The |traffic window| no longer pops up incorrectly after you sign in again.|proxy/gologin-proxies/purchasing-gologin-proxies
+2026-03|Mar 26|App 4.2.1|desktop|Fixed|Android app button alignment|The button that opens the |Gologin Android app| from the web version on Android devices is aligned correctly.|
+2026-03|Mar 25|App 4.2.0|desktop|Improved|New app menu design|The |application menu| has a new design.|
+2026-03|Mar 25|App 4.2.0|desktop|Improved|Grouped columns in table settings|The |profile table settings| window now groups columns by category, so the one you need is faster to find.|browser-profiles/profile-management/add-more-info-columns
+2026-03|Mar 25|App 4.2.0|cbrowser|New|Cloud Browser Usage page|User settings include a new |Cloud Browser Usage| page with analytics on cloud profile launch limits.|general/account-and-billing/cloud-browser-usage
+2026-03|Mar 25|App 4.2.0|desktop|New|Open the Android app from the web version|On Android devices the web version shows a button that opens the |Gologin Android app|.|gologin-web-overview
+2026-03|Mar 25|App 4.2.0|desktop|Fixed|Cookies from a cancelled profile creation||Cookies| entered in a cancelled profile creation no longer carry over to the next new profile.|browser-profiles/profile-features/browser-cookies/cookies-import-and-export
+2026-03|Mar 25|App 4.2.0|desktop|Fixed|Settings menu after mass profile creation|The profile settings menu stays available after |mass profile creation|.|browser-profiles/profile-management/bulk-actions
+2026-03|Mar 25|App 4.2.0|orbita|Improved|Safer default for Media Devices|The default value of the |Media Devices| parameter is changed to give a more secure fingerprint.|profile-fingerprint-settings
+2026-03|Mar 20|App 4.1.2|orbita|Fixed|Editing profiles with pinned bookmarks in Orbita 144|Profiles on Orbita 144 can be edited when a |bookmark| is pinned both in Bookmarks and in a folder.|orbita-browser
+2026-03|Mar 20|Android app 1.90.1|android|New|Bin for deleted profiles|Deleted profiles go to a |bin| and can be restored at any time.|creating-and-managing-profiles
+2026-03|Mar 20|Android app 1.90.1|android|Improved|Long proxy strings supported||Proxy setup| now accepts long proxy strings.|creating-and-managing-profiles
+2026-03|Mar 20|Android app 1.90.1|android|New|Proxy speed test and protocol choice|You can run a |proxy speed test| and choose the proxy protocol.|creating-and-managing-profiles
+2026-03|Mar 20|Android app 1.90.1|android|Improved|Clearer email confirmation|The |email confirmation| flow is easier to follow.|account-and-app-settings
+2026-03|Mar 19|App 4.1.1|desktop|New|Information page for unexpected errors|When the app hits a non-standard error it now shows an |information page| instead of failing silently.|
+2026-03|Mar 19|App 4.1.1|desktop|Fixed|Proxy name with proxy devices|The correct proxy name is shown when you use |proxy devices|.|proxy-devices-overview
+2026-03|Mar 19|App 4.1.1|desktop|Fixed|Proxy check with proxy devices|The |proxy check| works for proxy devices.|proxy/proxy-management/proxy-testing-and-troubleshooting
+2026-03|Mar 19|App 4.1.1|orbita|Fixed|Fonts when launching a profile|Fixed a problem with |fonts| being passed to the browser on profile launch.|profile-fingerprint-settings
+2026-03|Mar 19|App 4.1.1|desktop|Fixed|"Your Proxy" form cleared|The |Your Proxy| form is emptied after a profile is created, so old values do not reappear.|proxy/proxy-management/adding-proxies
+2026-03|Mar 19|App 4.1.1|desktop|Fixed|Endless loader on available proxy data|The |Available proxy data| section no longer shows a spinner forever.|proxy/proxy-management/adding-proxies
+2026-03|Mar 16|Android app 1.90.0|android|Improved|Updated app design|The Android app has a cleaner, more modern |interface| with the same familiar layout.|account-and-app-settings
+2026-03|Mar 16|Android app 1.90.0|android|New|Traffic and members inside the subscription||Proxy traffic and member seats| can be bought as part of the subscription.|account-and-app-settings
+2026-03|Mar 16|Android app 1.90.0|android|New|Onboarding quiz|A short |onboarding quiz| helps new users get started and discover what the app can do.|gologin-android-overview
+2026-03|Mar 16|Android app 1.90.0|android|Improved|Performance and stability|The |Android app| runs faster and more reliably.|gologin-android-overview
+2026-03|Mar 6|Android app 1.80.3|android|Fixed|Crash when switching folders|Switching between |folders| no longer crashes the app.|creating-and-managing-profiles
+2026-03|Mar 6|Android app 1.80.3|android|Fixed|Launching profiles created on desktop|Profiles created in the desktop version now |launch on Android|.|creating-and-managing-profiles
+2026-03|Mar 6|Android app 1.80.3|android|Fixed|First-launch hint hides itself|The hint about |launching your first profile| disappears automatically.|creating-and-managing-profiles
+2026-03|Mar 6|Android app 1.80.3|android|Improved|Simpler proxy form|The form for creating and editing a |proxy| is streamlined.|creating-and-managing-profiles
+2026-02|Feb 26|App 4.0.12|desktop|Improved|Protocol included when copying proxy data||Copying proxy data| now includes the proxy protocol.|proxy/proxy-management/adding-proxies
+2026-02|Feb 26|App 4.0.12|desktop|New|Promo code discount on the pricing page|The |Pricing Plans| page shows the discount your promo code gives.|general/account-and-billing/pricing
+2026-02|Feb 26|App 4.0.12|desktop|New|Survey on traffic pricing|The web version asks a short survey about preferred |proxy traffic pricing|.|general/account-and-billing/pricing
+2026-02|Feb 26|App 4.0.12|desktop|Fixed|Return to the app after payment|The traffic and plans |payment page| redirects back to the application.|general/account-and-billing/payment-methods
+2026-02|Feb 26|App 4.0.12|desktop|Improved|Sharper tray icon on Windows 11|The Gologin |tray icon| is clearer in light and dark themes on Windows 11.|profile-fingerprint-settings
+2026-02|Feb 26|App 4.0.12|desktop|Fixed|Pricing page opened from the API page|The |Pricing Plans| page displays correctly when opened from the API page.|general/account-and-billing/pricing
+2026-02|Feb 26|App 4.0.12|desktop|Fixed|Logout after updating on Windows|Updating to a new version on Windows no longer |signs you out|.|getting-started/setup/creating-gologin-account
+2026-02|Feb 26|App 4.0.12|desktop|Fixed|White screen on pricing refresh|Refreshing the |Pricing Plans| page no longer leaves a blank screen.|general/account-and-billing/pricing
+2026-02|Feb 26|App 4.0.12|desktop|Fixed|Profile names saved correctly||Profile names| are saved as entered.|browser-profiles/profile-management/creating-and-launching-profiles
+2026-02|Feb 26|App 4.0.12|cbrowser|Fixed|Buttons while a cloud profile is running|Refreshing the profiles table while a |cloud profile| runs from the desktop app shows the right buttons.|browser-profiles/profile-features/browser-cookies/run-in-cloud
+2026-02|Feb 26|App 4.0.12|desktop|Fixed|Editing profile data through the API|API users can |edit profile data| without an error.|browser-profiles/profile-management/editing-profiles
+2026-02|Feb 26|App 4.0.12|orbita|Fixed|WebGL settings saved||WebGL| settings of a profile are saved and displayed correctly.|profile-fingerprint-settings
+2026-02|Feb 26|Android app 1.80.2|android|New|New CPU and RAM fingerprints|Profiles can use new |CPU and RAM| fingerprint values.|creating-and-managing-profiles
+2026-02|Feb 26|Android app 1.80.2|android|New|Profile search|You can now |search profiles| in the Android app.|creating-and-managing-profiles
+2026-02|Feb 26|Android app 1.80.2|android|Fixed|Launch with SOCKS5 proxies|Profiles with custom |SOCKS5 proxies| launch again.|creating-and-managing-profiles
+2026-02|Feb 19|App 4.0.11|desktop|Improved|WebRTC moved to Advanced|The |WebRTC| option now sits in the Advanced section when you create or edit a profile.|general/account-and-billing/advanced-profile-settings
+2026-02|Feb 19|App 4.0.11|desktop|Fixed|Cookies with a past expiry date|Importing |cookies| whose expiration date has passed no longer fails.|browser-profiles/profile-features/browser-cookies/cookies-import-and-export
+2026-02|Feb 19|App 4.0.11|desktop|Fixed|Profile with empty User-Agent, Language and Platform|Creating a profile with these |fingerprint fields| left empty no longer causes an error.|profile-fingerprint-settings
+2026-02|Feb 17|App 4.0.10|desktop|New|Pix in Brazil and WeChat in China|Users in Brazil can pay with Pix and users in China with WeChat. See |payment methods|.|general/account-and-billing/payment-methods
+2026-02|Feb 17|App 4.0.10|desktop|Improved|Simpler subscription renewal||Renewing a subscription| takes fewer steps. The payment window opens with your last payment method.|general/account-and-billing/change-plan
+2026-02|Feb 17|App 4.0.10|desktop|New|Copy Proxy button in the Proxy Manager|The |Proxy Manager| has a Copy Proxy button again.|proxy/proxy-management/proxy-manager/overview
+2026-02|Feb 17|App 4.0.10|desktop|Improved|Import button waits for data|In the |profile import| window the Import button stays disabled until you enter data.|profile-export-and-import
+2026-02|Feb 17|App 4.0.10|desktop|Improved|Cookie values hidden in the Cookie Manager|The |Cookie Manager| hides the Value and Expires fields of cookies for safer viewing.|browser-profiles/profile-features/browser-cookies/cookies-import-and-export
+2026-02|Feb 17|App 4.0.10|desktop|New|Cloud Android, Android Devices and Cloud Browser in the web menu|The web version menu has buttons for |Cloud Android|, Android Devices and Cloud Browser.|cloud-android/overview
+2026-02|Feb 17|App 4.0.10|desktop|Improved|Promo code details under the field|Information about the applied |promo code| appears below the input field.|general/account-and-billing/promo-codes
+2026-02|Feb 17|App 4.0.10|desktop|Fixed|Quick Local Storage status||Quick settings| show the current Local Storage state correctly.|
+2026-02|Feb 17|App 4.0.10|orbita|Fixed|Orbita user agent update button after Skip|The button that updates the |Orbita user agent version| is shown again after you click Skip.|updating-your-browser-profile
+2026-02|Feb 17|App 4.0.10|desktop|Fixed|Unexpected proxy check on the Proxy page|The |proxy checker| no longer runs when it was not asked to.|proxy/proxy-management/proxy-testing-and-troubleshooting
+2026-02|Feb 17|App 4.0.10|desktop|Fixed|"Add New Folder" button layout|The |Add New Folder| button keeps its layout with long folder names.|browser-profiles/profile-management/folders
+2026-02|Feb 17|App 4.0.10|desktop|Fixed|Device OS default in the web version|When Device OS is set in |default profile settings|, profiles created in the web version get Linux automatically.|default-profile-settings
+2026-02|Feb 17|App 4.0.10|desktop|Fixed|New web menu fixes|Minor issues in the new |web version menu| are fixed.|gologin-web-overview
+2026-02|Feb 17|App 4.0.10|desktop|Fixed|Pasting proxies that contain ":"||Pasting a proxy| string with extra ":" characters works.|proxy/proxy-management/adding-proxies
+2026-02|Feb 17|App 4.0.10|desktop|Fixed|Profile count in the mass launch warning|The warning shown before a |mass profile launch| displays the right number of profiles.|browser-profiles/profile-management/bulk-actions
+2026-02|Feb 17|App 4.0.10|desktop|Fixed|IndexedDB option status|The status of the |IndexedDB| option is displayed correctly.|profile-fingerprint-settings
+2026-02|Feb 17|Android app 1.80.1|android|Fixed|Crash when paying for traffic by card|Buying |proxy traffic| with Pay with card no longer crashes the app.|account-and-app-settings
+2026-02|Feb 16|Android Orbita 143.0.7499.192|android|Improved|Chromium 143|Android Orbita moves to |Chromium 143| with current web technologies and security updates.|gologin-android-overview
+2026-02|Feb 16|Android Orbita 143.0.7499.192|android|New|Gemini tools for search and text|The browser includes |Gemini-based tools| for searching and working with text.|creating-and-managing-profiles
+2026-02|Feb 16|Android Orbita 143.0.7499.192|android|Improved|Speed, memory and privacy||Android Orbita| is optimized for speed, memory use and privacy.|gologin-android-overview
+2026-02|Feb 16|Android Orbita 143.0.7499.192|android|Fixed|Start URL on launch|The |Start URL| parameter is applied when a profile starts.|creating-and-managing-profiles
+2026-02|Feb 12|Android app 1.80.0|android|Fixed|Crash when deleting a folder|Deleting a |folder| no longer crashes the app.|creating-and-managing-profiles
+2026-02|Feb 12|Android app 1.80.0|android|Fixed|Create profile button in an empty folder|The button that |creates a profile| inside an empty folder works.|creating-and-managing-profiles
+2026-02|Feb 5|Android app 1.71.2|android|Fixed|Coupons||Promo codes| entered in the Android app are applied.|account-and-app-settings
+2026-02|Feb 5|Android app 1.71.2|android|Fixed|Crashes when working with profiles|Fixed crashes while working with |profiles|.|creating-and-managing-profiles
+2026-02|Feb 4|App 4.0.9|desktop|Fixed|Cloud Android, Proxy Devices and Cloud Browser restored in the web version|Access to |Cloud Android|, Proxy Devices and Cloud Browser is back in the web version.|cloud-android/overview
+2026-02|Feb 2|Android app 1.71.1|android|Fixed|Session saved when a profile stops|Fixed an error in |saving the session| when you stop a profile.|creating-and-managing-profiles
+2026-02|Feb 2|Android app 1.71.1|android|Fixed|Profile keeps running when you return to the app|Coming back to the app from the browser no longer |stops the profile|. It runs until you stop it.|creating-and-managing-profiles
+2026-01|Jan 28|App 4.0.7|desktop|Improved|Technical updates|Technical updates and improvements to the |desktop app|.|general/updating-the-gologin-app
+2026-01|Jan 23|Android app 1.70.9|android|Fixed|Cookies kept between launches||Cookies| are no longer lost after several launches of a profile.|creating-and-managing-profiles
+2026-01|Jan 21|App 4.0.6|orbita|Fixed|Extra tabs with Orbita 142|Profiles on |Orbita 142| no longer open unexpected extra tabs at launch.|orbita-browser
+2026-01|Jan 21|App 4.0.5|desktop|Improved|Technical updates|Technical updates and improvements to the |desktop app|.|general/updating-the-gologin-app
+2026-01|Jan 21|Android app 1.70.8|android|New|Indicator for non-working proxies|A red mark on the profile shows when its |proxy is not working|.|creating-and-managing-profiles
+2026-01|Jan 21|Android app 1.70.8|android|Fixed|Crashes in the app|Fixed crashes, including when |Gologin proxies| are temporarily unavailable.|account-and-app-settings
+2026-01|Jan 21|Android app 1.70.8|android|Fixed|Gologin proxy kept when editing a profile|A profile keeps its |Gologin proxy| after you edit other settings.|account-and-app-settings
+2026-01|Jan 21|Android app 1.70.8|android|Fixed|"Fill based on IP" for Timezone|The |Timezone| setting on the profile editing page offers Fill based on IP again.|creating-and-managing-profiles
+2026-01|Jan 21|Android app 1.70.8|android|Fixed|Rounding of remaining traffic|Remaining |proxy traffic| in Buy proxy is rounded correctly.|creating-and-managing-profiles
+2026-01|Jan 15|App 4.0.4|desktop|Improved|Google Services on by default||Enable Google Services| is switched on automatically for new profiles.|general/account-and-billing/advanced-profile-settings
+2026-01|Jan 15|App 4.0.4|desktop|Improved|Traffic balance replaces the Buy Proxy button|Your remaining |proxy traffic| is shown where the Buy Proxy button used to be. Click it to buy more. The app also warns you when less than 500 MB is left.|proxy/gologin-proxies/purchasing-gologin-proxies
+2026-01|Jan 15|App 4.0.4|desktop|Fixed|Session restore from Profile History|Restoring a session through the |Profile History| window works again.|browser-profiles/profile-management/restore-browser-sessions
+2026-01|Jan 15|App 4.0.4|desktop|Fixed|Platform value matches the device and OS|The |Platform| field is set according to your device and the selected operating system.|profile-fingerprint-settings
+2026-01|Jan 15|App 4.0.4|desktop|Fixed|OS selection on a slow connection|Choosing the |operating system| during profile creation works on slow internet.|profile-fingerprint-settings
+2026-01|Jan 9|Android app 1.70.7|android|Fixed|Timezone masking|The |timezone| fingerprint is masked correctly.|creating-and-managing-profiles
+2026-01|Jan 9|Android app 1.70.7|android|Fixed|Crash on Android 8|Launching a profile no longer crashes on |Android 8|.|gologin-android-overview
+2026-01|Jan 9|Android app 1.70.7|android|Fixed|View button on small screens|The |View button| displays properly on devices below 720p.|creating-and-managing-profiles
+2026-01|Jan 6|Android app 1.70.6|android|New|View button for active profiles|A new |View button| takes you straight to the running Orbita browser.|creating-and-managing-profiles
+2026-01|Jan 6|Android app 1.70.6|android|Improved|More reliable profile sessions|The proxy is delivered to the browser reliably on every start, and each profile keeps its own |search history|.|creating-and-managing-profiles
+2026-01|Jan 6|Android app 1.70.6|android|Fixed|WebGL masking|Fixed issues with |WebGL| fingerprint masking.|creating-and-managing-profiles
+2026-01|Jan 6|Android app 1.70.6|android|Fixed|Starting a second profile|Launching another profile closes the |current one| first and then starts the selected profile.|creating-and-managing-profiles
+2026-01|Jan 6|Android app 1.70.6|android|Fixed|Editing a profile with a Gologin proxy|Profiles with a |Gologin proxy| can be edited without errors.|account-and-app-settings
 `;
   const DATA = RAW.trim().split('\n').map((l) => l.split('|'));
   const MONTHS = [['2026-01', 'January 2026', 'Jan'], ['2026-02', 'February 2026', 'Feb'], ['2026-03', 'March 2026', 'Mar'], ['2026-04', 'April 2026', 'Apr'], ['2026-05', 'May 2026', 'May'], ['2026-06', 'June 2026', 'Jun'], ['2026-07', 'July 2026', 'Jul'], ['2026-08', 'August 2026', 'Aug'], ['2026-09', 'September 2026', 'Sep'], ['2026-10', 'October 2026', 'Oct'], ['2026-11', 'November 2026', 'Nov'], ['2026-12', 'December 2026', 'Dec']];
