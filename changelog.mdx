@@ -395,15 +395,22 @@ export const ChangelogBoard = () => {
   };
   const TYPES = ['New', 'Improved', 'Fixed'];
   const [prod, setProd] = useState('all');
-  const [month, setMonth] = useState('2026-12');
+  const [view, setView] = useState({ l: 0, w: 100 });
   const scroller = useRef(null);
   const cols = useRef({});
+  const sync = () => {
+    const el = scroller.current;
+    if (!el || !el.scrollWidth) return;
+    setView({ l: (el.scrollLeft / el.scrollWidth) * 100, w: Math.min(100, (el.clientWidth / el.scrollWidth) * 100) });
+  };
   useEffect(() => {
     const el = scroller.current;
     if (el) el.scrollLeft = el.scrollWidth;
+    sync();
+    window.addEventListener('resize', sync);
+    return () => window.removeEventListener('resize', sync);
   }, []);
   const go = (id) => {
-    setMonth(id);
     const el = scroller.current;
     const c = cols.current[id];
     if (el && c) el.scrollTo({ left: c.offsetLeft - (el.clientWidth - c.clientWidth) / 2, behavior: 'smooth' });
@@ -437,14 +444,14 @@ export const ChangelogBoard = () => {
         {chip('all', 'All products', '#6B7280')}
         {Object.keys(PRODUCTS).map((k) => chip(k, PRODUCTS[k][0], PRODUCTS[k][1]))}
       </div>
-      <div ref={scroller} style={{ position: 'relative', display: 'flex', alignItems: 'flex-start', gap: 16, overflowX: 'auto', paddingBottom: 12, scrollbarWidth: 'thin' }}>
-        {MONTHS.map(([id, name]) => {
+      <div ref={scroller} onScroll={sync} style={{ position: 'relative', display: 'flex', alignItems: 'flex-start', gap: 16, overflowX: 'auto', paddingBottom: 12, scrollbarWidth: 'thin' }}>
+        {useMemo(() => MONTHS.map(([id, name]) => {
           const items = DATA.filter((e) => e[0] === id && (prod === 'all' || e[3] === prod));
           return (
             <section
               key={id}
               ref={(el) => { cols.current[id] = el; }}
-              style={{ flex: '0 0 min(380px, 88%)', display: 'flex', flexDirection: 'column', maxHeight: 640, borderRadius: 14, background: 'rgba(127,127,127,.06)', border: id === month ? '1px solid #16A34A' : line }}
+              style={{ flex: '0 0 min(380px, 88%)', display: 'flex', flexDirection: 'column', maxHeight: 640, borderRadius: 14, background: 'rgba(127,127,127,.06)', border: line }}
             >
               <div style={{ padding: '16px 18px 12px', borderBottom: line }}>
                 <div style={{ fontSize: 18, fontWeight: 700 }}>{name}</div>
@@ -457,7 +464,7 @@ export const ChangelogBoard = () => {
                   if (!group.length) return null;
                   return (
                     <div key={type}>
-                      <div style={{ margin: '16px 0 0', fontSize: 12, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', opacity: 0.6 }}>{type}</div>
+                      <div className='text-primary dark:text-primary-light' style={{ margin: '16px 0 0', fontSize: 12, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase' }}>{type}</div>
                       {group.map((e, i) => {
                         const color = PRODUCTS[e[3]][1];
                         return (
@@ -482,18 +489,21 @@ export const ChangelogBoard = () => {
               </div>
             </section>
           );
-        })}
+        }), [prod])}
       </div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', gap: 4, borderTop: '2px solid rgba(127,127,127,.3)', margin: '14px 6px 0' }}>
-        {MONTHS.map(([id, name, short]) => {
-          const on = id === month;
-          return (
-            <button key={id} type='button' aria-pressed={on} aria-label={name} onClick={() => go(id)} style={{ position: 'relative', minHeight: 40, padding: '14px 4px 0', background: 'none', border: 'none', font: 'inherit', fontSize: 13, cursor: 'pointer', color: on ? '#16A34A' : 'inherit', fontWeight: on ? 700 : 400, opacity: on ? 1 : 0.7 }}>
-              <span aria-hidden='true' style={{ position: 'absolute', top: -7, left: '50%', marginLeft: -6, width: 12, height: 12, borderRadius: '50%', background: on ? '#16A34A' : 'rgba(127,127,127,.6)' }} />
-              {short}
-            </button>
-          );
-        })}
+      <div style={{ position: 'relative', margin: '16px 0 0', paddingTop: 4 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(' + MONTHS.length + ', minmax(0, 1fr))', borderTop: '2px solid rgba(127,127,127,.3)' }}>
+          {MONTHS.map(([id, name, short], i) => {
+            const mid = ((i + 0.5) / MONTHS.length) * 100;
+            const on = mid >= view.l && mid <= view.l + view.w;
+            return (
+              <button key={id} type='button' aria-label={name} onClick={() => go(id)} className={on ? 'text-primary dark:text-primary-light' : ''} style={{ minHeight: 40, padding: '10px 0 0', background: 'none', border: 'none', font: 'inherit', fontSize: 13, cursor: 'pointer', color: on ? undefined : 'inherit', fontWeight: on ? 700 : 400, opacity: on ? 1 : 0.7 }}>
+                {short}
+              </button>
+            );
+          })}
+        </div>
+        <div aria-hidden='true' style={{ position: 'absolute', top: 0, bottom: 0, left: view.l + '%', width: view.w + '%', boxSizing: 'border-box', border: '2px solid #16A34A', borderRadius: 8, background: 'rgba(22,163,74,.12)', pointerEvents: 'none' }} />
       </div>
     </div>
   );
