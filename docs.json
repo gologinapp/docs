@@ -17,6 +17,10 @@
       {
         "label": "Download",
         "href": "https://gologin.com/download"
+      },
+      {
+        "href": "/changelog",
+        "label": "Changelog"
       }
     ]
   },
@@ -27,7 +31,7 @@
         "tabs": [
           {
             "tab": "Getting Started",
-            "groups": [
+            "pages": [
               {
                 "group": "Introduction",
                 "pages": [
@@ -44,7 +48,8 @@
                   "getting-started/setup/creating-gologin-account",
                   "getting-started/setup/first-time-checklist"
                 ]
-              }
+              },
+              "changelog"
             ]
           },
           {
