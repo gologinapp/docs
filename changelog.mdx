@@ -12,9 +12,9 @@ export const ChangelogBoard = () => {
 2026-12|Dec 7|App 4.48.30|desktop|New|Bulk launch and stop on the Free plan|Free-plan users can now start and stop several profiles at once with |bulk actions| in the profiles table.|browser-profiles/profile-management/bulk-actions
 2026-12|Dec 7|App 4.48.30|desktop|New|Browser language setting on the Free plan|Free-plan users can now change the |browser language| of a profile. This setting used to be limited to paid plans.|profile-fingerprint-settings
 2026-12|Dec 7|App 4.48.30|desktop|New|Two-factor authentication with Google sign-in|Accounts that sign in with Google can now protect the login with |two-factor authentication|.|general/account-and-billing/two-factor-authentication
-2026-12|Dec 7|App 4.48.30|cloud|Fixed|Run with Sync no longer offered for Cloud Android||Run with Sync| is not shown for Cloud Android profiles anymore. It used to appear there and opened the profiles in Orbita instead.|browser-profiles/profile-features/run-with-sync
+2026-12|Dec 7|App 4.48.30|cloud|Fixed|Run with Sync no longer offered for Cloud Android||Run with Sync| is not shown for Cloud Android profiles anymore. It used to appear there and opened the profiles in Orbita instead.|cloud-android/overview
 2026-12|Dec 7|App 4.48.30|desktop|Fixed|Proxy balance after repeated clicks on All profiles|Clicking All profiles many times in a row no longer breaks the |proxy traffic balance| display or proxy creation.|proxy/gologin-proxies/purchasing-gologin-proxies
-2026-12|Dec 7|App 4.48.30|cloud|Fixed|Proxy settings now save for Cloud Android in the web app|Changes to the |proxy settings| of a Cloud Android profile are kept when you edit the profile in the web app.|proxy/proxy-management/adding-proxies
+2026-12|Dec 7|App 4.48.30|cloud|Fixed|Proxy settings now save for Cloud Android in the web app|Changes to the |proxy settings| of a Cloud Android profile are kept when you edit the profile in the web app.|cloud-android/overview
 2026-12|Dec 7|App 4.48.30|desktop|Fixed|Duplicate wording in the annual-plan payment window|The |payment window| for annual plans no longer repeats the word "plan".|general/account-and-billing/payment-methods
 2026-12|Dec 7|App 4.48.30|desktop|Improved|SOCKS5 by default for Dedicated IP and Gologin ISP proxies|New |Dedicated IP and Gologin ISP proxies| now use SOCKS5 instead of HTTP unless you choose another protocol.|proxy/gologin-proxies/purchasing-gologin-proxies
 2026-11|Nov 24|App 4.48.20|desktop|New|Buy up to 1 TB of proxy traffic at once|A single |proxy traffic purchase| is no longer capped at 100 GB. You can buy up to 1 TB in one transaction.|proxy/gologin-proxies/purchasing-gologin-proxies
@@ -23,7 +23,7 @@ export const ChangelogBoard = () => {
 2026-11|Nov 24|App 4.48.20|desktop|New|Copy ISP proxy IDs in one click|You can now copy the ID of an |ISP proxy| straight from the app.|proxy/gologin-proxies/purchasing-gologin-proxies
 2026-11|Nov 24|App 4.48.20|desktop|New|Folders column in the profiles table|A new |Folders column| shows which folders each profile belongs to without opening the profile.|browser-profiles/profile-management/folders
 2026-11|Nov 24|App 4.48.20|orbita|Fixed|Pointer and Hover on devices without a mouse|The Pointer and Hover |fingerprint parameters| are now passed to Orbita correctly when a profile starts on a device with no physical mouse.|profile-fingerprint-settings
-2026-11|Nov 24|App 4.48.20|cloud|Fixed|Wrong banner at the Cloud Android launch limit|Reaching the |Cloud Android launch limit| no longer shows the Cloud Browser banner by mistake.|cloud-android/faq
+2026-11|Nov 24|App 4.48.20|cloud|Fixed|Wrong banner at the Cloud Android launch limit|Reaching the |Cloud Android launch limit| no longer shows the Cloud Browser banner by mistake.|cloud-android/overview
 2026-11|Nov 24|App 4.48.20|desktop|Fixed|Running-profile count after deletion|The |running profiles| counter in the app header stays correct when a running profile is deleted.|browser-profiles/profile-management/creating-and-launching-profiles
 2026-11|Nov 24|App 4.48.20|orbita|Fixed|Orbita download for new users|New users no longer get stuck while the app |downloads Orbita| for the first time.|orbita-browser
 2026-11|Nov 11|App 4.47.3|desktop|New|Custom colors for tags and statuses|Pick your own colors for |tags and statuses| so they are easier to tell apart in the profiles table.|browser-profiles/profile-management/notes-and-tags
@@ -67,7 +67,7 @@ export const ChangelogBoard = () => {
 2026-10|Oct 21|App 4.39.6|desktop|Improved|More reliable Active Session Lock||Active Session Lock| handles simultaneous use of one profile more reliably.|
 2026-10|Oct 21|App 4.39.6|desktop|Fixed|White screen after login redirect to plans|Being redirected to the |subscription plans page| after login no longer ends in an error or a blank screen.|general/account-and-billing/pricing
 2026-10|Oct 21|App 4.39.6|desktop|Fixed|Profile count on Custom plan cards|The |Custom plan| card shows the number of profiles you selected.|general/account-and-billing/pricing
-2026-10|Oct 12|App 4.27.3|cloud|Fixed|Launching and using Cloud Android profiles|Fixed problems that prevented |Cloud Android profiles| from starting and working normally.|cloud-android/using-the-phone
+2026-10|Oct 12|App 4.27.3|cloud|Fixed|Launching and using Cloud Android profiles|Fixed problems that prevented |Cloud Android profiles| from starting and working normally.|cloud-android/overview
 2026-10|Oct 12|App 4.27.3|desktop|Fixed|Profile settings popup on hover|The popup behind the "…" button in the |profiles table| behaves correctly when you hover over it and use the menu.|browser-profiles/profile-management/add-more-info-columns
 2026-10|Oct 12|App 4.26.0|cloud|Improved|Cloud Android page polish|Visual fixes and small improvements on the |Cloud Android page|.|cloud-android/overview
 2026-10|Oct 12|App 4.26.0|desktop|Improved|New style for promo banners|Promotional banners have a new look and stay closed after you |dismiss them|.|general/account-and-billing/promo-codes
@@ -231,7 +231,7 @@ export const ChangelogBoard = () => {
 2026-05|May 22|Android app 1.90.6|android|Fixed|Sign-up and login page UI|Interface bugs on the |registration and login pages| are fixed.|account-and-app-settings
 2026-05|May 22|Android app 1.90.6|android|Improved|Payment history and promo code form|The |Billing plans| page shows payment history more clearly and keeps the promo code form in view.|account-and-app-settings
 2026-05|May 21|App 4.2.9|ai|New|AI Assistant in the desktop app|The |AI Assistant| is now available in the desktop application for every user with an active subscription.|ai/ai-assistant
-2026-05|May 21|App 4.2.9|cloud|New|Message when no Cloud Android devices are free|If a |Cloud Android profile| cannot start because all devices are busy, the app now says so.|cloud-android/using-the-phone
+2026-05|May 21|App 4.2.9|cloud|New|Message when no Cloud Android devices are free|If a |Cloud Android profile| cannot start because all devices are busy, the app now says so.|cloud-android/overview
 2026-05|May 21|App 4.2.9|orbita|Fixed|WebGL1 and WebGL2 values||WebGL| 1 and 2 parameters are passed to the browser and displayed correctly.|profile-fingerprint-settings
 2026-05|May 21|App 4.2.9|desktop|Fixed|Extra workspaces for invited users|Invited users no longer get several unnecessary |workspaces|.|general/team-collaboration/workspaces
 2026-05|May 21|App 4.2.9|desktop|Fixed|"Folder not found" on drag and drop|Reordering profiles by drag and drop no longer fails with a |Folder not found| error.|browser-profiles/profile-management/folders
@@ -242,7 +242,7 @@ export const ChangelogBoard = () => {
 2026-05|May 14|App 4.2.8|orbita|Fixed|Duplicate Orbita versions|The same |Orbita version| no longer appears under both Beta Versions and Latest Stable Version.|updating-your-browser-profile
 2026-05|May 14|App 4.2.8|desktop|Fixed|Profile data duplicated in quick settings|Switching quickly between the |quick settings| of different profiles no longer copies data from one profile to another.|
 2026-05|May 14|App 4.2.8|ai|Improved|AI Assistant opens in the same tab|In the web version the |AI Assistant| opens in the tab where you were working with profiles.|ai/ai-assistant
-2026-05|May 14|App 4.2.8|cloud|Fixed|Cloud Android creation window closes|The |Cloud Android profile| creation window closes once the profile is created.|cloud-android/using-the-phone
+2026-05|May 14|App 4.2.8|cloud|Fixed|Cloud Android creation window closes|The |Cloud Android profile| creation window closes once the profile is created.|cloud-android/overview
 2026-05|May 14|App 4.2.8|desktop|Improved|No expiry date on proxy traffic payments|The expiration date is no longer shown for |proxy traffic payments|.|general/account-and-billing/payment-methods
 2026-05|May 14|App 4.2.8|desktop|Fixed|Profile sorting|Problems with applying |profile sorting| and displaying profiles are fixed.|browser-profiles/profile-management/profile-sorting
 2026-05|May 14|App 4.2.8|desktop|Fixed|Proxy Manager layout|Spacing in the |Proxy Manager| window is fixed.|proxy/proxy-management/proxy-manager/overview
