@@ -1,7 +1,7 @@
 ---
 title: "Changelog"
 description: "New features, improvements and fixes across Gologin products."
-mode: "wide"
+mode: "custom"
 hidden: true
 ---
 
@@ -429,7 +429,9 @@ export const ChangelogBoard = () => {
     );
   };
   return (
-    <div className='not-prose' style={{ width: '100%' }}>
+    <div className='not-prose' style={{ width: '100%', maxWidth: 1440, margin: '0 auto', padding: '32px 24px 48px', boxSizing: 'border-box' }}>
+      <h1 style={{ margin: '0 0 8px', fontSize: 32, fontWeight: 700, lineHeight: 1.2 }}>Changelog</h1>
+      <p style={{ margin: '0 0 20px', fontSize: 16, opacity: 0.75 }}>New features, improvements and fixes across Gologin products.</p>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, margin: '8px 0 20px' }}>
         {chip('all', 'All products', '#6B7280')}
         {Object.keys(PRODUCTS).map((k) => chip(k, PRODUCTS[k][0], PRODUCTS[k][1]))}
