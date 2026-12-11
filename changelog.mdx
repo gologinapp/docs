@@ -1,0 +1,201 @@
+---
+title: "Changelog"
+description: "New features, improvements and fixes across Gologin products."
+mode: "wide"
+hidden: true
+---
+
+Every change to Gologin products, month by month. Scroll sideways for earlier months and filter by product.
+
+<ChangelogBoard />
+
+export const ChangelogBoard = () => {
+  const RAW = `
+2026-12|Dec 7|App 4.48.30|desktop|New|Bulk launch and stop on the Free plan|Free-plan users can now start and stop several profiles at once with |bulk actions| in the profiles table.|browser-profiles/profile-management/bulk-actions
+2026-12|Dec 7|App 4.48.30|desktop|New|Browser language setting on the Free plan|Free-plan users can now change the |browser language| of a profile. This setting used to be limited to paid plans.|profile-fingerprint-settings
+2026-12|Dec 7|App 4.48.30|desktop|New|Two-factor authentication with Google sign-in|Accounts that sign in with Google can now protect the login with |two-factor authentication|.|general/account-and-billing/two-factor-authentication
+2026-12|Dec 7|App 4.48.30|cloud|Fixed|Run with Sync no longer offered for Cloud Android||Run with Sync| is not shown for Cloud Android profiles anymore. It used to appear there and opened the profiles in Orbita instead.|browser-profiles/profile-features/run-with-sync
+2026-12|Dec 7|App 4.48.30|desktop|Fixed|Proxy balance after repeated clicks on All profiles|Clicking All profiles many times in a row no longer breaks the |proxy traffic balance| display or proxy creation.|proxy/gologin-proxies/purchasing-gologin-proxies
+2026-12|Dec 7|App 4.48.30|cloud|Fixed|Proxy settings now save for Cloud Android in the web app|Changes to the |proxy settings| of a Cloud Android profile are kept when you edit the profile in the web app.|proxy/proxy-management/adding-proxies
+2026-12|Dec 7|App 4.48.30|desktop|Fixed|Duplicate wording in the annual-plan payment window|The |payment window| for annual plans no longer repeats the word "plan".|general/account-and-billing/payment-methods
+2026-12|Dec 7|App 4.48.30|desktop|Improved|SOCKS5 by default for Dedicated IP and Gologin ISP proxies|New |Dedicated IP and Gologin ISP proxies| now use SOCKS5 instead of HTTP unless you choose another protocol.|proxy/gologin-proxies/purchasing-gologin-proxies
+2026-11|Nov 24|App 4.48.20|desktop|New|Buy up to 1 TB of proxy traffic at once|A single |proxy traffic purchase| is no longer capped at 100 GB. You can buy up to 1 TB in one transaction.|proxy/gologin-proxies/purchasing-gologin-proxies
+2026-11|Nov 24|App 4.48.20|desktop|New|Sign in with an emailed link|Request a one-time |sign-in link| by email and open it from your inbox instead of typing a password.|getting-started/setup/creating-gologin-account
+2026-11|Nov 24|App 4.48.20|orbita|Improved|Better language handling with Based on IP|Orbita sets the |browser language| more accurately when the language is set to "Based on IP".|profile-fingerprint-settings
+2026-11|Nov 24|App 4.48.20|desktop|New|Copy ISP proxy IDs in one click|You can now copy the ID of an |ISP proxy| straight from the app.|proxy/gologin-proxies/purchasing-gologin-proxies
+2026-11|Nov 24|App 4.48.20|desktop|New|Folders column in the profiles table|A new |Folders column| shows which folders each profile belongs to without opening the profile.|browser-profiles/profile-management/folders
+2026-11|Nov 24|App 4.48.20|orbita|Fixed|Pointer and Hover on devices without a mouse|The Pointer and Hover |fingerprint parameters| are now passed to Orbita correctly when a profile starts on a device with no physical mouse.|profile-fingerprint-settings
+2026-11|Nov 24|App 4.48.20|cloud|Fixed|Wrong banner at the Cloud Android launch limit|Reaching the |Cloud Android launch limit| no longer shows the Cloud Browser banner by mistake.|cloud-android/faq
+2026-11|Nov 24|App 4.48.20|desktop|Fixed|Running-profile count after deletion|The |running profiles| counter in the app header stays correct when a running profile is deleted.|browser-profiles/profile-management/creating-and-launching-profiles
+2026-11|Nov 24|App 4.48.20|orbita|Fixed|Orbita download for new users|New users no longer get stuck while the app |downloads Orbita| for the first time.|orbita-browser
+2026-11|Nov 11|App 4.47.3|desktop|New|Custom colors for tags and statuses|Pick your own colors for |tags and statuses| so they are easier to tell apart in the profiles table.|browser-profiles/profile-management/notes-and-tags
+2026-11|Nov 11|App 4.47.3|cloud|New|Feedback form after the first Cloud Android session|After your first |Cloud Android| launch the app asks how it went, so problems reach the team faster.|cloud-android/overview
+2026-11|Nov 11|App 4.47.3|desktop|New|Login lockout after repeated wrong passwords|Sign-in is temporarily blocked after several failed password attempts to protect your |account security|.|getting-started/setup/creating-gologin-account
+2026-11|Nov 11|App 4.47.3|desktop|Improved|PayPal for subscriptions in more countries||PayPal| is available again for subscription payments in countries with local-currency pricing. The charge is made in USD.|general/account-and-billing/payment-methods
+2026-11|Nov 11|App 4.47.3|cbrowser|New|Quick access to the Cloud Browser Usage page|The |Cloud Browser Usage| page is now one click away. It shows detailed statistics and lets you buy extra hours and concurrent launches.|general/account-and-billing/cloud-browser-usage
+2026-11|Nov 6|App 4.43.1|desktop|Improved|Clearer paid-feature prompts on Forever Free|Forever Free users see updated prompts that explain which features come with a |paid plan|.|general/account-and-billing/pricing
+2026-11|Nov 6|App 4.43.1|desktop|Fixed|Google sign-in button appears immediately|The |Google sign-in| button on the sign-up and sign-in pages no longer takes several seconds to show up.|getting-started/setup/creating-gologin-account
+2026-11|Nov 6|App 4.43.1|cbrowser|Fixed|No duplicate Cloud Browser charges on annual renewal|Renewing an annual subscription no longer charges again for |Cloud Browser hours and launches| you had already bought.|upgrading-cloud-browser-limits
+2026-11|Nov 6|App 4.43.1|desktop|Fixed|Proxies from all countries after a purchase|The |proxy list| shows every country once you buy a traffic package or a subscription plan.|proxy/gologin-proxies/purchasing-gologin-proxies
+2026-11|Nov 4|App 4.42.9|desktop|New|Choose the protocol for custom proxies|Set the protocol yourself when you add a |custom proxy|.|proxy/proxy-management/adding-proxies
+2026-11|Nov 4|App 4.42.9|desktop|New|Notice at the Free-plan profile limit|Free-plan users now get a clear message when they reach the |profile creation limit|.|browser-profiles/profile-management/creating-and-launching-profiles
+2026-11|Nov 4|App 4.42.9|desktop|Fixed|Profile order no longer changes from the profile menu|Using the profile menu does not reorder |profiles in the table| anymore.|browser-profiles/profile-management/add-more-info-columns
+2026-11|Nov 4|App 4.42.9|desktop|Fixed|Correct discount on proxy traffic packages|The |proxy traffic purchase| window now shows the right discount percentage for each package.|proxy/gologin-proxies/purchasing-gologin-proxies
+2026-11|Nov 4|App 4.42.9|cbrowser|Fixed|Missing translations on the Cloud Browser Usage page|The |Cloud Browser Usage| page is now fully translated in the languages that had untranslated labels.|general/account-and-billing/cloud-browser-usage
+2026-10|Oct 29|App 4.42.5|cloud|Fixed|View button opens the Cloud Android window|Clicking View on a |Cloud Android profile| in the desktop app opens its window again.|cloud-android/using-the-phone
+2026-10|Oct 29|App 4.42.4|desktop|New|Focused mode for the app menu|The side menu has a new |Focused state| that keeps navigation at hand and leaves more room for the profiles table. It replaces the old hidden mode.|
+2026-10|Oct 29|App 4.42.4|ai|New|AI Assistant Accounts in the app menu|Open the |Accounts| feature of the AI Assistant directly from the app menu.|ai/connected-accounts
+2026-10|Oct 29|App 4.42.4|desktop|Improved|Safer email change||Changing your account email| now goes through additional security checks.|general/account-and-billing/changing-your-email-and-pass
+2026-10|Oct 29|App 4.42.4|orbita|Fixed|Orbita update button on older profiles|Profiles that use an older Orbita version show the |update button| again.|updating-your-browser-profile
+2026-10|Oct 29|App 4.42.4|desktop|Fixed|Endless Syncing status on unlaunched profiles|Profiles that were never launched no longer hang in the |Syncing| status.|browser-profiles/profile-management/profile-synchronization
+2026-10|Oct 29|App 4.42.4|desktop|Fixed|Stop button on profiles that are not running|The |Stop button| is shown only for profiles that are actually running.|browser-profiles/profile-management/creating-and-launching-profiles
+2026-10|Oct 29|App 4.42.4|desktop|Fixed|Quick settings after using Cloud Android quick settings|Browser profile |quick settings| work correctly after you open the quick settings of a Cloud Android profile.|
+2026-10|Oct 22|App 4.40.5|cbrowser|New|API access for Cloud Browser launches from the web app|Profiles started in the |Cloud Browser| from the web app can now be controlled through the API.|browser-profiles/profile-features/browser-cookies/run-in-cloud
+2026-10|Oct 22|App 4.40.5|desktop|Fixed|Gologin proxies keep their settings between folders|A |Gologin proxy| you set on a profile is saved when you switch between folders.|proxy/gologin-proxies/purchasing-gologin-proxies
+2026-10|Oct 22|App 4.40.5|desktop|Fixed|Correct labels for dedicated proxies||Dedicated Gologin proxies| are labelled correctly in the profiles table and during purchase.|proxy/gologin-proxies/purchasing-gologin-proxies
+2026-10|Oct 22|App 4.40.5|desktop|Fixed|Geolocation detection with proxies|The app detects the right |geolocation| for profiles that use a proxy.|profile-fingerprint-settings
+2026-10|Oct 22|App 4.40.5|cbrowser|Fixed|Trial API token on the Cloud Browser Usage page|The trial |API access token| is displayed correctly on the Cloud Browser Usage page.|api-reference/introduction/quickstart
+2026-10|Oct 22|App 4.40.5|desktop|Fixed|Windows 11 detected correctly|Profiles created for |Windows 11| now report the correct OS platform.|profile-fingerprint-settings
+2026-10|Oct 22|App 4.40.5|desktop|Fixed|Payment receipts for some countries||Payment receipts| open correctly for countries where they were broken, including Thailand, India and Morocco.|general/account-and-billing/invoices
+2026-10|Oct 22|App 4.40.5|desktop|Fixed|Disabling media loading works|The option that |turns off media loading| to save proxy traffic now takes effect in profiles.|
+2026-10|Oct 21|App 4.39.6|desktop|Improved|New sign-in and sign-up pages|The |sign-in and sign-up pages| have a new design.|getting-started/setup/creating-gologin-account
+2026-10|Oct 21|App 4.39.6|desktop|New|Payout timeframes for affiliates|The |affiliate program| page now shows when payouts are available.|general/account-and-billing/affiliate-program
+2026-10|Oct 21|App 4.39.6|desktop|New|Turn off media loading to save proxy traffic|Paid users can |disable media loading| in the browser so images and video do not use up proxy traffic.|
+2026-10|Oct 21|App 4.39.6|desktop|New|Proxy in default profile settings|Add a proxy choice to your |default profile settings| so every profile created with Quick Add gets a proxy.|default-profile-settings
+2026-10|Oct 21|App 4.39.6|desktop|New|One-click upgrade at plan limits|When you hit a limit of your plan, a window lets you |upgrade the subscription| right away.|general/account-and-billing/change-plan
+2026-10|Oct 21|App 4.39.6|desktop|Improved|Clearer currency display|Prices for plans, proxy traffic, member seats, Cloud Browser limits and invoices show the |local currency| more consistently.|general/account-and-billing/pricing
+2026-10|Oct 21|App 4.39.6|desktop|New|Restore default profile settings|A new button resets your |default profile settings| to the original values.|default-profile-settings
+2026-10|Oct 21|App 4.39.6|desktop|Fixed|Shared profiles visible to the recipient||Shared profiles| appear in the recipient's account as expected.|general/team-collaboration/sharing-profiles
+2026-10|Oct 21|App 4.39.6|desktop|Improved|More reliable Active Session Lock||Active Session Lock| handles simultaneous use of one profile more reliably.|
+2026-10|Oct 21|App 4.39.6|desktop|Fixed|White screen after login redirect to plans|Being redirected to the |subscription plans page| after login no longer ends in an error or a blank screen.|general/account-and-billing/pricing
+2026-10|Oct 21|App 4.39.6|desktop|Fixed|Profile count on Custom plan cards|The |Custom plan| card shows the number of profiles you selected.|general/account-and-billing/pricing
+2026-10|Oct 12|App 4.27.3|cloud|Fixed|Launching and using Cloud Android profiles|Fixed problems that prevented |Cloud Android profiles| from starting and working normally.|cloud-android/using-the-phone
+2026-10|Oct 12|App 4.27.3|desktop|Fixed|Profile settings popup on hover|The popup behind the "…" button in the |profiles table| behaves correctly when you hover over it and use the menu.|browser-profiles/profile-management/add-more-info-columns
+2026-10|Oct 12|App 4.26.0|cloud|Improved|Cloud Android page polish|Visual fixes and small improvements on the |Cloud Android page|.|cloud-android/overview
+2026-10|Oct 12|App 4.26.0|desktop|Improved|New style for promo banners|Promotional banners have a new look and stay closed after you |dismiss them|.|general/account-and-billing/promo-codes
+2026-10|Oct 12|App 4.26.0|desktop|Fixed|Profile transfer works again|You can |transfer profiles| to another account again.|general/team-collaboration/how-you-can-share-access
+2026-10|Oct 12|App 4.26.0|desktop|Fixed|Purchased traffic on annual plans|The amount of |proxy traffic| you bought is shown correctly on annual subscription plans.|proxy/gologin-proxies/purchasing-gologin-proxies
+2026-10|Oct 12|App 4.26.0|desktop|Fixed|Proxy traffic price at checkout|The Billing Plans page shows the right price for the |amount of proxy traffic| you select at checkout.|proxy/gologin-proxies/purchasing-gologin-proxies
+2026-10|Oct 12|App 4.26.0|desktop|Fixed|Unique codes for password reset|Each |password reset| request now gets its own verification code.|general/account-and-billing/changing-your-email-and-pass
+2026-10|Oct 12|App 4.26.0|desktop|Fixed|Correct currency for crypto payments|The right currency is shown when you pay for proxy traffic or a plan with |cryptocurrency|.|general/account-and-billing/payment-methods
+2026-10|Oct 6|App 4.22.2|desktop|New|Sign up and log in with Apple|You can now create an account and sign in with an |Apple account|.|getting-started/setup/creating-gologin-account
+2026-10|Oct 6|App 4.22.2|desktop|Fixed|Letter case kept in the Startup Page|The |Startup Page| URL keeps upper- and lower-case letters after the profile is created.|browser-profiles/profile-management/creating-and-launching-profiles
+2026-10|Oct 6|App 4.22.2|desktop|Fixed|No duplicate launches from repeated Run clicks|Clicking Run several times no longer |starts the same profile| more than once.|browser-profiles/profile-management/creating-and-launching-profiles
+2026-10|Oct 6|App 4.22.2|desktop|Fixed|Tag and Status windows after deletion|The |Tag and Status| column windows behave correctly when you delete a tag or a status.|browser-profiles/profile-management/notes-and-tags
+2026-10|Oct 6|App 4.22.2|desktop|Fixed|Remaining traffic display|The app shows the correct amount of |remaining proxy traffic|.|proxy/gologin-proxies/purchasing-gologin-proxies
+2026-10|Oct 6|App 4.22.2|desktop|Fixed|Tag creation with Enter|Confirming a new |tag| with the Enter key creates it correctly.|browser-profiles/profile-management/notes-and-tags
+2026-10|Oct 6|App 4.22.2|desktop|Fixed|Traffic package discount|The discount on |proxy traffic packages| is calculated correctly.|proxy/gologin-proxies/purchasing-gologin-proxies
+2026-10|Oct 6|App 4.22.2|desktop|Fixed|Session saved on new Free-plan profiles|New profiles on the Forever Free plan now keep their |browser session| between launches.|browser-profiles/profile-management/restore-browser-sessions
+`;
+  const DATA = RAW.trim().split('\n').map((l) => l.split('|'));
+  const MONTHS = [['2026-01', 'January 2026', 'Jan'], ['2026-02', 'February 2026', 'Feb'], ['2026-03', 'March 2026', 'Mar'], ['2026-04', 'April 2026', 'Apr'], ['2026-05', 'May 2026', 'May'], ['2026-06', 'June 2026', 'Jun'], ['2026-07', 'July 2026', 'Jul'], ['2026-08', 'August 2026', 'Aug'], ['2026-09', 'September 2026', 'Sep'], ['2026-10', 'October 2026', 'Oct'], ['2026-11', 'November 2026', 'Nov'], ['2026-12', 'December 2026', 'Dec']];
+  const PRODUCTS = {
+    desktop: ['Gologin Desktop & Web', '#16A34A'],
+    orbita: ['Orbita Browser', '#3B82F6'],
+    android: ['Gologin Android', '#D97706'],
+    cloud: ['Cloud Android', '#8B5CF6'],
+    cbrowser: ['Cloud Browser', '#EC4899'],
+    ai: ['AI Assistant', '#EF4444'],
+  };
+  const TYPES = ['New', 'Improved', 'Fixed'];
+  const [prod, setProd] = useState('all');
+  const [month, setMonth] = useState('2026-12');
+  const scroller = useRef(null);
+  const cols = useRef({});
+  useEffect(() => {
+    const el = scroller.current;
+    if (el) el.scrollLeft = el.scrollWidth;
+  }, []);
+  const go = (id) => {
+    setMonth(id);
+    const el = scroller.current;
+    const c = cols.current[id];
+    if (el && c) el.scrollTo({ left: c.offsetLeft - (el.clientWidth - c.clientWidth) / 2, behavior: 'smooth' });
+  };
+  const tint = (hex, a) => {
+    const n = parseInt(hex.slice(1), 16);
+    return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+  };
+  const line = '1px solid rgba(127,127,127,.25)';
+  const chip = (key, label, color) => {
+    const on = prod === key;
+    return (
+      <button
+        key={key}
+        type='button'
+        aria-pressed={on}
+        onClick={() => setProd(key)}
+        style={{ display: 'flex', alignItems: 'center', gap: 8, minHeight: 40, padding: '6px 14px', borderRadius: 999, font: 'inherit', fontSize: 14, fontWeight: 600, cursor: 'pointer', border: on ? '1px solid ' + color : line, background: on ? tint(color, 0.15) : 'transparent', color: on ? color : 'inherit' }}
+      >
+        <span aria-hidden='true' style={{ width: 10, height: 10, borderRadius: '50%', background: color, flex: 'none' }} />
+        {label}
+      </button>
+    );
+  };
+  return (
+    <div className='not-prose' style={{ width: '100%' }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, margin: '8px 0 20px' }}>
+        {chip('all', 'All products', '#6B7280')}
+        {Object.keys(PRODUCTS).map((k) => chip(k, PRODUCTS[k][0], PRODUCTS[k][1]))}
+      </div>
+      <div ref={scroller} style={{ position: 'relative', display: 'flex', alignItems: 'flex-start', gap: 16, overflowX: 'auto', paddingBottom: 12, scrollbarWidth: 'thin' }}>
+        {MONTHS.map(([id, name]) => {
+          const items = DATA.filter((e) => e[0] === id && (prod === 'all' || e[3] === prod));
+          return (
+            <section
+              key={id}
+              ref={(el) => { cols.current[id] = el; }}
+              style={{ flex: '0 0 min(380px, 88%)', display: 'flex', flexDirection: 'column', maxHeight: 640, borderRadius: 14, background: 'rgba(127,127,127,.06)', border: id === month ? '1px solid #16A34A' : line }}
+            >
+              <div style={{ padding: '16px 18px 12px', borderBottom: line }}>
+                <div style={{ fontSize: 18, fontWeight: 700 }}>{name}</div>
+                <div style={{ fontSize: 13, opacity: 0.65, marginTop: 2 }}>{items.length === 1 ? '1 update' : items.length + ' updates'}</div>
+              </div>
+              <div style={{ overflowY: 'auto', padding: '0 18px 12px', scrollbarWidth: 'thin' }}>
+                {items.length === 0 && <p style={{ margin: '16px 0 4px', fontSize: 14, opacity: 0.7 }}>No updates for this product this month.</p>}
+                {TYPES.map((type) => {
+                  const group = items.filter((e) => e[4] === type);
+                  if (!group.length) return null;
+                  return (
+                    <div key={type}>
+                      <div style={{ margin: '16px 0 0', fontSize: 12, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', opacity: 0.6 }}>{type}</div>
+                      {group.map((e, i) => {
+                        const color = PRODUCTS[e[3]][1];
+                        return (
+                          <div key={i} style={{ padding: '12px 0', borderBottom: line }}>
+                            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '4px 10px', fontSize: 12 }}>
+                              <span style={{ fontWeight: 600, padding: '2px 9px', borderRadius: 999, background: tint(color, 0.15), color: color }}>{PRODUCTS[e[3]][0]}</span>
+                              <span style={{ opacity: 0.65 }}>{e[1]}</span>
+                              <span style={{ opacity: 0.65 }}>{e[2]}</span>
+                            </div>
+                            <div style={{ margin: '8px 0 4px', fontSize: 16, fontWeight: 600, lineHeight: 1.35 }}>{e[5]}</div>
+                            <div style={{ fontSize: 14, lineHeight: 1.55, opacity: 0.9 }}>
+                              {e[6]}
+                              {e[9] ? <a href={'https://gologin.com/docs/' + e[9]} className='text-primary dark:text-primary-light' style={{ textDecoration: 'underline', textUnderlineOffset: 3 }}>{e[7]}</a> : e[7]}
+                              {e[8]}
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          );
+        })}
+      </div>
+      <div style={{ display: 'flex', justifyContent: 'space-between', gap: 4, borderTop: '2px solid rgba(127,127,127,.3)', margin: '14px 6px 0' }}>
+        {MONTHS.map(([id, name, short]) => {
+          const on = id === month;
+          return (
+            <button key={id} type='button' aria-pressed={on} aria-label={name} onClick={() => go(id)} style={{ position: 'relative', minHeight: 40, padding: '14px 4px 0', background: 'none', border: 'none', font: 'inherit', fontSize: 13, cursor: 'pointer', color: on ? '#16A34A' : 'inherit', fontWeight: on ? 700 : 400, opacity: on ? 1 : 0.7 }}>
+              <span aria-hidden='true' style={{ position: 'absolute', top: -7, left: '50%', marginLeft: -6, width: 12, height: 12, borderRadius: '50%', background: on ? '#16A34A' : 'rgba(127,127,127,.6)' }} />
+              {short}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
