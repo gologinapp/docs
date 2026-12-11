@@ -398,6 +398,22 @@ export const ChangelogBoard = () => {
   const [view, setView] = useState({ l: 0, w: 100 });
   const scroller = useRef(null);
   const cols = useRef({});
+  const track = useRef(null);
+  const drag = useRef(null);
+  const dragStart = (e) => {
+    const el = scroller.current;
+    if (!el || !track.current) return;
+    drag.current = { x: e.clientX, left: el.scrollLeft };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+  const dragMove = (e) => {
+    const el = scroller.current;
+    if (!drag.current || !el || !track.current) return;
+    el.scrollLeft = drag.current.left + ((e.clientX - drag.current.x) / track.current.clientWidth) * el.scrollWidth;
+  };
+  const dragEnd = () => {
+    drag.current = null;
+  };
   const sync = () => {
     const el = scroller.current;
     if (!el || !el.scrollWidth) return;
@@ -491,19 +507,19 @@ export const ChangelogBoard = () => {
           );
         }), [prod])}
       </div>
-      <div style={{ position: 'relative', margin: '16px 0 0', paddingTop: 4 }}>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(' + MONTHS.length + ', minmax(0, 1fr))', borderTop: '2px solid rgba(127,127,127,.3)' }}>
+      <div ref={track} style={{ position: 'relative', margin: '16px 0 0', borderRadius: 10, background: 'rgba(127,127,127,.08)' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(' + MONTHS.length + ', minmax(0, 1fr))' }}>
           {MONTHS.map(([id, name, short], i) => {
             const mid = ((i + 0.5) / MONTHS.length) * 100;
             const on = mid >= view.l && mid <= view.l + view.w;
             return (
-              <button key={id} type='button' aria-label={name} onClick={() => go(id)} className={on ? 'text-primary dark:text-primary-light' : ''} style={{ minHeight: 40, padding: '10px 0 0', background: 'none', border: 'none', font: 'inherit', fontSize: 13, cursor: 'pointer', color: on ? undefined : 'inherit', fontWeight: on ? 700 : 400, opacity: on ? 1 : 0.7 }}>
+              <button key={id} type='button' aria-label={name} onClick={() => go(id)} className={on ? 'text-primary dark:text-primary-light' : ''} style={{ height: 40, padding: 0, background: 'none', border: 'none', font: 'inherit', fontSize: 13, lineHeight: '40px', cursor: 'pointer', color: on ? undefined : 'inherit', fontWeight: on ? 700 : 400, opacity: on ? 1 : 0.7 }}>
                 {short}
               </button>
             );
           })}
         </div>
-        <div aria-hidden='true' style={{ position: 'absolute', top: 0, bottom: 0, left: view.l + '%', width: view.w + '%', boxSizing: 'border-box', border: '2px solid #16A34A', borderRadius: 8, background: 'rgba(22,163,74,.12)', pointerEvents: 'none' }} />
+        <div aria-hidden='true' onPointerDown={dragStart} onPointerMove={dragMove} onPointerUp={dragEnd} onPointerCancel={dragEnd} style={{ position: 'absolute', top: 0, bottom: 0, left: view.l + '%', width: view.w + '%', boxSizing: 'border-box', border: '2px solid #16A34A', borderRadius: 10, background: 'rgba(22,163,74,.12)', cursor: 'grab', touchAction: 'none' }} />
       </div>
     </div>
   );
