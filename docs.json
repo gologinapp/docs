@@ -17,6 +17,10 @@
       {
         "label": "Download",
         "href": "https://gologin.com/download"
+      },
+      {
+        "href": "/changelog",
+        "label": "Changelog"
       }
     ]
   },
@@ -27,7 +31,7 @@
         "tabs": [
           {
             "tab": "Getting Started",
-            "groups": [
+            "pages": [
               {
                 "group": "Introduction",
                 "pages": [
@@ -44,7 +48,8 @@
                   "getting-started/setup/creating-gologin-account",
                   "getting-started/setup/first-time-checklist"
                 ]
-              }
+              },
+              "changelog"
             ]
           },
           {
@@ -228,6 +233,7 @@
                 "icon": "mobile-screen-button",
                 "pages": [
                   "cloud-android/overview",
+                  "cloud-android/using-the-phone",
                   "cloud-android/faq"
                 ]
               },
@@ -697,6 +703,7 @@
                 "icon": "mobile-screen-button",
                 "pages": [
                   "de/cloud-android/overview",
+                  "de/cloud-android/using-the-phone",
                   "de/cloud-android/faq"
                 ]
               },
@@ -1166,6 +1173,7 @@
                 "icon": "mobile-screen-button",
                 "pages": [
                   "es/cloud-android/overview",
+                  "es/cloud-android/using-the-phone",
                   "es/cloud-android/faq"
                 ]
               },
@@ -1635,6 +1643,7 @@
                 "icon": "mobile-screen-button",
                 "pages": [
                   "fr/cloud-android/overview",
+                  "fr/cloud-android/using-the-phone",
                   "fr/cloud-android/faq"
                 ]
               },
@@ -2104,6 +2113,7 @@
                 "icon": "mobile-screen-button",
                 "pages": [
                   "ja/cloud-android/overview",
+                  "ja/cloud-android/using-the-phone",
                   "ja/cloud-android/faq"
                 ]
               },
@@ -2573,6 +2583,7 @@
                 "icon": "mobile-screen-button",
                 "pages": [
                   "pl/cloud-android/overview",
+                  "pl/cloud-android/using-the-phone",
                   "pl/cloud-android/faq"
                 ]
               },
@@ -3042,6 +3053,7 @@
                 "icon": "mobile-screen-button",
                 "pages": [
                   "pt/cloud-android/overview",
+                  "pt/cloud-android/using-the-phone",
                   "pt/cloud-android/faq"
                 ]
               },
@@ -3511,6 +3523,7 @@
                 "icon": "mobile-screen-button",
                 "pages": [
                   "ru/cloud-android/overview",
+                  "ru/cloud-android/using-the-phone",
                   "ru/cloud-android/faq"
                 ]
               },
@@ -3980,6 +3993,7 @@
                 "icon": "mobile-screen-button",
                 "pages": [
                   "vi/cloud-android/overview",
+                  "vi/cloud-android/using-the-phone",
                   "vi/cloud-android/faq"
                 ]
               },
@@ -4449,6 +4463,7 @@
                 "icon": "mobile-screen-button",
                 "pages": [
                   "zh/cloud-android/overview",
+                  "zh/cloud-android/using-the-phone",
                   "zh/cloud-android/faq"
                 ]
               },
