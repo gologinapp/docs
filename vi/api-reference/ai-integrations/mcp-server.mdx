@@ -15,6 +15,7 @@ Máy chủ MCP của Gologin cho phép bạn quản lý hồ sơ trình duyệt 
 - **Sắp xếp thư mục** — tạo thư mục và sắp xếp hồ sơ
 - **Phiên trình duyệt** — khởi động và dừng các phiên trình duyệt
 - **Thông tin tài khoản** — kiểm tra trạng thái gói đăng ký và mức sử dụng
+- **Cloud Android** — tạo, khởi động và dừng điện thoại đám mây, và điều khiển những gì diễn ra trên đó. Xem [Tự động hóa với MCP và ADB](/vi/cloud-android/automation)
 
 ---
 
@@ -22,9 +23,10 @@ Máy chủ MCP của Gologin cho phép bạn quản lý hồ sơ trình duyệt 
 
 ### Yêu cầu
 
-- Node.js 18 trở lên
+- Node.js 22 trở lên
 - Một mã thông báo API của Gologin
 - Một tài khoản Gologin đang hoạt động
+- Để điều khiển điện thoại Cloud Android: Android SDK Platform-Tools 30 trở lên
 
 ### Lấy mã thông báo API
 
@@ -44,7 +46,7 @@ Máy chủ MCP của Gologin cho phép bạn quản lý hồ sơ trình duyệt 
   "mcpServers": {
     "gologin-mcp": {
       "command": "npx",
-      "args": ["gologin-mcp"],
+      "args": ["-y", "gologin-mcp"],
       "env": {
         "API_TOKEN": "your-gologin-api-token-here"
       }
@@ -53,7 +55,7 @@ Máy chủ MCP của Gologin cho phép bạn quản lý hồ sơ trình duyệt 
 }
 ```
 
-4. Khởi động lại Claude Desktop
+4. Thoát hoàn toàn và khởi động lại Claude Desktop
 5. Kiểm tra **Cài đặt → Connectors** để thấy "gologin-mcp LOCAL"
 
 ### Claude Code
@@ -65,7 +67,7 @@ Thêm vào cài đặt MCP của Claude Code:
   "mcpServers": {
     "gologin-mcp": {
       "command": "npx",
-      "args": ["gologin-mcp"],
+      "args": ["-y", "gologin-mcp"],
       "env": {
         "API_TOKEN": "your-gologin-api-token-here"
       }
@@ -76,7 +78,11 @@ Thêm vào cài đặt MCP của Claude Code:
 
 ### Cursor
 
-Sử dụng cùng cấu hình JSON trong tệp cài đặt MCP của Cursor.
+Thêm cùng cấu hình JSON vào `~/.cursor/mcp.json` (cho tất cả dự án) hoặc `.cursor/mcp.json` (cho một dự án). Không đưa mã thông báo của bạn vào hệ thống quản lý phiên bản.
+
+<Warning>
+  Biến phải có tên là `API_TOKEN`. `GOLOGIN_TOKEN` từ các công cụ Gologin khác không hoạt động ở đây.
+</Warning>
 
 ### Các ứng dụng khách MCP khác
 
@@ -158,6 +164,7 @@ Máy chủ MCP tập trung vào **quản lý hồ sơ và tài khoản**. Để 
 
 ## Liên quan
 
+- [Tự động hóa với MCP và ADB](/vi/cloud-android/automation) — quản lý điện thoại Cloud Android bằng MCP
 - [AI Skills](/vi/api-reference/ai-integrations/ai-skills) — các kỹ năng truy cập web cắm là chạy cho Claude Code
 - [Web Access CLI](/vi/cli-tools/web-access) — CLI hợp nhất cho thu thập dữ liệu và trình duyệt
 - [Agent Browser CLI](/vi/cli-tools/agent-browser) — CLI trình duyệt đám mây dành cho AI agent

@@ -1,0 +1,88 @@
+---
+title: "Automatisation avec MCP et ADB"
+description: "Gérez les téléphones Cloud Android depuis des assistants IA avec le serveur MCP de Gologin et connectez-vous à eux avec ADB."
+---
+
+Vous pouvez gérer les téléphones Cloud Android depuis des assistants IA comme Claude Desktop et Cursor grâce au [serveur MCP de Gologin](/fr/api-reference/ai-integrations/mcp-server). Tout client qui prend en charge les serveurs MCP locaux fonctionne.
+
+## Ce dont vous avez besoin
+
+- **Node.js 22** ou version supérieure
+- **Un jeton d'API Gologin.** Dans l'application Gologin, ouvrez **API & MCP** → **API** et générez un jeton.
+- **Android SDK Platform-Tools 30** ou version supérieure, uniquement si vous voulez contrôler ce qui se passe sur le téléphone (appuis, saisie de texte, installation d'applications). Sous macOS, exécutez `brew install android-platform-tools`. Sur les autres systèmes, téléchargez Platform-Tools depuis le site des développeurs Android.
+
+## Configuration
+
+Ajoutez ce qui suit au fichier de configuration de votre client MCP et remplacez la valeur d'exemple par votre jeton. Si le fichier contient déjà un bloc `mcpServers`, ajoutez `gologin-mcp` à l'intérieur :
+
+```json
+{
+  "mcpServers": {
+    "gologin-mcp": {
+      "command": "npx",
+      "args": ["-y", "gologin-mcp"],
+      "env": {
+        "API_TOKEN": "your-gologin-api-token-here"
+      }
+    }
+  }
+}
+```
+
+- **Claude Desktop :** **Settings** → **Developer** → **Edit Config**, puis quittez complètement l'application et relancez-la.
+- **Cursor :** ajoutez-le dans `~/.cursor/mcp.json` (pour tous les projets) ou `.cursor/mcp.json` (pour un seul projet). Ne versionnez pas votre jeton.
+
+<Warning>
+  La variable doit s'appeler `API_TOKEN`. `GOLOGIN_TOKEN`, utilisé par d'autres outils Gologin, ne fonctionne pas ici.
+</Warning>
+
+## Ce que vous pouvez faire
+
+**Téléphones**
+
+- Créer, modifier et supprimer des profils Cloud Android, et lister les téléphones d'un espace de travail
+- Démarrer et arrêter des téléphones, un par un ou par lots de 50 maximum (dans les limites de votre forfait)
+- Vérifier si un téléphone est en cours d'exécution, en cours de démarrage ou arrêté, et obtenir un lien pour l'ouvrir
+- Faire une capture de l'écran du téléphone
+
+**Sur le téléphone**
+
+- Lire ce qui s'affiche à l'écran, appuyer, balayer, saisir du texte et appuyer sur des boutons
+- Installer et désinstaller des applications (fichiers APK), et ouvrir ou fermer des applications
+- Ouvrir des liens dans le navigateur du téléphone
+- Envoyer des fichiers sur le téléphone et en télécharger depuis celui-ci
+- Exécuter des commandes shell, sur un téléphone ou sur plusieurs à la fois
+- Lire les journaux du téléphone
+
+**Compte et proxys**
+
+- Consulter les informations de votre compte
+- Créer, vérifier et modifier des proxys
+
+### Exemples
+
+- « Crée un téléphone Cloud Android nommé 'Test' et démarre-le. »
+- « Installe cet APK sur le téléphone Test et ouvre l'application. »
+- « Fais une capture d'écran du téléphone Test et dis-moi ce qui s'affiche. »
+
+## Comment fonctionne le contrôle du téléphone (ADB)
+
+Au démarrage d'un téléphone, le serveur MCP s'y connecte avec adb (débogage sans fil Android). Le code d'association reste dans le serveur : il n'est jamais montré à l'assistant ni écrit dans les journaux. Les commandes shell s'exécutent en root sur le téléphone.
+
+Le téléphone apparaît aussi dans `adb devices` sur votre ordinateur : vous pouvez donc utiliser en même temps Android Studio, scrcpy ou vos propres scripts.
+
+## À savoir
+
+- Les limites de temps de session s'appliquent comme d'habitude : 5 minutes au total pendant l'essai et jusqu'à 1 heure par session avec les forfaits payants. L'assistant a pour consigne d'arrêter les téléphones une fois le travail terminé.
+- L'assistant vous demande confirmation avant de supprimer des profils.
+- Si votre assistant cesse d'attendre avant que le téléphone ait démarré, demandez-lui de vérifier à nouveau l'état du téléphone.
+- Si vous relancez un téléphone juste après l'avoir arrêté, attendez 15 à 30 secondes, le temps que sa sauvegarde soit enregistrée.
+- Votre jeton d'API est envoyé uniquement à l'API Gologin via HTTPS. Il n'est jamais montré à l'assistant ni écrit dans les journaux. Créez un jeton distinct pour chaque ordinateur ou assistant, afin de pouvoir en révoquer un sans affecter les autres.
+
+Guide de configuration complet : [gologin-mcp sur GitHub](https://github.com/gologinapp/gologin-mcp)
+
+## Voir aussi
+
+- [Qu'est-ce que Cloud Android](/fr/cloud-android/overview)
+- [Serveur MCP](/fr/api-reference/ai-integrations/mcp-server)
+- [FAQ : Cloud Android](/fr/cloud-android/faq)

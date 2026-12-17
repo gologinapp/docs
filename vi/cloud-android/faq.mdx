@@ -1,7 +1,9 @@
 ---
 title: "FAQ: Cloud Android"
-description: "Các câu hỏi thường gặp về Cloud Android: giá, giới hạn, thời gian chờ khi không hoạt động, cài đặt ứng dụng và proxy."
+description: "Các câu hỏi thường gặp về Cloud Android: giá, giới hạn, ứng dụng, proxy, tự động hóa, vân tay, dữ liệu và các tính năng sắp ra mắt."
 ---
+
+## Giá và giới hạn
 
 ### Cloud Android có miễn phí không?
 
@@ -11,22 +13,92 @@ Có, Cloud Android được tích hợp trong tất cả các gói trả phí m�
 
 Một điện thoại tại một thời điểm với mọi gói. Với các gói trả phí, mỗi phiên kéo dài tối đa 1 giờ; với gói dùng thử, bạn có tổng cộng 5 phút.
 
+### Tôi có thể mua thêm giờ không?
+
+Chưa được. Khi hết thời gian phiên, bạn có thể bắt đầu phiên mới ngay lập tức. Tùy chọn mua thêm giờ đang được phát triển - chúng tôi sẽ thông báo khi tính năng này khả dụng.
+
+### Tôi có thể có thêm lượt tạo AI không?
+
+Chưa được - tùy chọn mua thêm lượt tạo sẽ sớm ra mắt. Xem giới hạn hiện tại trong [Ứng dụng trên điện thoại](/vi/cloud-android/apps-on-the-phone).
+
+## Thiết lập và sử dụng
+
+### Điện thoại khởi động mất nhiều thời gian
+
+Lần khởi động đầu tiên mất tối đa 15 giây, các lần sau mất tối đa 2 phút (thường khoảng 75 giây). Hãy đợi cho đến khi trạng thái chuyển sang **running**, sau đó nhấp vào **View**.
+
 ### Tại sao điện thoại của tôi tự dừng?
 
 Điện thoại không có hoạt động nào trong 15 phút sẽ tự động dừng. Hãy chạy lại điện thoại - các ứng dụng và dữ liệu của bạn đều được lưu.
 
-### Điện thoại khởi động mất nhiều thời gian
+### Tôi có thể dùng Cloud Android trong ứng dụng Gologin trên di động không?
 
-Lần khởi động đầu tiên mất tối đa 15 giây, các lần sau mất tối đa 2 phút (thường khoảng 75 giây). Hãy đợi cho đến khi trạng thái chuyển sang **đang chạy**, sau đó nhấp vào **Lượt xem**.
+Chưa được. Cloud Android hoạt động trong ứng dụng Gologin trên máy tính và trong trình duyệt.
+
+### Tôi có thể mở điện thoại từ máy tính khác không?
+
+Có. Điện thoại được lưu trên đám mây và dữ liệu của nó được lưu trong các bản sao lưu, vì vậy bạn có thể mở điện thoại từ bất kỳ máy tính nào.
+
+### Tôi có thể sao chép văn bản từ điện thoại sang máy tính không?
+
+Chưa được. Bạn có thể dán văn bản từ máy tính vào điện thoại, cũng như tải tệp lên và tải xuống bằng các công cụ ở phía bên phải cửa sổ điện thoại. Xem [Sử dụng điện thoại](/vi/cloud-android/using-the-phone).
 
 ### Cloud Android có Google Play không?
 
-Để cài đặt Google Play, hãy chạm vào biểu tượng **Google** trên màn hình chính. Bạn cũng có thể dùng Aurora Store, F-Droid hoặc Uptodown, các cửa hàng này đã được cài sẵn.
+Có. Trên điện thoại, mở **Install Google services**, xác nhận và đợi cho đến khi Google Play được cài đặt. Bạn cũng có thể dùng Aurora Store, F-Droid hoặc Uptodown, các cửa hàng này đã được cài sẵn. Xem [Ứng dụng trên điện thoại](/vi/cloud-android/apps-on-the-phone).
+
+### Tôi thấy thông báo "No available devices"
+
+Hiện tại tất cả điện thoại trên đám mây đều đang bận. Hãy thử lại sau.
+
+## Proxy
 
 ### Tôi có cần dùng proxy không?
 
-Nên dùng. Nếu không có proxy, điện thoại sẽ dùng IP của máy chủ Gologin. Tất cả các loại proxy đều được hỗ trợ.
+Nên dùng. Nếu không có proxy, điện thoại sẽ dùng IP của máy chủ Gologin. Tất cả các loại proxy đều được hỗ trợ, bao gồm proxy của Gologin. Proxy di động trông tự nhiên nhất, nhưng không bắt buộc.
 
-### Tôi thấy thông báo "Không có thiết bị khả dụng"
+### Tại sao proxy SOCKS5 dân cư của tôi liên tục đổi IP?
 
-Hiện tại tất cả điện thoại trên đám mây đều đang bận. Hãy thử lại sau.
+Đây là cơ chế xoay vòng IP từ phía nhà cung cấp proxy, không phải lỗi của Cloud Android. Hãy dùng proxy có phiên cố định (sticky session).
+
+### Tôi có thể chọn quốc gia của trung tâm dữ liệu không?
+
+Không. Tất cả điện thoại đều chạy trong trung tâm dữ liệu của chúng tôi ở châu Âu. Quốc gia mà điện thoại của bạn hiển thị được quyết định bởi proxy.
+
+## Tự động hóa
+
+### Có API, MCP hoặc ADB không?
+
+Có. Với máy chủ MCP của Gologin, bạn có thể tạo, khởi động và dừng điện thoại, kể cả theo lô, và điều khiển những gì diễn ra trên điện thoại. ADB cũng khả dụng: chạm, nhập văn bản, cài đặt tệp APK và chạy lệnh shell với quyền root. Xem [Tự động hóa với MCP và ADB](/vi/cloud-android/automation).
+
+### Appium có hoạt động không?
+
+Appium hoạt động dựa trên ADB, nên có thể kết nối được, nhưng chúng tôi chưa kiểm thử chính thức.
+
+### Những trợ lý AI nào hoạt động với MCP?
+
+Bất kỳ ứng dụng khách nào hỗ trợ máy chủ MCP cục bộ, ví dụ Claude Desktop, Claude Code hoặc Cursor.
+
+## Vân tay và dữ liệu
+
+### Vân tay của điện thoại có phải là duy nhất không?
+
+Mỗi điện thoại dùng một vân tay chân thực lấy từ kho hồ sơ thiết bị thật. Trùng lặp giữa các người dùng là hiếm, nhưng không đảm bảo độc nhất 100%.
+
+### Điện thoại có thay đổi giữa các lần khởi chạy không?
+
+Không. Mẫu điện thoại và phiên bản Android được giữ nguyên giữa các lần khởi chạy.
+
+### Dữ liệu của tôi được lưu ở đâu và điều gì xảy ra khi tôi xóa điện thoại?
+
+Dữ liệu được lưu trên máy chủ riêng của chúng tôi ở châu Âu. Khi bạn xóa một hồ sơ Cloud Android, dữ liệu của hồ sơ sẽ bị xóa hoàn toàn trong vòng 5–30 ngày.
+
+## Sắp ra mắt
+
+### Tôi có thể chia sẻ điện thoại với nhóm không?
+
+Chưa được. Tính năng chia sẻ hồ sơ Cloud Android sẽ sớm ra mắt.
+
+### Tôi có thể chọn mẫu điện thoại và phiên bản Android không?
+
+Chưa được. Sắp tới, bạn sẽ có thể chọn mẫu điện thoại và phiên bản Android (15 hoặc 16) khi tạo hồ sơ.

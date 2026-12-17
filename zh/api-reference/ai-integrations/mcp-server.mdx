@@ -15,6 +15,7 @@ Gologin MCP 服务器让你可以借助 [Model Context Protocol](https://modelco
 - **文件夹整理** — 创建文件夹并整理配置文件
 - **浏览器会话** — 启动和停止浏览器会话
 - **账户信息** — 查看订阅状态和使用情况
+- **Cloud Android** — 创建、启动和停止云手机，并控制手机上发生的操作。请参阅[通过 MCP 和 ADB 实现自动化](/zh/cloud-android/automation)
 
 ---
 
@@ -22,9 +23,10 @@ Gologin MCP 服务器让你可以借助 [Model Context Protocol](https://modelco
 
 ### 要求
 
-- Node.js 18 或更高版本
+- Node.js 22 或更高版本
 - Gologin API 令牌
 - 有效的 Gologin 账户
+- 如需控制 Cloud Android 手机：Android SDK Platform-Tools 30 或更高版本
 
 ### 获取 API 令牌
 
@@ -44,7 +46,7 @@ Gologin MCP 服务器让你可以借助 [Model Context Protocol](https://modelco
   "mcpServers": {
     "gologin-mcp": {
       "command": "npx",
-      "args": ["gologin-mcp"],
+      "args": ["-y", "gologin-mcp"],
       "env": {
         "API_TOKEN": "your-gologin-api-token-here"
       }
@@ -53,7 +55,7 @@ Gologin MCP 服务器让你可以借助 [Model Context Protocol](https://modelco
 }
 ```
 
-4. 重启 Claude Desktop
+4. 完全退出并重新启动 Claude Desktop
 5. 在 **设置 → Connectors** 中查看是否出现 "gologin-mcp LOCAL"
 
 ### Claude Code
@@ -65,7 +67,7 @@ Gologin MCP 服务器让你可以借助 [Model Context Protocol](https://modelco
   "mcpServers": {
     "gologin-mcp": {
       "command": "npx",
-      "args": ["gologin-mcp"],
+      "args": ["-y", "gologin-mcp"],
       "env": {
         "API_TOKEN": "your-gologin-api-token-here"
       }
@@ -76,7 +78,11 @@ Gologin MCP 服务器让你可以借助 [Model Context Protocol](https://modelco
 
 ### Cursor
 
-在 Cursor 的 MCP 设置文件中使用相同的 JSON 配置。
+将相同的 JSON 配置添加到 `~/.cursor/mcp.json`（适用于所有项目）或 `.cursor/mcp.json`（适用于单个项目）。请勿将令牌提交到版本控制系统。
+
+<Warning>
+  变量名必须为 `API_TOKEN`。其他 Gologin 工具使用的 `GOLOGIN_TOKEN` 在这里无效。
+</Warning>
 
 ### 其他 MCP 客户端
 
@@ -158,6 +164,7 @@ MCP 服务器专注于**配置文件和账户管理**。如需网页抓取和浏
 
 ## 相关内容
 
+- [通过 MCP 和 ADB 实现自动化](/zh/cloud-android/automation) — 使用 MCP 管理 Cloud Android 手机
 - [AI Skills](/zh/api-reference/ai-integrations/ai-skills) — 适用于 Claude Code 的即插即用网络访问技能
 - [Web Access CLI](/zh/cli-tools/web-access) — 统一的抓取 + 浏览器 CLI
 - [Agent Browser CLI](/zh/cli-tools/agent-browser) — 面向 AI 智能体的云浏览器 CLI

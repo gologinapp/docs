@@ -1,0 +1,88 @@
+---
+title: "Automatyzacja z MCP i ADB"
+description: "Zarządzaj telefonami Cloud Android z poziomu asystentów AI za pomocą serwera Gologin MCP i łącz się z nimi przez ADB."
+---
+
+Możesz zarządzać telefonami Cloud Android z poziomu asystentów AI, takich jak Claude Desktop i Cursor, za pomocą [serwera Gologin MCP](/pl/api-reference/ai-integrations/mcp-server). Działa każdy klient obsługujący lokalne serwery MCP.
+
+## Czego potrzebujesz
+
+- **Node.js 22** lub nowszego
+- **Tokenu API Gologin.** W aplikacji Gologin otwórz **API & MCP** → **API** i wygeneruj token.
+- **Android SDK Platform-Tools 30** lub nowszych - tylko jeśli chcesz sterować tym, co dzieje się na telefonie (stukanie, wpisywanie tekstu, instalowanie aplikacji). Na macOS uruchom `brew install android-platform-tools`. W innych systemach pobierz Platform-Tools ze strony dla deweloperów Androida.
+
+## Konfiguracja
+
+Dodaj to do pliku konfiguracyjnego swojego klienta MCP i zastąp symbol zastępczy swoim tokenem. Jeśli plik ma już blok `mcpServers`, dodaj `gologin-mcp` wewnątrz niego:
+
+```json
+{
+  "mcpServers": {
+    "gologin-mcp": {
+      "command": "npx",
+      "args": ["-y", "gologin-mcp"],
+      "env": {
+        "API_TOKEN": "your-gologin-api-token-here"
+      }
+    }
+  }
+}
+```
+
+- **Claude Desktop:** **Settings** → **Developer** → **Edit Config**, a następnie całkowicie zamknij aplikację i uruchom ją ponownie.
+- **Cursor:** dodaj to do `~/.cursor/mcp.json` (dla wszystkich projektów) lub `.cursor/mcp.json` (dla jednego projektu). Nie umieszczaj tokenu w systemie kontroli wersji.
+
+<Warning>
+  Zmienna musi mieć nazwę `API_TOKEN`. `GOLOGIN_TOKEN` z innych narzędzi Gologin tutaj nie działa.
+</Warning>
+
+## Co możesz zrobić
+
+**Telefony**
+
+- Tworzenie, edytowanie i usuwanie profili Cloud Android oraz wyświetlanie listy telefonów w przestrzeni roboczej
+- Uruchamianie i zatrzymywanie telefonów pojedynczo lub w partiach do 50 (w ramach limitów Twojego planu)
+- Sprawdzanie, czy telefon działa, uruchamia się, czy jest zatrzymany, oraz pobieranie linku do jego otwarcia
+- Robienie zrzutu ekranu telefonu
+
+**Wewnątrz telefonu**
+
+- Odczytywanie zawartości ekranu, stukanie, przesuwanie, wpisywanie tekstu i naciskanie przycisków
+- Instalowanie i odinstalowywanie aplikacji (plików APK) oraz otwieranie i zamykanie aplikacji
+- Otwieranie linków w przeglądarce telefonu
+- Przesyłanie plików na telefon i pobieranie plików z niego
+- Uruchamianie poleceń powłoki na jednym telefonie lub na wielu naraz
+- Odczytywanie logów telefonu
+
+**Konto i proxy**
+
+- Sprawdzanie informacji o koncie
+- Tworzenie, sprawdzanie i edytowanie proxy
+
+### Przykłady
+
+- "Utwórz telefon Cloud Android o nazwie 'Test' i uruchom go."
+- "Zainstaluj ten plik APK na telefonie Test i otwórz aplikację."
+- "Zrób zrzut ekranu telefonu Test i powiedz mi, co jest na ekranie."
+
+## Jak działa sterowanie telefonem (ADB)
+
+Gdy telefon się uruchamia, serwer MCP łączy się z nim przez adb (bezprzewodowe debugowanie Androida). Kod parowania pozostaje wewnątrz serwera: nigdy nie jest pokazywany asystentowi ani zapisywany w logach. Polecenia powłoki są wykonywane na telefonie jako root.
+
+Telefon pojawia się też w `adb devices` na Twoim komputerze, więc możesz jednocześnie używać z nim Android Studio, scrcpy lub własnych skryptów.
+
+## Warto wiedzieć
+
+- Obowiązują zwykłe limity czasu sesji: łącznie 5 minut w okresie próbnym i do 1 godziny na sesję w planach płatnych. Asystent ma polecenie zatrzymywać telefony po zakończeniu pracy.
+- Asystent pyta Cię o zgodę przed usunięciem profili.
+- Jeśli asystent przestanie czekać, zanim telefon się uruchomi, poproś go o ponowne sprawdzenie statusu telefonu.
+- Jeśli uruchamiasz telefon zaraz po jego zatrzymaniu, odczekaj 15–30 sekund, aż zapisze się jego kopia zapasowa.
+- Twój token API jest wysyłany tylko do API Gologin przez HTTPS. Nigdy nie jest pokazywany asystentowi ani zapisywany w logach. Utwórz osobny token dla każdego komputera lub asystenta, aby móc unieważnić jeden bez wpływu na pozostałe.
+
+Pełny przewodnik konfiguracji: [gologin-mcp na GitHubie](https://github.com/gologinapp/gologin-mcp)
+
+## Zobacz także
+
+- [Czym jest Cloud Android](/pl/cloud-android/overview)
+- [MCP Server](/pl/api-reference/ai-integrations/mcp-server)
+- [FAQ: Cloud Android](/pl/cloud-android/faq)

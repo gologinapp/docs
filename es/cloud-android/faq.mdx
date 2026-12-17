@@ -1,7 +1,9 @@
 ---
 title: "FAQ: Cloud Android"
-description: "Preguntas frecuentes sobre Cloud Android: precio, límites, tiempo de inactividad, instalación de apps y proxies."
+description: "Preguntas frecuentes sobre Cloud Android: precio, límites, apps, proxies, automatización, fingerprint, datos y próximas funciones."
 ---
+
+## Precio y límites
 
 ### ¿Cloud Android es gratis?
 
@@ -11,22 +13,92 @@ Sí, está incluido en todos los planes de pago sin coste adicional. Los usuario
 
 Un teléfono a la vez en cualquier plan. En los planes de pago, una sesión dura hasta 1 hora; en el periodo de prueba, tienes 5 minutos en total.
 
-### ¿Por qué se detuvo mi teléfono solo?
+### ¿Puedo comprar más horas?
 
-Un teléfono sin actividad durante 15 minutos se detiene automáticamente. Vuelve a ejecutarlo: tus apps y tus datos se conservan.
+Todavía no. Cuando se acaba el tiempo de la sesión, puedes iniciar una nueva sesión de inmediato. La opción de comprar horas está en desarrollo; te avisaremos cuando esté disponible.
+
+### ¿Puedo obtener más generaciones de IA?
+
+Todavía no; pronto podrás comprar más generaciones. Consulta los límites actuales en [Apps en el teléfono](/es/cloud-android/apps-on-the-phone).
+
+## Configuración y uso
 
 ### El teléfono tarda mucho en iniciarse
 
 El primer inicio tarda hasta 15 segundos y los siguientes, hasta 2 minutos (normalmente unos 75 segundos). Espera a que el estado cambie a **running** y luego haz clic en **View**.
 
+### ¿Por qué se detuvo mi teléfono solo?
+
+Un teléfono sin actividad durante 15 minutos se detiene automáticamente. Vuelve a ejecutarlo: tus apps y tus datos se conservan.
+
+### ¿Puedo usar Cloud Android en la app móvil de Gologin?
+
+Todavía no. Cloud Android funciona en la app de escritorio de Gologin y en el navegador.
+
+### ¿Puedo abrir mi teléfono desde otro ordenador?
+
+Sí. El teléfono está en la nube y sus datos se guardan en copias de seguridad, así que puedes abrirlo desde cualquier ordenador.
+
+### ¿Puedo copiar texto del teléfono a mi ordenador?
+
+Todavía no. Puedes pegar texto de tu ordenador en el teléfono, y subir y descargar archivos con las herramientas del lado derecho de la ventana del teléfono. Consulta [Usar el teléfono](/es/cloud-android/using-the-phone).
+
 ### ¿Hay Google Play en Cloud Android?
 
-Para instalar Google Play, toca el icono de **Google** en la pantalla de inicio. También puedes usar Aurora Store, F-Droid o Uptodown, que vienen preinstaladas.
-
-### ¿Necesito un proxy?
-
-Es recomendable. Sin proxy, el teléfono usa la IP de un servidor de Gologin. Se admiten todos los tipos de proxy.
+Sí. En el teléfono, abre **Install Google services**, confirma y espera a que se instale Google Play. También puedes usar Aurora Store, F-Droid o Uptodown, que vienen preinstaladas. Consulta [Apps en el teléfono](/es/cloud-android/apps-on-the-phone).
 
 ### Veo "No available devices"
 
 Todos los teléfonos en la nube están ocupados en este momento. Inténtalo de nuevo más tarde.
+
+## Proxies
+
+### ¿Necesito un proxy?
+
+Es recomendable. Sin proxy, el teléfono usa la IP de un servidor de Gologin. Se admiten todos los tipos de proxy, incluidos los proxies de Gologin. Los proxies móviles resultan los más naturales, pero no son obligatorios.
+
+### ¿Por qué mi proxy SOCKS5 residencial cambia la IP constantemente?
+
+Se trata de la rotación de IP por parte del proveedor del proxy, no de un problema de Cloud Android. Usa un proxy con sesión fija (sticky session).
+
+### ¿Puedo elegir el país del centro de datos?
+
+No. Todos los teléfonos se ejecutan en nuestro centro de datos en Europa. El país desde el que parece estar tu teléfono lo determina el proxy.
+
+## Automatización
+
+### ¿Hay API, MCP o ADB?
+
+Sí. Con el servidor MCP de Gologin puedes crear, iniciar y detener teléfonos, también por lotes, y controlar lo que ocurre en el teléfono. ADB también está disponible: tocar, escribir, instalar archivos APK y ejecutar comandos de shell con acceso root. Consulta [Automatización con MCP y ADB](/es/cloud-android/automation).
+
+### ¿Funciona Appium?
+
+Appium funciona sobre ADB, así que debería conectarse, pero no lo hemos probado oficialmente.
+
+### ¿Qué asistentes de IA funcionan con MCP?
+
+Cualquier cliente que admita servidores MCP locales, por ejemplo Claude Desktop, Claude Code o Cursor.
+
+## Fingerprint y datos
+
+### ¿El fingerprint del teléfono es único?
+
+Cada teléfono usa un fingerprint realista tomado de un conjunto de perfiles de dispositivos reales. Las coincidencias entre usuarios son poco frecuentes, pero no se garantiza una unicidad del 100 %.
+
+### ¿El teléfono cambia entre un inicio y otro?
+
+No. El modelo de teléfono y la versión de Android se mantienen entre un inicio y otro.
+
+### ¿Dónde se guardan mis datos y qué pasa cuando elimino un teléfono?
+
+Los datos se guardan en nuestros propios servidores en Europa. Cuando eliminas un perfil de Cloud Android, sus datos se borran por completo en un plazo de 5 a 30 días.
+
+## Próximamente
+
+### ¿Puedo compartir un teléfono con mi equipo?
+
+Todavía no. Pronto podrás compartir perfiles de Cloud Android.
+
+### ¿Puedo elegir el modelo de teléfono y la versión de Android?
+
+Todavía no. Pronto podrás elegir el modelo de teléfono y la versión de Android (15 o 16) al crear un perfil.

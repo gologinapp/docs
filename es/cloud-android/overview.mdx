@@ -1,17 +1,25 @@
 ---
 title: "Qué es Cloud Android"
-description: "Ejecuta teléfonos Android reales en la nube desde la app de Gologin: quién puede usarlo, límites, cómo ejecutar un teléfono, instalar apps y añadir un proxy."
+description: "Ejecuta teléfonos Android reales en la nube desde Gologin: quién puede usarlo, límites, cómo ejecutar un teléfono, copias de seguridad, eliminar un teléfono y proxies."
 ---
 
-**Cloud Android** te permite ejecutar teléfonos Android reales en la nube directamente desde la app de Gologin, sin necesidad de un teléfono físico. Cada perfil de Cloud Android es un teléfono independiente con sus propias apps y datos, así que puedes trabajar con apps móviles (por ejemplo, Instagram) del mismo modo que trabajas con perfiles de navegador.
+**Cloud Android** te permite ejecutar teléfonos Android reales en la nube, sin necesidad de un teléfono físico. Cada perfil de Cloud Android es un teléfono independiente con sus propias apps y datos, así que puedes trabajar con apps móviles (por ejemplo, Instagram) del mismo modo que trabajas con perfiles de navegador. Cloud Android funciona tanto en la app de escritorio de Gologin como en el navegador.
+
+Qué obtienes con cada teléfono:
+
+- Un dispositivo real con Android 15 o 16 y un fingerprint realista que coincide con su modelo de teléfono
+- Google Play y los servicios de Google, para que puedas instalar apps desde Play Store
+- Zona horaria, ubicación e idioma configurados automáticamente según tu proxy
+- Copias de seguridad automáticas de apps, inicios de sesión y datos entre un inicio y otro
+- Una app de IA integrada que genera vídeos e imágenes directamente en el teléfono
 
 ## Quién puede usarlo
 
-Cloud Android es gratuito en todos los planes de pago de Gologin. Los usuarios del período de prueba gratuito también pueden usarlo durante la prueba si se registraron con Google.
+Cloud Android es gratuito en todos los planes de pago de Gologin. En el período de prueba gratuito, solo está disponible si te registraste con Google.
 
 | | Teléfonos en ejecución al mismo tiempo | Límite de tiempo |
 | --- | --- | --- |
-| Prueba (registro con Google) | 1 | 5 minutos en total |
+| Prueba (solo registro con Google) | 1 | 5 minutos en total |
 | Planes de pago | 1 | 1 hora por sesión |
 
 Cuando se acaba el tiempo, la sesión termina automáticamente y tus datos se guardan. Los planes de pago no tienen límite mensual: puedes iniciar una nueva sesión de inmediato.
@@ -33,17 +41,31 @@ El número de teléfonos que se están ejecutando en ese momento se muestra en l
 
 La ventana del teléfono incluye los botones estándar de Android, además de herramientas en el lado derecho, por ejemplo: capturas de pantalla, subida y descarga de archivos, rotación de pantalla, volumen, ubicación y encendido. Consulta [Usar el teléfono](/es/cloud-android/using-the-phone) para saber cómo funciona cada una.
 
-Para instalar Google Play, toca el icono de **Google** en la pantalla de inicio. También puedes usar **Aurora Store**, **F-Droid** o **Uptodown**, que vienen preinstaladas. Las apps, los inicios de sesión y otros datos se conservan dentro del perfil entre un inicio y otro.
+Un widget de estado de conexión en la pantalla de inicio del teléfono muestra de un vistazo si el teléfono está en línea.
+
+Para instalar Google Play, otras tiendas de apps o archivos APK, y para usar el generador de IA integrado, consulta [Apps en el teléfono](/es/cloud-android/apps-on-the-phone).
 
 ![Cloud Android Prone Ui](/images/cloud_android_prone_ui.png "Cloud Android Prone Ui")
 
+## Copias de seguridad
+
+Cada perfil de Cloud Android se guarda automáticamente en una copia de seguridad. Las apps instaladas, los inicios de sesión, las cookies y otros datos se guardan cuando el teléfono se detiene y se restauran en el siguiente inicio, así que continúas donde lo dejaste. Esto también funciona cuando el teléfono se detiene por inactividad o porque se acabó el tiempo de la sesión.
+
 <Note>
-  No todas las apps de Android funcionan en Cloud Android. Si una app no se abre, prueba a usar su sitio web en el navegador.
+  La copia de seguridad tarda unos segundos después de que el teléfono se detiene. Si quieres volver a iniciar el teléfono enseguida, espera entre 15 y 30 segundos.
 </Note>
+
+## Eliminar un teléfono
+
+Cuando eliminas un perfil de Cloud Android, todos sus datos se borran de forma permanente del almacenamiento, incluidos los archivos, los datos de las apps y los inicios de sesión guardados. La eliminación completa tarda entre 5 y 30 días.
 
 ## Proxies
 
 Los teléfonos de Cloud Android se ejecutan en servidores de Gologin, por lo que, sin un proxy, los sitios web y las apps ven la dirección IP del servidor, no la tuya. Añade un proxy al perfil de la misma forma que en los perfiles de navegador: se admiten todos los tipos de proxy, incluidos los proxies de Gologin y los tuyos propios. Los proxies móviles resultan los más naturales para un teléfono, pero cualquier tipo funciona.
+
+**El teléfono se adapta a tu proxy.** La zona horaria, la ubicación GPS y el idioma del sistema se configuran automáticamente según el país de tu proxy, para que el teléfono sea coherente con su IP. El idioma de la interfaz es el inglés de forma predeterminada.
+
+**Cambiar el proxy de un teléfono en ejecución.** Puedes cambiar el proxy de un perfil mientras el teléfono está en ejecución. El nuevo proxy se aplica sin necesidad de un reinicio completo.
 
 ## Tiempo de inactividad
 
@@ -52,5 +74,7 @@ Si un teléfono en ejecución no tiene actividad durante **15 minutos**, se deti
 ## Véase también
 
 - [Usar el teléfono](/es/cloud-android/using-the-phone)
+- [Apps en el teléfono](/es/cloud-android/apps-on-the-phone)
+- [Automatización con MCP y ADB](/es/cloud-android/automation)
 - [FAQ: Cloud Android](/es/cloud-android/faq)
 - [Añadir y gestionar proxies](/es/proxy/proxy-management/adding-proxies)

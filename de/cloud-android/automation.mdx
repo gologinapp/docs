@@ -1,0 +1,88 @@
+---
+title: "Automatisierung mit MCP und ADB"
+description: "Cloud Android-Smartphones mit dem Gologin MCP Server aus KI-Assistenten verwalten und per ADB mit ihnen verbinden."
+---
+
+Sie können Cloud Android-Smartphones mit dem [Gologin MCP Server](/de/api-reference/ai-integrations/mcp-server) aus KI-Assistenten wie Claude Desktop und Cursor verwalten. Jeder Client, der lokale MCP-Server unterstützt, funktioniert.
+
+## Was Sie brauchen
+
+- **Node.js 22** oder neuer
+- **Ein Gologin-API-Token.** Öffnen Sie in der Gologin-App **API & MCP** → **API** und erstellen Sie ein Token.
+- **Android SDK Platform-Tools 30** oder neuer – nur wenn Sie steuern möchten, was auf dem Smartphone passiert (Tippen, Texteingabe, Apps installieren). Unter macOS führen Sie `brew install android-platform-tools` aus. Auf anderen Systemen laden Sie die Platform-Tools von der Android-Entwicklerwebsite herunter.
+
+## Einrichtung
+
+Fügen Sie Folgendes in die Konfigurationsdatei Ihres MCP-Clients ein und ersetzen Sie den Platzhalter durch Ihr Token. Wenn die Datei bereits einen `mcpServers`-Block enthält, fügen Sie `gologin-mcp` darin ein:
+
+```json
+{
+  "mcpServers": {
+    "gologin-mcp": {
+      "command": "npx",
+      "args": ["-y", "gologin-mcp"],
+      "env": {
+        "API_TOKEN": "your-gologin-api-token-here"
+      }
+    }
+  }
+}
+```
+
+- **Claude Desktop:** **Settings** → **Developer** → **Edit Config**, dann die App vollständig beenden und neu starten.
+- **Cursor:** Fügen Sie es in `~/.cursor/mcp.json` (für alle Projekte) oder `.cursor/mcp.json` (für ein Projekt) ein. Halten Sie Ihr Token aus der Versionskontrolle heraus.
+
+<Warning>
+  Die Variable muss `API_TOKEN` heißen. `GOLOGIN_TOKEN` aus anderen Gologin-Tools funktioniert hier nicht.
+</Warning>
+
+## Was Sie tun können
+
+**Smartphones**
+
+- Cloud Android-Profile erstellen, bearbeiten und löschen sowie die Smartphones in einem Workspace auflisten
+- Smartphones starten und beenden, einzeln oder in Batches von bis zu 50 (im Rahmen der Limits Ihres Tarifs)
+- Prüfen, ob ein Smartphone läuft, startet oder beendet ist, und einen Link zum Öffnen erhalten
+- Einen Screenshot des Smartphone-Bildschirms erstellen
+
+**Auf dem Smartphone**
+
+- Lesen, was auf dem Bildschirm zu sehen ist, tippen, wischen, Text eingeben und Tasten drücken
+- Apps (APK-Dateien) installieren und deinstallieren sowie Apps öffnen oder schließen
+- Links im Browser des Smartphones öffnen
+- Dateien auf das Smartphone hochladen und davon herunterladen
+- Shell-Befehle ausführen, auf einem Smartphone oder auf vielen gleichzeitig
+- Die Logs des Smartphones lesen
+
+**Konto und Proxys**
+
+- Ihre Kontoinformationen prüfen
+- Proxys erstellen, prüfen und bearbeiten
+
+### Beispiele
+
+- „Erstelle ein Cloud Android-Smartphone mit dem Namen 'Test' und starte es.“
+- „Installiere diese APK auf dem Smartphone Test und öffne die App.“
+- „Mach einen Screenshot vom Smartphone Test und sag mir, was auf dem Bildschirm zu sehen ist.“
+
+## So funktioniert die Steuerung des Smartphones (ADB)
+
+Wenn ein Smartphone startet, verbindet sich der MCP Server per adb (Android Wireless Debugging) mit ihm. Der Kopplungscode bleibt im Server: Er wird dem Assistenten nie angezeigt und nicht in Logs geschrieben. Shell-Befehle laufen auf dem Smartphone mit Root-Rechten.
+
+Das Smartphone erscheint außerdem in `adb devices` auf Ihrem Computer, sodass Sie gleichzeitig Android Studio, scrcpy oder eigene Skripte damit verwenden können.
+
+## Gut zu wissen
+
+- Die Zeitlimits für Sitzungen gelten wie gewohnt: insgesamt 5 Minuten in der Testversion und bis zu 1 Stunde pro Sitzung in kostenpflichtigen Tarifen. Der Assistent ist angewiesen, Smartphones zu beenden, wenn die Arbeit erledigt ist.
+- Der Assistent fragt Sie, bevor er Profile löscht.
+- Wenn Ihr Assistent nicht mehr wartet, bevor das Smartphone gestartet ist, bitten Sie ihn, den Status des Smartphones erneut zu prüfen.
+- Wenn Sie ein Smartphone direkt nach dem Beenden wieder starten, warten Sie 15–30 Sekunden, während das Backup gespeichert wird.
+- Ihr API-Token wird nur über HTTPS an die Gologin-API gesendet. Es wird dem Assistenten nie angezeigt und nicht in Logs geschrieben. Erstellen Sie für jeden Computer oder Assistenten ein eigenes Token, damit Sie eines widerrufen können, ohne die anderen zu beeinträchtigen.
+
+Vollständige Einrichtungsanleitung: [gologin-mcp auf GitHub](https://github.com/gologinapp/gologin-mcp)
+
+## Siehe auch
+
+- [Was ist Cloud Android](/de/cloud-android/overview)
+- [MCP Server](/de/api-reference/ai-integrations/mcp-server)
+- [FAQ: Cloud Android](/de/cloud-android/faq)

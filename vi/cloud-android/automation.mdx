@@ -1,0 +1,88 @@
+---
+title: "Tự động hóa với MCP và ADB"
+description: "Quản lý điện thoại Cloud Android từ các trợ lý AI bằng máy chủ MCP của Gologin và kết nối với chúng bằng ADB."
+---
+
+Bạn có thể quản lý điện thoại Cloud Android từ các trợ lý AI như Claude Desktop và Cursor bằng [máy chủ MCP của Gologin](/vi/api-reference/ai-integrations/mcp-server). Bất kỳ ứng dụng khách nào hỗ trợ máy chủ MCP cục bộ đều hoạt động.
+
+## Bạn cần gì
+
+- **Node.js 22** trở lên
+- **Một mã thông báo API của Gologin.** Trong ứng dụng Gologin, mở **API & MCP** → **API** và tạo mã thông báo.
+- **Android SDK Platform-Tools 30** trở lên - chỉ khi bạn muốn điều khiển những gì diễn ra trên điện thoại (chạm, nhập văn bản, cài đặt ứng dụng). Trên macOS, chạy `brew install android-platform-tools`. Trên các hệ điều hành khác, tải Platform-Tools từ trang web dành cho nhà phát triển Android.
+
+## Thiết lập
+
+Thêm nội dung này vào tệp cấu hình của ứng dụng khách MCP và thay phần giữ chỗ bằng mã thông báo của bạn. Nếu tệp đã có khối `mcpServers`, hãy thêm `gologin-mcp` vào bên trong khối đó:
+
+```json
+{
+  "mcpServers": {
+    "gologin-mcp": {
+      "command": "npx",
+      "args": ["-y", "gologin-mcp"],
+      "env": {
+        "API_TOKEN": "your-gologin-api-token-here"
+      }
+    }
+  }
+}
+```
+
+- **Claude Desktop:** **Settings** → **Developer** → **Edit Config**, sau đó thoát hoàn toàn và khởi động lại ứng dụng.
+- **Cursor:** thêm vào `~/.cursor/mcp.json` (cho tất cả dự án) hoặc `.cursor/mcp.json` (cho một dự án). Không đưa mã thông báo của bạn vào hệ thống quản lý phiên bản.
+
+<Warning>
+  Biến phải có tên là `API_TOKEN`. `GOLOGIN_TOKEN` từ các công cụ Gologin khác không hoạt động ở đây.
+</Warning>
+
+## Bạn có thể làm gì
+
+**Điện thoại**
+
+- Tạo, chỉnh sửa và xóa hồ sơ Cloud Android, và liệt kê các điện thoại trong một không gian làm việc
+- Khởi động và dừng điện thoại, từng chiếc một hoặc theo lô tối đa 50 chiếc (trong giới hạn của gói)
+- Kiểm tra điện thoại đang chạy, đang khởi động hay đã dừng, và lấy liên kết để mở điện thoại
+- Chụp ảnh màn hình điện thoại
+
+**Bên trong điện thoại**
+
+- Đọc nội dung trên màn hình, chạm, vuốt, nhập văn bản và nhấn nút
+- Cài đặt và gỡ cài đặt ứng dụng (tệp APK), mở hoặc đóng ứng dụng
+- Mở liên kết trong trình duyệt của điện thoại
+- Tải tệp lên điện thoại và tải tệp xuống từ điện thoại
+- Chạy lệnh shell trên một điện thoại hoặc trên nhiều điện thoại cùng lúc
+- Đọc nhật ký của điện thoại
+
+**Tài khoản và proxy**
+
+- Kiểm tra thông tin tài khoản
+- Tạo, kiểm tra và chỉnh sửa proxy
+
+### Ví dụ
+
+- "Tạo một điện thoại Cloud Android tên 'Test' và khởi động nó."
+- "Cài APK này trên điện thoại Test và mở ứng dụng."
+- "Chụp ảnh màn hình điện thoại Test và cho tôi biết trên màn hình có gì."
+
+## Cách điều khiển điện thoại hoạt động (ADB)
+
+Khi điện thoại khởi động, máy chủ MCP kết nối với điện thoại bằng adb (gỡ lỗi không dây của Android). Mã ghép nối được giữ bên trong máy chủ: mã này không bao giờ được hiển thị cho trợ lý hoặc ghi vào nhật ký. Lệnh shell chạy với quyền root trên điện thoại.
+
+Điện thoại cũng xuất hiện trong `adb devices` trên máy tính của bạn, vì vậy bạn có thể dùng Android Studio, scrcpy hoặc các tập lệnh của riêng bạn với điện thoại cùng lúc.
+
+## Những điều cần biết
+
+- Giới hạn thời gian phiên vẫn áp dụng như bình thường: tổng cộng 5 phút với gói dùng thử và tối đa 1 giờ mỗi phiên với các gói trả phí. Trợ lý được yêu cầu dừng điện thoại khi hoàn tất công việc.
+- Trợ lý sẽ hỏi bạn trước khi xóa hồ sơ.
+- Nếu trợ lý ngừng chờ trước khi điện thoại khởi động xong, hãy yêu cầu trợ lý kiểm tra lại trạng thái điện thoại.
+- Nếu bạn khởi động điện thoại ngay sau khi dừng, hãy đợi 15–30 giây trong khi bản sao lưu được lưu.
+- Mã thông báo API của bạn chỉ được gửi đến API của Gologin qua HTTPS. Mã này không bao giờ được hiển thị cho trợ lý hoặc ghi vào nhật ký. Hãy tạo một mã thông báo riêng cho mỗi máy tính hoặc trợ lý, để bạn có thể thu hồi một mã mà không ảnh hưởng đến các mã khác.
+
+Hướng dẫn thiết lập đầy đủ: [gologin-mcp trên GitHub](https://github.com/gologinapp/gologin-mcp)
+
+## Xem thêm
+
+- [Cloud Android là gì](/vi/cloud-android/overview)
+- [Máy chủ MCP](/vi/api-reference/ai-integrations/mcp-server)
+- [FAQ: Cloud Android](/vi/cloud-android/faq)

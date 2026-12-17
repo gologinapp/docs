@@ -15,6 +15,7 @@ Le Serveur MCP de Gologin vous permet de gérer vos profils de navigateur par de
 - **Organisation en dossiers** — créer des dossiers et y classer vos profils
 - **Sessions de navigateur** — démarrer et arrêter des sessions de navigateur
 - **Informations du compte** — consulter l'état de votre abonnement et votre consommation
+- **Cloud Android** — créer, démarrer et arrêter des téléphones cloud et contrôler ce qui s'y passe. Consultez [Automatisation avec MCP et ADB](/fr/cloud-android/automation)
 
 ---
 
@@ -22,9 +23,10 @@ Le Serveur MCP de Gologin vous permet de gérer vos profils de navigateur par de
 
 ### Prérequis
 
-- Node.js 18 ou version supérieure
+- Node.js 22 ou version supérieure
 - Un jeton d'API Gologin
 - Un compte Gologin actif
+- Pour contrôler les téléphones Cloud Android : Android SDK Platform-Tools 30 ou version supérieure
 
 ### Obtenir votre jeton d'API
 
@@ -44,7 +46,7 @@ Le Serveur MCP de Gologin vous permet de gérer vos profils de navigateur par de
   "mcpServers": {
     "gologin-mcp": {
       "command": "npx",
-      "args": ["gologin-mcp"],
+      "args": ["-y", "gologin-mcp"],
       "env": {
         "API_TOKEN": "your-gologin-api-token-here"
       }
@@ -53,7 +55,7 @@ Le Serveur MCP de Gologin vous permet de gérer vos profils de navigateur par de
 }
 ```
 
-4. Redémarrez Claude Desktop
+4. Quittez complètement Claude Desktop, puis relancez-le
 5. Dans **Paramètres → Connectors**, vérifiez que « gologin-mcp LOCAL » apparaît
 
 ### Claude Code
@@ -65,7 +67,7 @@ Ajoutez ce qui suit dans les paramètres MCP de Claude Code :
   "mcpServers": {
     "gologin-mcp": {
       "command": "npx",
-      "args": ["gologin-mcp"],
+      "args": ["-y", "gologin-mcp"],
       "env": {
         "API_TOKEN": "your-gologin-api-token-here"
       }
@@ -76,7 +78,11 @@ Ajoutez ce qui suit dans les paramètres MCP de Claude Code :
 
 ### Cursor
 
-Utilisez la même configuration JSON dans le fichier de paramètres MCP de Cursor.
+Ajoutez la même configuration JSON dans `~/.cursor/mcp.json` (pour tous les projets) ou `.cursor/mcp.json` (pour un seul projet). Ne versionnez pas votre jeton.
+
+<Warning>
+  La variable doit s'appeler `API_TOKEN`. `GOLOGIN_TOKEN`, utilisé par d'autres outils Gologin, ne fonctionne pas ici.
+</Warning>
 
 ### Autres clients MCP
 
@@ -158,6 +164,7 @@ Le Serveur MCP est dédié à la **gestion des profils et du compte**. Pour le w
 
 ## Voir aussi
 
+- [Automatisation avec MCP et ADB](/fr/cloud-android/automation) — gérer les téléphones Cloud Android avec MCP
 - [AI Skills](/fr/api-reference/ai-integrations/ai-skills) — skills d'accès web prêtes à l'emploi pour Claude Code
 - [Web Access CLI](/fr/cli-tools/web-access) — CLI unifiée de scraping et de navigateur
 - [Agent Browser CLI](/fr/cli-tools/agent-browser) — CLI de navigateur cloud pour agents IA
