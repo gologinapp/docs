@@ -1,0 +1,88 @@
+---
+title: "Automation with MCP and ADB"
+description: "Manage Cloud Android phones from AI assistants with the Gologin MCP server and connect to them with ADB."
+---
+
+You can manage Cloud Android phones from AI assistants such as Claude Desktop and Cursor using the [Gologin MCP server](/api-reference/ai-integrations/mcp-server). Any client that supports local MCP servers works.
+
+## What you need
+
+- **Node.js 22** or newer
+- **A Gologin API token.** In the Gologin app, open **API & MCP** → **API** and generate a token.
+- **Android SDK Platform-Tools 30** or newer - only if you want to control what happens on the phone (tapping, typing, installing apps). On macOS, run `brew install android-platform-tools`. On other systems, download Platform-Tools from the Android developer site.
+
+## Setup
+
+Add this to your MCP client's config file and replace the placeholder with your token. If the file already has an `mcpServers` block, add `gologin-mcp` inside it:
+
+```json
+{
+  "mcpServers": {
+    "gologin-mcp": {
+      "command": "npx",
+      "args": ["-y", "gologin-mcp"],
+      "env": {
+        "API_TOKEN": "your-gologin-api-token-here"
+      }
+    }
+  }
+}
+```
+
+- **Claude Desktop:** **Settings** → **Developer** → **Edit Config**, then fully quit and restart the app.
+- **Cursor:** add it to `~/.cursor/mcp.json` (for all projects) or `.cursor/mcp.json` (for one project). Keep your token out of version control.
+
+<Warning>
+  The variable must be named `API_TOKEN`. `GOLOGIN_TOKEN` from other Gologin tools doesn't work here.
+</Warning>
+
+## What you can do
+
+**Phones**
+
+- Create, edit and delete Cloud Android profiles, and list the phones in a workspace
+- Start and stop phones, one at a time or in batches of up to 50 (within your plan's limits)
+- Check whether a phone is running, starting or stopped, and get a link to open it
+- Take a screenshot of the phone's screen
+
+**Inside the phone**
+
+- Read what's on the screen, tap, swipe, type text and press buttons
+- Install and uninstall apps (APK files), and open or close apps
+- Open links in the phone's browser
+- Upload files to the phone and download files from it
+- Run shell commands, on one phone or on many at once
+- Read the phone's logs
+
+**Account and proxies**
+
+- Check your account information
+- Create, check and edit proxies
+
+### Examples
+
+- "Create a Cloud Android phone named 'Test' and start it."
+- "Install this APK on phone Test and open the app."
+- "Take a screenshot of phone Test and tell me what's on the screen."
+
+## How phone control works (ADB)
+
+When a phone starts, the MCP server connects to it with adb (Android wireless debugging). The pairing code stays inside the server: it's never shown to the assistant or written to logs. Shell commands run as root on the phone.
+
+The phone also appears in `adb devices` on your computer, so you can use Android Studio, scrcpy or your own scripts with it at the same time.
+
+## Things to know
+
+- Session time limits apply as usual: 5 minutes in total on the trial and up to 1 hour per session on paid plans. The assistant is told to stop phones when the work is done.
+- The assistant asks you before deleting profiles.
+- If your assistant stops waiting before the phone has started, ask it to check the phone's status again.
+- If you start a phone right after stopping it, wait 15–30 seconds while its backup is saved.
+- Your API token is sent only to the Gologin API over HTTPS. It's never shown to the assistant or written to logs. Create a separate token for each computer or assistant, so you can revoke one without affecting the others.
+
+Full setup guide: [gologin-mcp on GitHub](https://github.com/gologinapp/gologin-mcp)
+
+## See also
+
+- [What is Cloud Android](/cloud-android/overview)
+- [MCP Server](/api-reference/ai-integrations/mcp-server)
+- [FAQ: Cloud Android](/cloud-android/faq)

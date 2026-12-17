@@ -234,6 +234,8 @@
                 "pages": [
                   "cloud-android/overview",
                   "cloud-android/using-the-phone",
+                  "cloud-android/apps-on-the-phone",
+                  "cloud-android/automation",
                   "cloud-android/faq"
                 ]
               },
