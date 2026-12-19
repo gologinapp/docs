@@ -1,17 +1,25 @@
 ---
 title: "O que é o Cloud Android"
-description: "Execute celulares Android reais na nuvem pelo app Gologin: quem pode usar, limites, como executar um celular, instalar apps e adicionar um proxy."
+description: "Execute celulares Android reais na nuvem pelo Gologin: quem pode usar, limites, como executar um celular, backups, exclusão de um celular e proxies."
 ---
 
-O **Cloud Android** permite executar celulares Android reais na nuvem diretamente pelo app Gologin, sem precisar de um celular físico. Cada perfil do Cloud Android é um celular separado, com seus próprios apps e dados, então você pode trabalhar com apps móveis (por exemplo, o Instagram) da mesma forma que trabalha com perfis de navegador.
+O **Cloud Android** permite executar celulares Android reais na nuvem, sem precisar de um celular físico. Cada perfil do Cloud Android é um celular separado, com seus próprios apps e dados, então você pode trabalhar com apps móveis (por exemplo, o Instagram) da mesma forma que trabalha com perfis de navegador. O Cloud Android funciona tanto no app Gologin para desktop quanto no navegador.
+
+O que você recebe com cada celular:
+
+- Um dispositivo real com Android 15 ou 16 e um fingerprint realista que corresponde ao modelo do celular
+- Google Play e serviços do Google, para instalar apps pela Play Store
+- Fuso horário, localização e idioma definidos automaticamente a partir do seu proxy
+- Backups automáticos de apps, logins e dados entre uma execução e outra
+- Um app de IA integrado que gera vídeos e imagens direto no celular
 
 ## Quem pode usar
 
-O Cloud Android é gratuito em todos os planos pagos do Gologin. Usuários do período de teste gratuito também podem usá-lo durante o teste, se tiverem se cadastrado com o Google.
+O Cloud Android é gratuito em todos os planos pagos do Gologin. No período de teste gratuito, ele está disponível apenas se você se cadastrou com o Google.
 
 | | Celulares correndo ao mesmo tempo | Limite de tempo |
 | --- | --- | --- |
-| Teste (cadastro com Google) | 1 | 5 minutos no total |
+| Teste (somente cadastro com Google) | 1 | 5 minutos no total |
 | Planos pagos | 1 | 1 hora por sessão |
 
 Quando o tempo acaba, a sessão é encerrada automaticamente e seus dados são salvos. Os planos pagos não têm limite mensal: você pode iniciar uma nova sessão imediatamente.
@@ -33,17 +41,31 @@ O número de celulares correndo no momento é exibido no topo da página (**Atua
 
 A janela do celular tem os botões padrão do Android, além de ferramentas no lado direito, como captura de tela, envio e download de arquivos, rotação da tela, volume, localização e energia. Veja em [Usando o celular](/pt/cloud-android/using-the-phone) como cada um deles funciona.
 
-Para instalar o Google Play, toque no ícone do **Google** na tela inicial. Você também pode usar a **Aurora Store**, o **F-Droid** ou o **Uptodown**, que já vêm pré-instalados. Apps, logins e outros dados permanecem no perfil entre uma execução e outra.
+Um widget de status da conexão na tela inicial do celular mostra rapidamente se o celular está online.
+
+Para instalar o Google Play, outras lojas de apps ou arquivos APK, e para usar o gerador de IA integrado, veja [Apps no celular](/pt/cloud-android/apps-on-the-phone).
 
 ![Cloud Android Prone Ui](/images/cloud_android_prone_ui.png "Cloud Android Prone Ui")
 
+## Backups
+
+Todo perfil do Cloud Android tem backup automático. Apps instalados, logins, cookies e outros dados são salvos quando o celular é parado e restaurados na próxima execução, para que você continue de onde parou. Isso também funciona quando o celular para por inatividade ou porque o tempo da sessão acabou.
+
 <Note>
-  Nem todo app Android funciona no Cloud Android. Se um app não abrir, tente acessar o site dele no navegador.
+  O backup leva alguns segundos depois que o celular para. Se quiser iniciar o celular de novo logo em seguida, aguarde de 15 a 30 segundos.
 </Note>
+
+## Excluindo um celular
+
+Quando você exclui um perfil do Cloud Android, todos os dados dele são removidos permanentemente do armazenamento, incluindo arquivos, dados de apps e logins salvos. A exclusão completa leva de 5 a 30 dias.
 
 ## Proxies
 
 Os celulares do Cloud Android funcionam em servidores do Gologin, então, sem um proxy, sites e apps veem o endereço IP do servidor, e não o seu. Adicione um proxy ao perfil da mesma forma que nos perfis de navegador: todos os tipos de proxy são compatíveis, incluindo os proxies do Gologin e os seus próprios. Proxies móveis parecem mais naturais para um celular, mas qualquer tipo funciona.
+
+**O celular se ajusta ao seu proxy.** O fuso horário, a localização GPS e o idioma do sistema são definidos automaticamente a partir do país do seu proxy, para que o celular fique coerente com o IP. O idioma da interface é inglês por padrão.
+
+**Trocando o proxy com o celular em execução.** Você pode trocar o proxy de um perfil enquanto o celular está em execução. O novo proxy é aplicado sem reiniciar completamente.
 
 ## Tempo limite de inatividade
 
@@ -52,5 +74,7 @@ Se um celular em execução ficar **15 minutos** sem atividade, ele é interromp
 ## Veja também
 
 - [Usando o celular](/pt/cloud-android/using-the-phone)
+- [Apps no celular](/pt/cloud-android/apps-on-the-phone)
+- [Automação com MCP e ADB](/pt/cloud-android/automation)
 - [FAQ: Cloud Android](/pt/cloud-android/faq)
 - [Adicionando e gerenciando proxies](/pt/proxy/proxy-management/adding-proxies)

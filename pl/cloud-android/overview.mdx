@@ -1,17 +1,25 @@
 ---
 title: "Czym jest Cloud Android"
-description: "Uruchamiaj prawdziwe telefony z Androidem w chmurze z poziomu aplikacji Gologin: kto może z nich korzystać, limity, jak uruchomić telefon, zainstalować aplikacje i dodać proxy."
+description: "Uruchamiaj prawdziwe telefony z Androidem w chmurze z poziomu Gologin: kto może z nich korzystać, limity, jak uruchomić telefon, kopie zapasowe, usuwanie telefonu i proxy."
 ---
 
-**Cloud Android** pozwala uruchamiać prawdziwe telefony z Androidem w chmurze, bezpośrednio z aplikacji Gologin - bez potrzeby posiadania fizycznego telefonu. Każdy profil Cloud Android to osobny telefon z własnymi aplikacjami i danymi, więc z aplikacjami mobilnymi (na przykład Instagramem) pracujesz tak samo jak z profilami przeglądarki.
+**Cloud Android** pozwala uruchamiać prawdziwe telefony z Androidem w chmurze - bez potrzeby posiadania fizycznego telefonu. Każdy profil Cloud Android to osobny telefon z własnymi aplikacjami i danymi, więc z aplikacjami mobilnymi (na przykład Instagramem) pracujesz tak samo jak z profilami przeglądarki. Cloud Android działa zarówno w aplikacji desktopowej Gologin, jak i w przeglądarce.
+
+Co dostajesz z każdym telefonem:
+
+- Prawdziwe urządzenie z Androidem 15 lub 16 z realistycznym fingerprintem dopasowanym do modelu telefonu
+- Google Play i usługi Google, dzięki czemu możesz instalować aplikacje ze Sklepu Play
+- Strefę czasową, lokalizację i język ustawiane automatycznie na podstawie proxy
+- Automatyczne kopie zapasowe aplikacji, loginów i danych między uruchomieniami
+- Wbudowaną aplikację AI, która generuje filmy i obrazy bezpośrednio na telefonie
 
 ## Kto może z niego korzystać
 
-Cloud Android jest bezpłatny we wszystkich płatnych planach Gologin. Użytkownicy okresu próbnego również mogą z niego korzystać w trakcie okresu próbnego, jeśli zarejestrowali się przez Google.
+Cloud Android jest bezpłatny we wszystkich płatnych planach Gologin. W okresie próbnym jest dostępny tylko wtedy, gdy zarejestrowałeś się przez Google.
 
 | | Telefony działające jednocześnie | Limit czasu |
 | --- | --- | --- |
-| Okres próbny (rejestracja przez Google) | 1 | Łącznie 5 minut |
+| Okres próbny (tylko rejestracja przez Google) | 1 | Łącznie 5 minut |
 | Plany płatne | 1 | 1 godzina na sesję |
 
 Gdy czas się skończy, sesja kończy się automatycznie, a Twoje dane zostają zapisane. Plany płatne nie mają limitu miesięcznego - możesz od razu rozpocząć nową sesję.
@@ -33,17 +41,31 @@ Liczba aktualnie działających telefonów jest wyświetlana u góry strony (**C
 
 W oknie telefonu znajdziesz standardowe przyciski Androida oraz narzędzia po prawej stronie - na przykład zrzuty ekranu, wysyłanie i pobieranie plików, obracanie ekranu, głośność, lokalizację i zasilanie. Jak działa każde z nich, dowiesz się z artykułu [Korzystanie z telefonu](/pl/cloud-android/using-the-phone).
 
-Aby zainstalować Google Play, stuknij ikonę **Google** na ekranie głównym. Możesz też korzystać z **Aurora Store**, **F-Droid** lub **Uptodown**, które są zainstalowane fabrycznie. Aplikacje, loginy i inne dane pozostają w profilu między kolejnymi uruchomieniami.
+Widżet stanu połączenia na ekranie głównym telefonu pokazuje od razu, czy telefon jest online.
+
+Jak zainstalować Google Play, inne sklepy z aplikacjami lub pliki APK oraz jak korzystać z wbudowanego generatora AI, dowiesz się z artykułu [Aplikacje na telefonie](/pl/cloud-android/apps-on-the-phone).
 
 ![Cloud Android Prone Ui](/images/cloud_android_prone_ui.png "Cloud Android Prone Ui")
 
+## Kopie zapasowe
+
+Każdy profil Cloud Android ma automatyczną kopię zapasową. Zainstalowane aplikacje, loginy, pliki cookie i inne dane są zapisywane, gdy telefon się zatrzymuje, i przywracane przy następnym uruchomieniu, więc kontynuujesz pracę tam, gdzie ją przerwałeś. Działa to także wtedy, gdy telefon zatrzyma się z powodu bezczynności lub dlatego, że skończył się czas sesji.
+
 <Note>
-  Nie każda aplikacja na Androida działa w Cloud Android. Jeśli aplikacja się nie otwiera, spróbuj zamiast tego otworzyć jej stronę internetową w przeglądarce.
+  Zapisanie kopii zapasowej trwa kilka sekund po zatrzymaniu telefonu. Jeśli chcesz od razu ponownie uruchomić telefon, odczekaj 15–30 sekund.
 </Note>
+
+## Usuwanie telefonu
+
+Gdy usuniesz profil Cloud Android, wszystkie jego dane zostaną trwale usunięte z serwerów, w tym pliki, dane aplikacji i zapisane loginy. Pełne usunięcie trwa od 5 do 30 dni.
 
 ## Proxy
 
 Telefony Cloud Android działają na serwerach Gologin, więc bez proxy strony internetowe i aplikacje widzą adres IP serwera, a nie Twój. Dodaj proxy do profilu tak samo jak w przypadku profili przeglądarki - obsługiwane są wszystkie typy proxy, w tym proxy Gologin i Twoje własne. Mobilne proxy wyglądają najbardziej naturalnie w przypadku telefonu, ale działa każdy typ.
+
+**Telefon dopasowuje się do proxy.** Strefa czasowa, lokalizacja GPS i język systemu są ustawiane automatycznie na podstawie kraju proxy, więc telefon jest spójny ze swoim adresem IP. Domyślnym językiem interfejsu jest angielski.
+
+**Zmiana proxy w działającym telefonie.** Możesz zmienić proxy profilu, gdy telefon jest uruchomiony. Nowe proxy zaczyna działać bez pełnego restartu.
 
 ## Limit czasu bezczynności
 
@@ -52,5 +74,7 @@ Jeśli działający telefon nie wykazuje aktywności przez **15 minut**, zatrzym
 ## Zobacz także
 
 - [Korzystanie z telefonu](/pl/cloud-android/using-the-phone)
+- [Aplikacje na telefonie](/pl/cloud-android/apps-on-the-phone)
+- [Automatyzacja z MCP i ADB](/pl/cloud-android/automation)
 - [FAQ: Cloud Android](/pl/cloud-android/faq)
 - [Dodawanie proxy i zarządzanie nimi](/pl/proxy/proxy-management/adding-proxies)

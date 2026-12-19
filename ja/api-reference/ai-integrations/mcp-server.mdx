@@ -15,6 +15,7 @@ Gologin MCPサーバーを使うと、[Model Context Protocol](https://modelcont
 - **フォルダ整理** — フォルダの作成とプロファイルの整理
 - **ブラウザセッション** — ブラウザセッションの開始と停止
 - **アカウント情報** — サブスクリプションの状態と使用状況の確認
+- **Cloud Android** — クラウドスマートフォンの作成、起動、停止と、スマートフォン上の操作。[MCP と ADB による自動化](/ja/cloud-android/automation)をご覧ください
 
 ---
 
@@ -22,9 +23,10 @@ Gologin MCPサーバーを使うと、[Model Context Protocol](https://modelcont
 
 ### 要件
 
-- Node.js 18 以上
+- Node.js 22 以上
 - Gologin の API トークン
 - 有効な Gologin アカウント
+- Cloud Android スマートフォンを操作する場合: Android SDK Platform-Tools 30 以上
 
 ### API トークンを取得する
 
@@ -44,7 +46,7 @@ Gologin MCPサーバーを使うと、[Model Context Protocol](https://modelcont
   "mcpServers": {
     "gologin-mcp": {
       "command": "npx",
-      "args": ["gologin-mcp"],
+      "args": ["-y", "gologin-mcp"],
       "env": {
         "API_TOKEN": "your-gologin-api-token-here"
       }
@@ -53,7 +55,7 @@ Gologin MCPサーバーを使うと、[Model Context Protocol](https://modelcont
 }
 ```
 
-4. Claude Desktop を再起動します
+4. Claude Desktop を完全に終了してから再起動します
 5. **設定 → Connectors** に「gologin-mcp LOCAL」が表示されていることを確認します
 
 ### Claude Code
@@ -65,7 +67,7 @@ Claude Code のMCP設定に次の内容を追加します:
   "mcpServers": {
     "gologin-mcp": {
       "command": "npx",
-      "args": ["gologin-mcp"],
+      "args": ["-y", "gologin-mcp"],
       "env": {
         "API_TOKEN": "your-gologin-api-token-here"
       }
@@ -76,7 +78,11 @@ Claude Code のMCP設定に次の内容を追加します:
 
 ### Cursor
 
-Cursor のMCP設定ファイルに、同じJSON設定を使用します。
+同じJSON設定を `~/.cursor/mcp.json`(すべてのプロジェクト用)または `.cursor/mcp.json`(1 つのプロジェクト用)に追加します。トークンはバージョン管理に含めないでください。
+
+<Warning>
+  変数名は `API_TOKEN` にする必要があります。他の Gologin ツールで使う `GOLOGIN_TOKEN` は、ここでは機能しません。
+</Warning>
 
 ### その他のMCPクライアント
 
@@ -158,6 +164,7 @@ MCPサーバーは**プロファイルとアカウントの管理**に特化し�
 
 ## 関連情報
 
+- [MCP と ADB による自動化](/ja/cloud-android/automation) — MCP で Cloud Android スマートフォンを管理
 - [AIスキル](/ja/api-reference/ai-integrations/ai-skills) — Claude Code ですぐに使えるWebアクセス用スキル
 - [Web Access CLI](/ja/cli-tools/web-access) — スクレイピングとブラウザ操作を統合したCLI
 - [Agent Browser CLI](/ja/cli-tools/agent-browser) — AIエージェント向けのクラウドブラウザCLI

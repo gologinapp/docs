@@ -15,6 +15,7 @@ MCP-сервер Gologin позволяет управлять профилям�
 - **Организация по папкам** — создание папок и распределение профилей по ним
 - **Сессии браузера** — запуск и остановка сессий браузера
 - **Информация об аккаунте** — проверка статуса подписки и использования
+- **Cloud Android** — создание, запуск и остановка облачных телефонов и управление тем, что на них происходит. См. статью [Автоматизация через MCP и ADB](/ru/cloud-android/automation)
 
 ---
 
@@ -22,9 +23,10 @@ MCP-сервер Gologin позволяет управлять профилям�
 
 ### Требования
 
-- Node.js 18 или выше
+- Node.js 22 или выше
 - API-токен Gologin
 - Активный аккаунт Gologin
+- Для управления телефонами Cloud Android: Android SDK Platform-Tools 30 или выше
 
 ### Получение API-токена
 
@@ -44,7 +46,7 @@ MCP-сервер Gologin позволяет управлять профилям�
   "mcpServers": {
     "gologin-mcp": {
       "command": "npx",
-      "args": ["gologin-mcp"],
+      "args": ["-y", "gologin-mcp"],
       "env": {
         "API_TOKEN": "your-gologin-api-token-here"
       }
@@ -53,7 +55,7 @@ MCP-сервер Gologin позволяет управлять профилям�
 }
 ```
 
-4. Перезапустите Claude Desktop
+4. Полностью закройте Claude Desktop и запустите его снова
 5. Откройте **Настройки → Connectors** и проверьте, что там есть "gologin-mcp LOCAL"
 
 ### Claude Code
@@ -65,7 +67,7 @@ MCP-сервер Gologin позволяет управлять профилям�
   "mcpServers": {
     "gologin-mcp": {
       "command": "npx",
-      "args": ["gologin-mcp"],
+      "args": ["-y", "gologin-mcp"],
       "env": {
         "API_TOKEN": "your-gologin-api-token-here"
       }
@@ -76,7 +78,11 @@ MCP-сервер Gologin позволяет управлять профилям�
 
 ### Cursor
 
-Используйте ту же JSON-конфигурацию в файле настроек MCP в Cursor.
+Добавьте ту же JSON-конфигурацию в `~/.cursor/mcp.json` (для всех проектов) или `.cursor/mcp.json` (для одного проекта). Не добавляйте токен в систему контроля версий.
+
+<Warning>
+  Переменная должна называться `API_TOKEN`. `GOLOGIN_TOKEN` из других инструментов Gologin здесь не работает.
+</Warning>
 
 ### Другие клиенты MCP
 
@@ -158,6 +164,7 @@ MCP-сервер предназначен для **управления проф
 
 ## См. также
 
+- [Автоматизация через MCP и ADB](/ru/cloud-android/automation) — управление телефонами Cloud Android через MCP
 - [AI Skills](/ru/api-reference/ai-integrations/ai-skills) — готовые навыки веб-доступа для Claude Code
 - [Web Access CLI](/ru/cli-tools/web-access) — единый CLI для скрейпинга и работы с браузером
 - [Agent Browser CLI](/ru/cli-tools/agent-browser) — CLI для облачного браузера для ИИ-агентов

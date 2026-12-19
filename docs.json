@@ -234,6 +234,8 @@
                 "pages": [
                   "cloud-android/overview",
                   "cloud-android/using-the-phone",
+                  "cloud-android/apps-on-the-phone",
+                  "cloud-android/automation",
                   "cloud-android/faq"
                 ]
               },
@@ -704,6 +706,8 @@
                 "pages": [
                   "de/cloud-android/overview",
                   "de/cloud-android/using-the-phone",
+                  "de/cloud-android/apps-on-the-phone",
+                  "de/cloud-android/automation",
                   "de/cloud-android/faq"
                 ]
               },
@@ -1174,6 +1178,8 @@
                 "pages": [
                   "es/cloud-android/overview",
                   "es/cloud-android/using-the-phone",
+                  "es/cloud-android/apps-on-the-phone",
+                  "es/cloud-android/automation",
                   "es/cloud-android/faq"
                 ]
               },
@@ -1644,6 +1650,8 @@
                 "pages": [
                   "fr/cloud-android/overview",
                   "fr/cloud-android/using-the-phone",
+                  "fr/cloud-android/apps-on-the-phone",
+                  "fr/cloud-android/automation",
                   "fr/cloud-android/faq"
                 ]
               },
@@ -2114,6 +2122,8 @@
                 "pages": [
                   "ja/cloud-android/overview",
                   "ja/cloud-android/using-the-phone",
+                  "ja/cloud-android/apps-on-the-phone",
+                  "ja/cloud-android/automation",
                   "ja/cloud-android/faq"
                 ]
               },
@@ -2584,6 +2594,8 @@
                 "pages": [
                   "pl/cloud-android/overview",
                   "pl/cloud-android/using-the-phone",
+                  "pl/cloud-android/apps-on-the-phone",
+                  "pl/cloud-android/automation",
                   "pl/cloud-android/faq"
                 ]
               },
@@ -3054,6 +3066,8 @@
                 "pages": [
                   "pt/cloud-android/overview",
                   "pt/cloud-android/using-the-phone",
+                  "pt/cloud-android/apps-on-the-phone",
+                  "pt/cloud-android/automation",
                   "pt/cloud-android/faq"
                 ]
               },
@@ -3524,6 +3538,8 @@
                 "pages": [
                   "ru/cloud-android/overview",
                   "ru/cloud-android/using-the-phone",
+                  "ru/cloud-android/apps-on-the-phone",
+                  "ru/cloud-android/automation",
                   "ru/cloud-android/faq"
                 ]
               },
@@ -3994,6 +4010,8 @@
                 "pages": [
                   "vi/cloud-android/overview",
                   "vi/cloud-android/using-the-phone",
+                  "vi/cloud-android/apps-on-the-phone",
+                  "vi/cloud-android/automation",
                   "vi/cloud-android/faq"
                 ]
               },
@@ -4464,6 +4482,8 @@
                 "pages": [
                   "zh/cloud-android/overview",
                   "zh/cloud-android/using-the-phone",
+                  "zh/cloud-android/apps-on-the-phone",
+                  "zh/cloud-android/automation",
                   "zh/cloud-android/faq"
                 ]
               },

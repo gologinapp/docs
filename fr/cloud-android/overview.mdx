@@ -1,17 +1,25 @@
 ---
 title: "Qu'est-ce que Cloud Android"
-description: "Exécutez de vrais téléphones Android dans le cloud depuis l'application Gologin : qui peut l'utiliser, limites, comment lancer un téléphone, installer des applications et ajouter un proxy."
+description: "Exécutez de vrais téléphones Android dans le cloud depuis Gologin : qui peut l'utiliser, limites, comment lancer un téléphone, sauvegardes, suppression d'un téléphone et proxys."
 ---
 
-**Cloud Android** vous permet d'exécuter de vrais téléphones Android dans le cloud directement depuis l'application Gologin, sans avoir besoin d'un téléphone physique. Chaque profil Cloud Android est un téléphone distinct avec ses propres applications et ses propres données, ce qui vous permet de travailler avec des applications mobiles (par exemple Instagram) de la même manière qu'avec des profils de navigateur.
+**Cloud Android** vous permet d'exécuter de vrais téléphones Android dans le cloud, sans avoir besoin d'un téléphone physique. Chaque profil Cloud Android est un téléphone distinct avec ses propres applications et ses propres données, ce qui vous permet de travailler avec des applications mobiles (par exemple Instagram) de la même manière qu'avec des profils de navigateur. Cloud Android fonctionne aussi bien dans l'application de bureau Gologin que dans le navigateur.
+
+Ce que vous obtenez avec chaque téléphone :
+
+- Un véritable appareil sous Android 15 ou 16, avec une empreinte réaliste qui correspond à son modèle de téléphone
+- Google Play et les services Google, pour installer des applications depuis le Play Store
+- Le fuseau horaire, la localisation et la langue définis automatiquement selon votre proxy
+- Des sauvegardes automatiques des applications, des identifiants de connexion et des données entre les lancements
+- Une application d'IA intégrée qui génère des vidéos et des images directement sur le téléphone
 
 ## Qui peut l'utiliser
 
-Cloud Android est gratuit pour tous les forfaits payants de Gologin. Les utilisateurs de la période d'essai gratuite peuvent également l'utiliser pendant l'essai s'ils se sont inscrits avec Google.
+Cloud Android est gratuit pour tous les forfaits payants de Gologin. Pendant l'essai gratuit, il n'est disponible que si vous vous êtes inscrit avec Google.
 
 | | Téléphones en cours d'exécution simultanée | Limite de temps |
 | --- | --- | --- |
-| Essai (inscription avec Google) | 1 | 5 minutes au total |
+| Essai (inscription avec Google uniquement) | 1 | 5 minutes au total |
 | Forfaits payants | 1 | 1 heure par session |
 
 Une fois le temps écoulé, la session se termine automatiquement et vos données sont enregistrées. Les forfaits payants n'ont pas de limite mensuelle : vous pouvez démarrer une nouvelle session immédiatement.
@@ -33,17 +41,31 @@ Le nombre de téléphones en cours d'exécution est affiché en haut de la page 
 
 La fenêtre du téléphone contient les boutons Android standard ainsi que des outils sur le côté droit, par exemple : captures d'écran, envoi et téléchargement de fichiers, rotation de l'écran, volume, localisation et alimentation. Consultez [Utiliser le téléphone](/fr/cloud-android/using-the-phone) pour savoir comment fonctionne chacun d'eux.
 
-Pour installer Google Play, touchez l'icône **Google** sur l'écran d'accueil. Vous pouvez aussi utiliser **Aurora Store**, **F-Droid** ou **Uptodown**, qui sont préinstallés. Les applications, les identifiants de connexion et les autres données restent dans le profil entre les lancements.
+Un widget d'état de la connexion sur l'écran d'accueil du téléphone indique en un coup d'œil si le téléphone est en ligne.
+
+Pour installer Google Play, d'autres boutiques d'applications ou des fichiers APK, et pour utiliser le générateur d'IA intégré, consultez [Applications sur le téléphone](/fr/cloud-android/apps-on-the-phone).
 
 ![Cloud Android Prone Ui](/images/cloud_android_prone_ui.png "Cloud Android Prone Ui")
 
+## Sauvegardes
+
+Chaque profil Cloud Android est sauvegardé automatiquement. Les applications installées, les identifiants de connexion, les cookies et les autres données sont enregistrés à l'arrêt du téléphone et restaurés au lancement suivant : vous reprenez là où vous vous étiez arrêté. Cela fonctionne aussi lorsque le téléphone s'arrête à cause du délai d'inactivité ou parce que le temps de session est écoulé.
+
 <Note>
-  Toutes les applications Android ne fonctionnent pas dans Cloud Android. Si une application ne s'ouvre pas, essayez plutôt d'utiliser son site web dans le navigateur.
+  La sauvegarde prend quelques secondes après l'arrêt du téléphone. Si vous voulez relancer le téléphone tout de suite, attendez 15 à 30 secondes.
 </Note>
+
+## Supprimer un téléphone
+
+Lorsque vous supprimez un profil Cloud Android, toutes ses données sont définitivement effacées du stockage, y compris les fichiers, les données des applications et les identifiants de connexion enregistrés. La suppression complète prend de 5 à 30 jours.
 
 ## Proxys
 
 Les téléphones Cloud Android fonctionnent sur les serveurs de Gologin. Sans proxy, les sites web et les applications voient donc l'adresse IP du serveur, et non la vôtre. Ajoutez un proxy au profil de la même manière que pour les profils de navigateur : tous les types de proxy sont pris en charge, y compris les proxys Gologin et les vôtres. Les proxys mobiles paraissent les plus naturels pour un téléphone, mais tous les types fonctionnent.
+
+**Le téléphone s'adapte à votre proxy.** Le fuseau horaire, la localisation GPS et la langue du système sont définis automatiquement selon le pays de votre proxy, afin que le téléphone soit cohérent avec son adresse IP. La langue de l'interface est l'anglais par défaut.
+
+**Changer le proxy d'un téléphone en cours d'exécution.** Vous pouvez changer le proxy d'un profil pendant que le téléphone fonctionne. Le nouveau proxy s'applique sans redémarrage complet.
 
 ## Délai d'inactivité
 
@@ -52,5 +74,7 @@ Si un téléphone en cours d'exécution reste inactif pendant **15 minutes**, il
 ## Voir aussi
 
 - [Utiliser le téléphone](/fr/cloud-android/using-the-phone)
+- [Applications sur le téléphone](/fr/cloud-android/apps-on-the-phone)
+- [Automatisation avec MCP et ADB](/fr/cloud-android/automation)
 - [FAQ : Cloud Android](/fr/cloud-android/faq)
 - [Ajouter et gérer des proxys](/fr/proxy/proxy-management/adding-proxies)

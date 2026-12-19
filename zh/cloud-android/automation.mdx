@@ -1,0 +1,88 @@
+---
+title: "通过 MCP 和 ADB 实现自动化"
+description: "使用 Gologin MCP 服务器从 AI 助手管理 Cloud Android 手机，并通过 ADB 连接手机。"
+---
+
+您可以使用 [Gologin MCP 服务器](/zh/api-reference/ai-integrations/mcp-server)，从 Claude Desktop 和 Cursor 等 AI 助手管理 Cloud Android 手机。任何支持本地 MCP 服务器的客户端都可以使用。
+
+## 准备工作
+
+- **Node.js 22** 或更高版本
+- **Gologin API 令牌。** 在 Gologin 应用中打开 **API & MCP** → **API** 并生成令牌。
+- **Android SDK Platform-Tools 30** 或更高版本：仅在您需要控制手机上的操作（点按、输入文本、安装应用）时需要。在 macOS 上运行 `brew install android-platform-tools`。在其他系统上，请从 Android 开发者网站下载 Platform-Tools。
+
+## 设置
+
+将以下内容添加到 MCP 客户端的配置文件中，并将占位符替换为您的令牌。如果文件中已有 `mcpServers` 块，请将 `gologin-mcp` 添加到其中：
+
+```json
+{
+  "mcpServers": {
+    "gologin-mcp": {
+      "command": "npx",
+      "args": ["-y", "gologin-mcp"],
+      "env": {
+        "API_TOKEN": "your-gologin-api-token-here"
+      }
+    }
+  }
+}
+```
+
+- **Claude Desktop：** **Settings** → **Developer** → **Edit Config**，然后完全退出并重新启动应用。
+- **Cursor：** 添加到 `~/.cursor/mcp.json`（适用于所有项目）或 `.cursor/mcp.json`（适用于单个项目）。请勿将令牌提交到版本控制系统。
+
+<Warning>
+  变量名必须为 `API_TOKEN`。其他 Gologin 工具使用的 `GOLOGIN_TOKEN` 在这里无效。
+</Warning>
+
+## 您可以做什么
+
+**手机**
+
+- 创建、编辑和删除 Cloud Android 配置文件，并列出工作区中的手机
+- 启动和停止手机，可以逐个操作，也可以每批最多 50 部批量操作（在套餐限制范围内）
+- 查看手机是否正在运行、正在启动或已停止，并获取打开手机的链接
+- 对手机屏幕截图
+
+**手机内部**
+
+- 读取屏幕内容、点按、滑动、输入文本和按下按键
+- 安装和卸载应用（APK 文件），以及打开或关闭应用
+- 在手机浏览器中打开链接
+- 向手机上传文件以及从手机下载文件
+- 在一部或多部手机上同时运行 shell 命令
+- 读取手机日志
+
+**账户和代理**
+
+- 查看账户信息
+- 创建、检查和编辑代理
+
+### 示例
+
+- "创建一部名为 'Test' 的 Cloud Android 手机并启动它。"
+- "在手机 Test 上安装这个 APK 并打开应用。"
+- "对手机 Test 截图，并告诉我屏幕上有什么。"
+
+## 手机控制的工作原理（ADB）
+
+手机启动后，MCP 服务器会通过 adb（Android 无线调试）连接手机。配对码只保留在服务器内部：不会展示给助手，也不会写入日志。Shell 命令在手机上以 root 权限运行。
+
+手机也会出现在您电脑上的 `adb devices` 中，因此您可以同时使用 Android Studio、scrcpy 或自己的脚本操作它。
+
+## 注意事项
+
+- 会话时间限制照常适用：试用版总计 5 分钟，付费套餐每次会话最长 1 小时。助手会被要求在工作完成后停止手机。
+- 删除配置文件前，助手会先询问您。
+- 如果助手在手机启动完成前就停止了等待，请让它再次检查手机状态。
+- 如果您在停止手机后立即重新启动，请等待 15–30 秒，以便保存备份。
+- 您的 API 令牌只会通过 HTTPS 发送到 Gologin API，不会展示给助手，也不会写入日志。请为每台电脑或每个助手创建单独的令牌，这样可以撤销其中一个而不影响其他令牌。
+
+完整设置指南：[GitHub 上的 gologin-mcp](https://github.com/gologinapp/gologin-mcp)
+
+## 另请参阅
+
+- [什么是 Cloud Android](/zh/cloud-android/overview)
+- [MCP 服务器](/zh/api-reference/ai-integrations/mcp-server)
+- [常见问题：Cloud Android](/zh/cloud-android/faq)

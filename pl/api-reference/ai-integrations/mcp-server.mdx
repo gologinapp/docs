@@ -15,6 +15,7 @@ Gologin MCP Server pozwala zarządzać profilami przeglądarki w rozmowach z AI 
 - **Organizacja w folderach** — tworzenie folderów i porządkowanie profili
 - **Sesje przeglądarki** — uruchamianie i zatrzymywanie sesji przeglądarki
 - **Informacje o koncie** — sprawdzanie statusu subskrypcji i zużycia
+- **Cloud Android** — tworzenie, uruchamianie i zatrzymywanie telefonów w chmurze oraz sterowanie tym, co się na nich dzieje. Zobacz [Automatyzacja z MCP i ADB](/pl/cloud-android/automation)
 
 ---
 
@@ -22,9 +23,10 @@ Gologin MCP Server pozwala zarządzać profilami przeglądarki w rozmowach z AI 
 
 ### Wymagania
 
-- Node.js 18 lub nowszy
+- Node.js 22 lub nowszy
 - Token API Gologin
 - Aktywne konto Gologin
+- Do sterowania telefonami Cloud Android: Android SDK Platform-Tools 30 lub nowsze
 
 ### Jak uzyskać token API
 
@@ -44,7 +46,7 @@ Gologin MCP Server pozwala zarządzać profilami przeglądarki w rozmowach z AI 
   "mcpServers": {
     "gologin-mcp": {
       "command": "npx",
-      "args": ["gologin-mcp"],
+      "args": ["-y", "gologin-mcp"],
       "env": {
         "API_TOKEN": "your-gologin-api-token-here"
       }
@@ -53,7 +55,7 @@ Gologin MCP Server pozwala zarządzać profilami przeglądarki w rozmowach z AI 
 }
 ```
 
-4. Uruchom Claude Desktop ponownie
+4. Całkowicie zamknij Claude Desktop i uruchom go ponownie
 5. Sprawdź w **Settings → Connectors**, czy widnieje "gologin-mcp LOCAL"
 
 ### Claude Code
@@ -65,7 +67,7 @@ Dodaj do ustawień MCP w Claude Code:
   "mcpServers": {
     "gologin-mcp": {
       "command": "npx",
-      "args": ["gologin-mcp"],
+      "args": ["-y", "gologin-mcp"],
       "env": {
         "API_TOKEN": "your-gologin-api-token-here"
       }
@@ -76,7 +78,11 @@ Dodaj do ustawień MCP w Claude Code:
 
 ### Cursor
 
-Użyj tej samej konfiguracji JSON w pliku ustawień MCP w Cursor.
+Dodaj tę samą konfigurację JSON do `~/.cursor/mcp.json` (dla wszystkich projektów) lub `.cursor/mcp.json` (dla jednego projektu). Nie umieszczaj tokenu w systemie kontroli wersji.
+
+<Warning>
+  Zmienna musi mieć nazwę `API_TOKEN`. `GOLOGIN_TOKEN` z innych narzędzi Gologin tutaj nie działa.
+</Warning>
 
 ### Inni klienci MCP
 
@@ -158,6 +164,7 @@ MCP Server koncentruje się na **zarządzaniu profilami i kontem**. Do web scrap
 
 ## Powiązane
 
+- [Automatyzacja z MCP i ADB](/pl/cloud-android/automation) — zarządzanie telefonami Cloud Android przez MCP
 - [AI Skills](/pl/api-reference/ai-integrations/ai-skills) — gotowe do użycia skille dostępu do sieci dla Claude Code
 - [Web Access CLI](/pl/cli-tools/web-access) — jedno narzędzie CLI do scrapingu i obsługi przeglądarki
 - [Agent Browser CLI](/pl/cli-tools/agent-browser) — CLI przeglądarki w chmurze dla agentów AI

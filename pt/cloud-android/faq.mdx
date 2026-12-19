@@ -1,32 +1,104 @@
 ---
 title: "FAQ: Cloud Android"
-description: "Perguntas frequentes sobre o Cloud Android: preço, limites, tempo de inatividade, instalação de aplicativos e proxies."
+description: "Perguntas frequentes sobre o Cloud Android: preço, limites, apps, proxies, automação, fingerprint, dados e próximos recursos."
 ---
+
+## Preço e limites
 
 ### O Cloud Android é gratuito?
 
 Sim, ele está incluído em todos os planos pagos sem custo adicional. Usuários em período de teste que se cadastraram com o Google podem usá-lo durante o teste.
 
-### Quantos telefones posso executar ao mesmo tempo?
+### Quantos celulares posso executar ao mesmo tempo?
 
-Um telefone por vez em qualquer plano. Nos planos pagos, uma sessão dura até 1 hora; no período de teste, você tem 5 minutos no total.
+Um celular por vez em qualquer plano. Nos planos pagos, uma sessão dura até 1 hora; no período de teste, você tem 5 minutos no total.
 
-### Por que meu telefone parou sozinho?
+### Posso comprar mais horas?
 
-Um telefone sem atividade por 15 minutos é parado automaticamente. Execute-o novamente: seus aplicativos e dados ficam salvos.
+Ainda não. Quando o tempo da sessão acaba, você pode iniciar uma nova sessão imediatamente. A opção de comprar horas está em desenvolvimento, e avisaremos quando estiver disponível.
 
-### O telefone demora para iniciar
+### Posso ter mais gerações de IA?
+
+Ainda não. A opção de comprar mais gerações chegará em breve. Veja os limites atuais em [Apps no celular](/pt/cloud-android/apps-on-the-phone).
+
+## Configuração e uso
+
+### O celular demora para iniciar
 
 A primeira inicialização leva até 15 segundos, e as seguintes levam até 2 minutos (normalmente cerca de 75 segundos). Aguarde até que o status mude para **correndo** e, em seguida, clique em **Visualizar**.
 
+### Por que meu celular parou sozinho?
+
+Um celular sem atividade por 15 minutos é parado automaticamente. Execute-o novamente: seus apps e dados ficam salvos.
+
+### Posso usar o Cloud Android no app móvel do Gologin?
+
+Ainda não. O Cloud Android funciona no app Gologin para desktop e no navegador.
+
+### Posso abrir meu celular em outro computador?
+
+Sim. O celular fica armazenado na nuvem e os dados dele são salvos em backups, então você pode abri-lo em qualquer computador.
+
+### Posso copiar texto do celular para o meu computador?
+
+Ainda não. Você pode colar texto do computador no celular, além de enviar e baixar arquivos com as ferramentas no lado direito da janela do celular. Veja [Usando o celular](/pt/cloud-android/using-the-phone).
+
 ### Existe Google Play no Cloud Android?
 
-Para instalar o Google Play, toque no ícone do **Google** na tela inicial. Você também pode usar a Aurora Store, o F-Droid ou o Uptodown, que já vêm pré-instalados.
-
-### Preciso de um proxy?
-
-É recomendado. Sem um proxy, o telefone usa o IP de um servidor da Gologin. Todos os tipos de proxy são compatíveis.
+Sim. No celular, abra **Install Google services**, confirme e aguarde até que o Google Play seja instalado. Você também pode usar a Aurora Store, o F-Droid ou o Uptodown, que já vêm pré-instalados. Veja [Apps no celular](/pt/cloud-android/apps-on-the-phone).
 
 ### Aparece a mensagem "Nenhum dispositivo disponível"
 
-Todos os telefones na nuvem estão ocupados no momento. Tente novamente mais tarde.
+Todos os celulares na nuvem estão ocupados no momento. Tente novamente mais tarde.
+
+## Proxies
+
+### Preciso de um proxy?
+
+É recomendado. Sem um proxy, o celular usa o IP de um servidor do Gologin. Todos os tipos de proxy são compatíveis, incluindo os proxies do Gologin. Proxies móveis parecem mais naturais, mas não são obrigatórios.
+
+### Por que meu proxy residencial SOCKS5 fica trocando de IP?
+
+Isso é a rotação de IP do lado do provedor de proxy, não um problema do Cloud Android. Use um proxy com sessão fixa (sticky session).
+
+### Posso escolher o país do data center?
+
+Não. Todos os celulares funcionam no nosso data center na Europa. O país de onde o celular parece estar é definido pelo proxy.
+
+## Automação
+
+### Existe API, MCP ou ADB?
+
+Sim. Com o servidor MCP do Gologin, você pode criar, iniciar e parar celulares, inclusive em lote, e controlar o que acontece no celular. O ADB também está disponível: tocar, digitar, instalar arquivos APK e executar comandos de shell com acesso root. Veja [Automação com MCP e ADB](/pt/cloud-android/automation).
+
+### O Appium funciona?
+
+O Appium funciona sobre o ADB, então deve se conectar, mas ainda não o testamos oficialmente.
+
+### Quais assistentes de IA funcionam com MCP?
+
+Qualquer cliente compatível com servidores MCP locais, por exemplo, Claude Desktop, Claude Code ou Cursor.
+
+## Fingerprint e dados
+
+### O fingerprint do celular é único?
+
+Cada celular usa um fingerprint realista retirado de um conjunto de perfis de dispositivos reais. Coincidências entre usuários são raras, mas 100% de exclusividade não é garantida.
+
+### O celular muda entre uma execução e outra?
+
+Não. O modelo do celular e a versão do Android continuam os mesmos entre as execuções.
+
+### Onde meus dados ficam armazenados e o que acontece quando excluo um celular?
+
+Os dados ficam armazenados nos nossos próprios servidores na Europa. Quando você exclui um perfil do Cloud Android, os dados dele são removidos completamente em 5 a 30 dias.
+
+## Em breve
+
+### Posso compartilhar um celular com minha equipe?
+
+Ainda não. O compartilhamento de perfis do Cloud Android chegará em breve.
+
+### Posso escolher o modelo do celular e a versão do Android?
+
+Ainda não. Em breve, você poderá escolher o modelo do celular e a versão do Android (15 ou 16) ao criar um perfil.

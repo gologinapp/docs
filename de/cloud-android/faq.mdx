@@ -1,32 +1,104 @@
 ---
 title: "FAQ: Cloud Android"
-description: "Häufig gestellte Fragen zu Cloud Android: Preis, Limits, Inaktivitäts-Timeout, App-Installation und Proxys."
+description: "Häufig gestellte Fragen zu Cloud Android: Preis, Limits, Apps, Proxys, Automatisierung, Fingerprint, Daten und geplante Funktionen."
 ---
+
+## Preis und Limits
 
 ### Ist Cloud Android kostenlos?
 
 Ja, es ist in allen kostenpflichtigen Tarifen ohne Aufpreis enthalten. Testnutzer, die sich mit Google registriert haben, können es während der Testphase verwenden.
 
-### Wie viele Telefone kann ich gleichzeitig starten?
+### Wie viele Smartphones kann ich gleichzeitig starten?
 
-Ein Telefon gleichzeitig in jedem Tarif. In kostenpflichtigen Tarifen dauert eine Sitzung bis zu 1 Stunde, in der Testphase stehen Ihnen insgesamt 5 Minuten zur Verfügung.
+Ein Smartphone gleichzeitig in jedem Tarif. In kostenpflichtigen Tarifen dauert eine Sitzung bis zu 1 Stunde, in der Testphase stehen Ihnen insgesamt 5 Minuten zur Verfügung.
 
-### Warum hat sich mein Telefon von selbst gestoppt?
+### Kann ich zusätzliche Stunden kaufen?
 
-Ein Telefon, das 15 Minuten lang nicht verwendet wird, wird automatisch gestoppt. Starten Sie es einfach erneut – Ihre Apps und Daten bleiben erhalten.
+Noch nicht. Wenn die Sitzungszeit abgelaufen ist, können Sie sofort eine neue Sitzung starten. Die Möglichkeit, Stunden zu kaufen, ist in Entwicklung – wir informieren Sie, sobald sie verfügbar ist.
 
-### Das Telefon braucht lange zum Starten
+### Kann ich mehr KI-Generierungen bekommen?
+
+Noch nicht – die Möglichkeit, zusätzliche Generierungen zu kaufen, kommt bald. Die aktuellen Limits finden Sie unter [Apps auf dem Smartphone](/de/cloud-android/apps-on-the-phone).
+
+## Einrichtung und Nutzung
+
+### Das Smartphone braucht lange zum Starten
 
 Der erste Start dauert bis zu 15 Sekunden, spätere Starts dauern bis zu 2 Minuten (meist etwa 75 Sekunden). Warten Sie, bis der Status auf **running** wechselt, und klicken Sie dann auf **View**.
 
+### Warum hat sich mein Smartphone von selbst beendet?
+
+Ein Smartphone, das 15 Minuten lang nicht verwendet wird, wird automatisch beendet. Starten Sie es einfach erneut – Ihre Apps und Daten bleiben erhalten.
+
+### Kann ich Cloud Android in der mobilen Gologin-App nutzen?
+
+Noch nicht. Cloud Android funktioniert in der Gologin-Desktop-App und im Browser.
+
+### Kann ich mein Smartphone auf einem anderen Computer öffnen?
+
+Ja. Das Smartphone befindet sich in der Cloud und seine Daten werden in Backups gespeichert, sodass Sie es auf jedem Computer öffnen können.
+
+### Kann ich Text vom Smartphone auf meinen Computer kopieren?
+
+Noch nicht. Sie können Text von Ihrem Computer in das Smartphone einfügen und Dateien mit den Tools auf der rechten Seite des Smartphone-Fensters hoch- und herunterladen. Siehe [Das Smartphone bedienen](/de/cloud-android/using-the-phone).
+
 ### Gibt es Google Play in Cloud Android?
 
-Um Google Play zu installieren, tippen Sie auf dem Startbildschirm auf das **Google**-Symbol. Sie können auch Aurora Store, F-Droid oder Uptodown verwenden, die bereits vorinstalliert sind.
-
-### Brauche ich einen Proxy?
-
-Wir empfehlen es. Ohne Proxy verwendet das Telefon die IP-Adresse eines Gologin-Servers. Alle Proxy-Typen werden unterstützt.
+Ja. Öffnen Sie auf dem Smartphone **Install Google services**, bestätigen Sie und warten Sie, bis Google Play installiert ist. Sie können auch Aurora Store, F-Droid oder Uptodown verwenden, die bereits vorinstalliert sind. Siehe [Apps auf dem Smartphone](/de/cloud-android/apps-on-the-phone).
 
 ### Ich sehe „No available devices“
 
-Alle Cloud-Telefone sind im Moment belegt. Versuchen Sie es später noch einmal.
+Alle Cloud-Smartphones sind im Moment belegt. Versuchen Sie es später noch einmal.
+
+## Proxys
+
+### Brauche ich einen Proxy?
+
+Wir empfehlen es. Ohne Proxy verwendet das Smartphone die IP-Adresse eines Gologin-Servers. Alle Proxy-Typen werden unterstützt, einschließlich Gologin-Proxys. Mobile Proxys wirken am natürlichsten, sind aber nicht erforderlich.
+
+### Warum ändert mein Residential-SOCKS5-Proxy ständig die IP?
+
+Das ist eine IP-Rotation auf Seiten des Proxy-Anbieters und kein Problem von Cloud Android. Verwenden Sie einen Proxy mit Sticky Session.
+
+### Kann ich das Land des Rechenzentrums wählen?
+
+Nein. Alle Smartphones laufen in unserem Rechenzentrum in Europa. Aus welchem Land Ihr Smartphone zu kommen scheint, bestimmt der Proxy.
+
+## Automatisierung
+
+### Gibt es eine API, MCP oder ADB?
+
+Ja. Mit dem Gologin MCP Server können Sie Smartphones erstellen, starten und beenden, auch in Batches, und steuern, was auf dem Smartphone passiert. ADB ist ebenfalls verfügbar: Tippen, Texteingabe, Installation von APK-Dateien und Shell-Befehle mit Root-Rechten. Siehe [Automatisierung mit MCP und ADB](/de/cloud-android/automation).
+
+### Funktioniert Appium?
+
+Appium arbeitet auf Basis von ADB und sollte sich daher verbinden lassen, wir haben es aber nicht offiziell getestet.
+
+### Welche KI-Assistenten funktionieren mit MCP?
+
+Jeder Client, der lokale MCP-Server unterstützt, zum Beispiel Claude Desktop, Claude Code oder Cursor.
+
+## Fingerprint und Daten
+
+### Ist der Fingerprint des Smartphones einzigartig?
+
+Jedes Smartphone verwendet einen realistischen Fingerprint aus einem Pool echter Geräteprofile. Übereinstimmungen zwischen Nutzern sind selten, eine 100-prozentige Einzigartigkeit ist aber nicht garantiert.
+
+### Ändert sich das Smartphone zwischen den Starts?
+
+Nein. Smartphone-Modell und Android-Version bleiben zwischen den Starts gleich.
+
+### Wo werden meine Daten gespeichert und was passiert, wenn ich ein Smartphone lösche?
+
+Die Daten werden auf unseren eigenen Servern in Europa gespeichert. Wenn Sie ein Cloud Android-Profil löschen, werden seine Daten innerhalb von 5–30 Tagen vollständig entfernt.
+
+## Demnächst
+
+### Kann ich ein Smartphone mit meinem Team teilen?
+
+Noch nicht. Das Teilen von Cloud Android-Profilen kommt bald.
+
+### Kann ich das Smartphone-Modell und die Android-Version wählen?
+
+Noch nicht. Bald können Sie beim Erstellen eines Profils das Smartphone-Modell und die Android-Version (15 oder 16) wählen.

@@ -15,6 +15,7 @@ Gologin MCP Server lets you manage browser profiles through AI conversations usi
 - **Folder organization** — create folders and organize profiles
 - **Browser sessions** — start and stop browser sessions
 - **Account info** — check subscription status and usage
+- **Cloud Android** — create, start and stop cloud phones and control what happens on them. See [Automation with MCP and ADB](/cloud-android/automation)
 
 ---
 
@@ -22,9 +23,10 @@ Gologin MCP Server lets you manage browser profiles through AI conversations usi
 
 ### Requirements
 
-- Node.js 18 or higher
+- Node.js 22 or higher
 - A Gologin API token
 - An active Gologin account
+- For controlling Cloud Android phones: Android SDK Platform-Tools 30 or higher
 
 ### Get your API token
 
@@ -44,7 +46,7 @@ Gologin MCP Server lets you manage browser profiles through AI conversations usi
   "mcpServers": {
     "gologin-mcp": {
       "command": "npx",
-      "args": ["gologin-mcp"],
+      "args": ["-y", "gologin-mcp"],
       "env": {
         "API_TOKEN": "your-gologin-api-token-here"
       }
@@ -53,7 +55,7 @@ Gologin MCP Server lets you manage browser profiles through AI conversations usi
 }
 ```
 
-4. Restart Claude Desktop
+4. Fully quit and restart Claude Desktop
 5. Check **Settings → Connectors** for "gologin-mcp LOCAL"
 
 ### Claude Code
@@ -65,7 +67,7 @@ Add to your Claude Code MCP settings:
   "mcpServers": {
     "gologin-mcp": {
       "command": "npx",
-      "args": ["gologin-mcp"],
+      "args": ["-y", "gologin-mcp"],
       "env": {
         "API_TOKEN": "your-gologin-api-token-here"
       }
@@ -76,7 +78,11 @@ Add to your Claude Code MCP settings:
 
 ### Cursor
 
-Use the same JSON configuration in Cursor's MCP settings file.
+Add the same JSON configuration to `~/.cursor/mcp.json` (for all projects) or `.cursor/mcp.json` (for one project). Keep your token out of version control.
+
+<Warning>
+  The variable must be named `API_TOKEN`. `GOLOGIN_TOKEN` from other Gologin tools doesn't work here.
+</Warning>
 
 ### Other MCP clients
 
@@ -158,6 +164,7 @@ MCP Server focuses on **profile and account management**. For web scraping and b
 
 ## Related
 
+- [Automation with MCP and ADB](/cloud-android/automation) — manage Cloud Android phones with MCP
 - [AI Skills](/api-reference/ai-integrations/ai-skills) — plug-and-play web access skills for Claude Code
 - [Web Access CLI](/cli-tools/web-access) — unified scraping + browser CLI
 - [Agent Browser CLI](/cli-tools/agent-browser) — cloud browser CLI for AI agents

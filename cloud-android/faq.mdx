@@ -1,7 +1,9 @@
 ---
 title: "FAQ: Cloud Android"
-description: "Frequently asked questions about Cloud Android: price, limits, inactivity timeout, installing apps and proxies."
+description: "Frequently asked questions about Cloud Android: price, limits, apps, proxies, automation, fingerprint, data and upcoming features."
 ---
+
+## Price and limits
 
 ### Is Cloud Android free?
 
@@ -11,22 +13,92 @@ Yes, it's included in all paid plans at no extra cost. Trial users who registere
 
 One phone at a time on any plan. On paid plans, a session lasts up to 1 hour; on the trial, you get 5 minutes in total.
 
-### Why did my phone stop by itself?
+### Can I buy more hours?
 
-A phone with no activity for 15 minutes stops automatically. Run it again - your apps and data are saved.
+Not yet. When the session time is up, you can start a new session right away. The option to buy hours is in development - we'll let you know when it's available.
+
+### Can I get more AI generations?
+
+Not yet - the option to buy more generations is coming soon. See the current limits in [Apps on the phone](/cloud-android/apps-on-the-phone#ai-video-and-image-generator).
+
+## Setup and usage
 
 ### The phone takes a long time to start
 
 The first launch takes up to 15 seconds, later launches take up to 2 minutes (usually about 75 seconds). Wait until the status changes to **running**, then click **View**.
 
+### Why did my phone stop by itself?
+
+A phone with no activity for 15 minutes stops automatically. Run it again - your apps and data are saved.
+
+### Can I use Cloud Android in the Gologin mobile app?
+
+Not yet. Cloud Android works in the Gologin desktop app and in the browser.
+
+### Can I open my phone from another computer?
+
+Yes. The phone is stored in the cloud and its data is saved in backups, so you can open it from any computer.
+
+### Can I copy text from the phone to my computer?
+
+Not yet. You can paste text from your computer into the phone, and upload and download files with the tools on the right side of the phone window. See [Using the phone](/cloud-android/using-the-phone).
+
 ### Is there Google Play in Cloud Android?
 
-To install Google Play, tap the **Google** icon on the home screen. You can also use Aurora Store, F-Droid or Uptodown, which come preinstalled.
-
-### Do I need a proxy?
-
-Recommended. Without a proxy, the phone uses the IP of a Gologin server. All proxy types are supported.
+Yes. On the phone, open **Install Google services**, confirm and wait until Google Play is installed. You can also use Aurora Store, F-Droid or Uptodown, which come preinstalled. See [Apps on the phone](/cloud-android/apps-on-the-phone).
 
 ### I see "No available devices"
 
 All cloud phones are busy at the moment. Try again later.
+
+## Proxies
+
+### Do I need a proxy?
+
+Recommended. Without a proxy, the phone uses the IP of a Gologin server. All proxy types are supported, including Gologin proxies. Mobile proxies look the most natural, but they aren't required.
+
+### Why does my residential SOCKS5 proxy keep changing the IP?
+
+This is IP rotation on the proxy provider's side, not a Cloud Android issue. Use a proxy with a sticky session.
+
+### Can I choose the data center country?
+
+No. All phones run in our data center in Europe. The country your phone appears from is set by the proxy.
+
+## Automation
+
+### Is there an API, MCP or ADB?
+
+Yes. With the Gologin MCP server, you can create, start and stop phones, including in batches, and control what happens on the phone. ADB is also available: tapping, typing, installing APK files and shell commands with root access. See [Automation with MCP and ADB](/cloud-android/automation).
+
+### Does Appium work?
+
+Appium works on top of ADB, so it should connect, but we haven't officially tested it.
+
+### Which AI assistants work with MCP?
+
+Any client that supports local MCP servers, for example Claude Desktop, Claude Code or Cursor.
+
+## Fingerprint and data
+
+### Is the phone's fingerprint unique?
+
+Each phone uses a realistic fingerprint taken from a pool of real device profiles. Matches between users are rare, but 100% uniqueness isn't guaranteed.
+
+### Does the phone change between launches?
+
+No. The phone model and Android version stay the same between launches.
+
+### Where is my data stored and what happens when I delete a phone?
+
+Data is stored on our own servers in Europe. When you delete a Cloud Android profile, its data is fully removed within 5–30 days.
+
+## Coming soon
+
+### Can I share a phone with my team?
+
+Not yet. Sharing Cloud Android profiles is coming soon.
+
+### Can I choose the phone model and Android version?
+
+Not yet. Soon you'll be able to choose the phone model and Android version (15 or 16) when creating a profile.
