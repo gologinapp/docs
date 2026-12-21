@@ -1,6 +1,6 @@
 ---
 title: "Czym jest Cloud Android"
-description: "Uruchamiaj prawdziwe telefony z Androidem w chmurze z poziomu Gologin: kto może z nich korzystać, limity, jak uruchomić telefon, kopie zapasowe, usuwanie telefonu i proxy."
+description: "Uruchamiaj prawdziwe telefony z Androidem w chmurze z poziomu Gologin: kto może z nich korzystać, limity, jak uruchomić telefon, wybór urządzenia, kopie zapasowe, usuwanie telefonu i proxy."
 ---
 
 **Cloud Android** pozwala uruchamiać prawdziwe telefony z Androidem w chmurze - bez potrzeby posiadania fizycznego telefonu. Każdy profil Cloud Android to osobny telefon z własnymi aplikacjami i danymi, więc z aplikacjami mobilnymi (na przykład Instagramem) pracujesz tak samo jak z profilami przeglądarki. Cloud Android działa zarówno w aplikacji desktopowej Gologin, jak i w przeglądarce.
@@ -13,16 +13,20 @@ Co dostajesz z każdym telefonem:
 - Automatyczne kopie zapasowe aplikacji, loginów i danych między uruchomieniami
 - Wbudowaną aplikację AI, która generuje filmy i obrazy bezpośrednio na telefonie
 
-## Kto może z niego korzystać
+## Kto może z niego korzystać i limity
 
-Cloud Android jest bezpłatny we wszystkich płatnych planach Gologin. W okresie próbnym jest dostępny tylko wtedy, gdy zarejestrowałeś się przez Google.
-
-| | Telefony działające jednocześnie | Limit czasu |
+| Plan | Profile Cloud Android | Czas |
 | --- | --- | --- |
 | Okres próbny (tylko rejestracja przez Google) | 1 | Łącznie 5 minut |
-| Plany płatne | 1 | 1 godzina na sesję |
+| Dowolny plan płatny | 1 | 1 godzina na sesję |
 
-Gdy czas się skończy, sesja kończy się automatycznie, a Twoje dane zostają zapisane. Plany płatne nie mają limitu miesięcznego - możesz od razu rozpocząć nową sesję.
+**Okres próbny.** Cloud Android jest dostępny w okresie próbnym tylko wtedy, gdy zarejestrowałeś się przez Google. Masz łącznie 5 minut.
+
+**Plany płatne.** Każda sesja trwa do 1 godziny. Po tym czasie sesja kończy się automatycznie. Twoje dane zostają zapisane i możesz ponownie uruchomić telefon.
+
+### Udostępnianie profili Cloud Android (wkrótce)
+
+Możesz udostępnić profil Cloud Android innym użytkownikom Gologin, tak samo jak profile przeglądarki.
 
 ## Tworzenie i uruchamianie profilu Cloud Android
 
@@ -30,12 +34,25 @@ Gdy czas się skończy, sesja kończy się automatycznie, a Twoje dane zostają 
 
 1. Kliknij **Cloud Android** w menu po lewej stronie.
 2. Kliknij **Add Android Profile**.
-3. Skonfiguruj proxy i pozostałe ustawienia.
-3. Kliknij **Run** przy profilu. Pierwsze uruchomienie trwa **do 15 sekund**, kolejne - **do 2 minut** (zwykle około 75 sekund).
-4. Gdy profil jest **running**, kliknij **View**, aby otworzyć okno telefonu.
-5. Aby zakończyć pracę, kliknij **Stop**.
+3. Wybierz wersję Androida i model telefonu albo pozostaw **Any model** (wkrótce).
+4. Skonfiguruj proxy i pozostałe ustawienia.
+5. Kliknij **Run** przy profilu. Uruchomienie telefonu może potrwać **do 2 minut**.
+6. Gdy profil jest **running**, kliknij **View**, aby otworzyć okno telefonu.
+7. Aby zakończyć pracę, kliknij **Stop**.
 
 Liczba aktualnie działających telefonów jest wyświetlana u góry strony (**Currently running**).
+
+## Wybór urządzenia (wkrótce)
+
+Przy tworzeniu profilu możesz wybrać wersję Androida (15 lub 16) i model telefonu. Jeśli nie potrzebujesz konkretnego modelu, pozostaw **Any model**, a Gologin wybierze go za Ciebie.
+
+<Warning>
+  Model i wersja są ustalane przy tworzeniu profilu. Ich późniejsza zmiana tworzy inne urządzenie z pustym profilem.
+</Warning>
+
+**Realistyczny fingerprint urządzenia.** Każdy telefon używa realistycznego fingerprintu dopasowanego do swojego modelu: rozdzielczości ekranu, gęstości pikseli i innych parametrów urządzenia. Dla aplikacji i stron internetowych wygląda jak prawdziwy telefon tego modelu, a nie emulator.
+
+Listę modeli, które możesz wybrać przez API, znajdziesz w sekcji [Modele urządzeń i katalog urządzeń](/pl/cloud-android/automation#modele-urządzeń-i-katalog-urządzeń-api).
 
 ## Praca z telefonem
 
@@ -57,13 +74,13 @@ Każdy profil Cloud Android ma automatyczną kopię zapasową. Zainstalowane apl
 
 ## Usuwanie telefonu
 
-Gdy usuniesz profil Cloud Android, wszystkie jego dane zostaną trwale usunięte z serwerów, w tym pliki, dane aplikacji i zapisane loginy. Pełne usunięcie trwa od 5 do 30 dni.
+Gdy usuniesz profil Cloud Android, wszystkie jego dane zostaną trwale usunięte z serwerów, w tym pliki, dane aplikacji i zapisane loginy. Pełne usunięcie trwa od 5 do 30 dni, w zależności od kolejki usuwania.
 
 ## Proxy
 
 Telefony Cloud Android działają na serwerach Gologin, więc bez proxy strony internetowe i aplikacje widzą adres IP serwera, a nie Twój. Dodaj proxy do profilu tak samo jak w przypadku profili przeglądarki - obsługiwane są wszystkie typy proxy, w tym proxy Gologin i Twoje własne. Mobilne proxy wyglądają najbardziej naturalnie w przypadku telefonu, ale działa każdy typ.
 
-**Telefon dopasowuje się do proxy.** Strefa czasowa, lokalizacja GPS i język systemu są ustawiane automatycznie na podstawie kraju proxy, więc telefon jest spójny ze swoim adresem IP. Domyślnym językiem interfejsu jest angielski.
+**Telefon dopasowuje się do proxy.** Strefa czasowa, lokalizacja GPS i język systemu są ustawiane automatycznie na podstawie kraju proxy, więc telefon jest spójny ze swoim adresem IP. Domyślnym językiem interfejsu jest angielski. Każde z tych ustawień możesz zmienić w ustawieniach profilu.
 
 **Zmiana proxy w działającym telefonie.** Możesz zmienić proxy profilu, gdy telefon jest uruchomiony. Nowe proxy zaczyna działać bez pełnego restartu.
 

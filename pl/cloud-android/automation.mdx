@@ -1,6 +1,6 @@
 ---
 title: "Automatyzacja z MCP i ADB"
-description: "Zarządzaj telefonami Cloud Android z poziomu asystentów AI za pomocą serwera Gologin MCP i łącz się z nimi przez ADB."
+description: "Zarządzaj telefonami Cloud Android z poziomu asystentów AI za pomocą serwera Gologin MCP, łącz się z nimi przez ADB i korzystaj z API katalogu urządzeń."
 ---
 
 Możesz zarządzać telefonami Cloud Android z poziomu asystentów AI, takich jak Claude Desktop i Cursor, za pomocą [serwera Gologin MCP](/pl/api-reference/ai-integrations/mcp-server). Działa każdy klient obsługujący lokalne serwery MCP.
@@ -75,11 +75,32 @@ Telefon pojawia się też w `adb devices` na Twoim komputerze, więc możesz jed
 
 - Obowiązują zwykłe limity czasu sesji: łącznie 5 minut w okresie próbnym i do 1 godziny na sesję w planach płatnych. Asystent ma polecenie zatrzymywać telefony po zakończeniu pracy.
 - Asystent pyta Cię o zgodę przed usunięciem profili.
-- Jeśli asystent przestanie czekać, zanim telefon się uruchomi, poproś go o ponowne sprawdzenie statusu telefonu.
+- Uruchomienie telefonu może potrwać do około 3 minut. Jeśli asystent przestanie czekać wcześniej, poproś go o ponowne sprawdzenie statusu telefonu.
 - Jeśli uruchamiasz telefon zaraz po jego zatrzymaniu, odczekaj 15–30 sekund, aż zapisze się jego kopia zapasowa.
 - Twój token API jest wysyłany tylko do API Gologin przez HTTPS. Nigdy nie jest pokazywany asystentowi ani zapisywany w logach. Utwórz osobny token dla każdego komputera lub asystenta, aby móc unieważnić jeden bez wpływu na pozostałe.
 
 Pełny przewodnik konfiguracji: [gologin-mcp na GitHubie](https://github.com/gologinapp/gologin-mcp)
+
+## Modele urządzeń i katalog urządzeń (API)
+
+Przy tworzeniu profilu Cloud Android możesz wybrać konkretny model telefonu albo pozwolić, aby Gologin wybrał go za Ciebie (**Any model**).
+
+**Wybór konkretnego modelu.** Modele, które możesz wybrać, są wymienione w katalogu urządzeń:
+
+```
+GET /api/workspace/device-catalog
+```
+
+Przy tworzeniu profilu można jawnie wybrać tylko modele z tej listy.
+
+**Any model.** Gologin losowo wybiera model z szerszej puli urządzeń. Ta pula obejmuje modele, których nie ma w katalogu. Takie telefony działają normalnie, ale później nie możesz jawnie wybrać tego modelu.
+
+**Dlaczego niektórych modeli nie ma w katalogu.** Model trafia do katalogu dopiero wtedy, gdy mamy dla niego wystarczająco dużo różnych profili urządzeń. W przeciwnym razie każdy, kto wybrałby ten model, dostałby identyczny telefon, a aplikacje mogłyby uznać wiele kont za jedno urządzenie. Przy losowym wyborze takie powtórzenia są rzadkie.
+
+Co to oznacza dla integracji:
+
+- Nie zakładaj, że uda się odtworzyć model wybrany losowo. Jeśli potrzebujesz tego samego modelu w każdym profilu, wybierz go z katalogu.
+- Odczytuj katalog przez API zamiast wpisywać listę na sztywno w kodzie. Stale dodajemy nowe modele.
 
 ## Zobacz także
 

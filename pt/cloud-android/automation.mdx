@@ -1,6 +1,6 @@
 ---
 title: "Automação com MCP e ADB"
-description: "Gerencie celulares do Cloud Android a partir de assistentes de IA com o servidor MCP do Gologin e conecte-se a eles via ADB."
+description: "Gerencie celulares do Cloud Android a partir de assistentes de IA com o servidor MCP do Gologin e conecte-se a eles via ADB e use a API do catálogo de dispositivos."
 ---
 
 Você pode gerenciar celulares do Cloud Android a partir de assistentes de IA, como o Claude Desktop e o Cursor, usando o [Servidor MCP do Gologin](/pt/api-reference/ai-integrations/mcp-server). Qualquer cliente compatível com servidores MCP locais funciona.
@@ -75,11 +75,32 @@ O celular também aparece em `adb devices` no seu computador, então você pode 
 
 - Os limites de tempo de sessão se aplicam normalmente: 5 minutos no total no período de teste e até 1 hora por sessão nos planos pagos. O assistente é instruído a parar os celulares quando o trabalho terminar.
 - O assistente pede sua confirmação antes de excluir perfis.
-- Se o assistente parar de esperar antes de o celular iniciar, peça para ele verificar o status do celular novamente.
+- Iniciar um celular pode levar até cerca de 3 minutos. Se o assistente parar de esperar antes disso, peça para ele verificar o status do celular novamente.
 - Se você iniciar um celular logo depois de pará-lo, aguarde de 15 a 30 segundos enquanto o backup é salvo.
 - Seu token de API é enviado somente para a API do Gologin via HTTPS. Ele nunca é mostrado ao assistente nem gravado em logs. Crie um token separado para cada computador ou assistente, assim você pode revogar um sem afetar os outros.
 
 Guia completo de configuração: [gologin-mcp no GitHub](https://github.com/gologinapp/gologin-mcp)
+
+## Modelos de dispositivo e o catálogo de dispositivos (API)
+
+Ao criar um perfil do Cloud Android, você pode escolher um modelo de celular específico ou deixar que o Gologin escolha um para você (**Qualquer modelo**).
+
+**Escolhendo um modelo específico.** Os modelos que você pode escolher estão listados no catálogo de dispositivos:
+
+```
+GET /api/workspace/device-catalog
+```
+
+Somente os modelos dessa lista podem ser solicitados explicitamente ao criar um perfil.
+
+**Qualquer modelo.** O Gologin escolhe um modelo aleatoriamente em um conjunto maior de dispositivos. Esse conjunto inclui modelos que não estão no catálogo. Esses celulares funcionam normalmente, mas depois você não pode solicitar esse modelo explicitamente.
+
+**Por que alguns modelos não estão no catálogo.** Um modelo só é adicionado ao catálogo quando temos perfis de dispositivo distintos suficientes para ele. Caso contrário, todos que escolhessem esse modelo receberiam um celular idêntico, e os apps poderiam ver várias contas como um único dispositivo. Com a escolha aleatória, coincidências assim são raras.
+
+O que isso significa para integrações:
+
+- Não conte com reproduzir um modelo que foi escolhido aleatoriamente. Se você precisa do mesmo modelo em todos os perfis, escolha-o no catálogo.
+- Leia o catálogo pela API em vez de fixar uma lista no código. Estamos sempre adicionando novos modelos.
 
 ## Veja também
 

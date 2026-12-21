@@ -1,6 +1,6 @@
 ---
 title: "O que é o Cloud Android"
-description: "Execute celulares Android reais na nuvem pelo Gologin: quem pode usar, limites, como executar um celular, backups, exclusão de um celular e proxies."
+description: "Execute celulares Android reais na nuvem pelo Gologin: quem pode usar, limites, como executar um celular, escolha de dispositivo, backups, exclusão de um celular e proxies."
 ---
 
 O **Cloud Android** permite executar celulares Android reais na nuvem, sem precisar de um celular físico. Cada perfil do Cloud Android é um celular separado, com seus próprios apps e dados, então você pode trabalhar com apps móveis (por exemplo, o Instagram) da mesma forma que trabalha com perfis de navegador. O Cloud Android funciona tanto no app Gologin para desktop quanto no navegador.
@@ -13,16 +13,20 @@ O que você recebe com cada celular:
 - Backups automáticos de apps, logins e dados entre uma execução e outra
 - Um app de IA integrado que gera vídeos e imagens direto no celular
 
-## Quem pode usar
+## Quem pode usar e limites
 
-O Cloud Android é gratuito em todos os planos pagos do Gologin. No período de teste gratuito, ele está disponível apenas se você se cadastrou com o Google.
-
-| | Celulares correndo ao mesmo tempo | Limite de tempo |
+| Plano | Perfis do Cloud Android | Tempo |
 | --- | --- | --- |
 | Teste (somente cadastro com Google) | 1 | 5 minutos no total |
-| Planos pagos | 1 | 1 hora por sessão |
+| Qualquer plano pago | 1 | 1 hora por sessão |
 
-Quando o tempo acaba, a sessão é encerrada automaticamente e seus dados são salvos. Os planos pagos não têm limite mensal: você pode iniciar uma nova sessão imediatamente.
+**Teste.** O Cloud Android está disponível no período de teste apenas se você se cadastrou com o Google. Você tem 5 minutos no total.
+
+**Planos pagos.** Cada sessão dura até 1 hora. Depois disso, a sessão é encerrada automaticamente. Seus dados são salvos, e você pode iniciar o celular novamente.
+
+### Compartilhando perfis do Cloud Android (em breve)
+
+Você pode compartilhar um perfil do Cloud Android com outros usuários do Gologin, da mesma forma que os perfis de navegador.
 
 ## Criando e executando um perfil do Cloud Android
 
@@ -30,12 +34,25 @@ Quando o tempo acaba, a sessão é encerrada automaticamente e seus dados são s
 
 1. Clique em **Nuvem Android** no menu à esquerda.
 2. Clique em **Adicionar perfil Android**.
-3. Configure os proxies e outras opções.
-3. Clique em **Executar** no perfil. A primeira inicialização leva **até 15 segundos**, e as seguintes levam **até 2 minutos** (normalmente cerca de 75 segundos).
-4. Quando o perfil estiver **correndo**, clique em **Visualizar** para abrir a janela do celular.
-5. Para encerrar, clique em **Parar**.
+3. Escolha a versão do Android e o modelo do celular, ou deixe **Qualquer modelo** (em breve).
+4. Configure o proxy e outras opções.
+5. Clique em **Executar** no perfil. Iniciar um celular pode levar **até 2 minutos**.
+6. Quando o perfil estiver **correndo**, clique em **Visualizar** para abrir a janela do celular.
+7. Para encerrar, clique em **Parar**.
 
 O número de celulares correndo no momento é exibido no topo da página (**Atualmente correndo**).
+
+## Escolhendo um dispositivo (em breve)
+
+Ao criar um perfil, você pode escolher a versão do Android (15 ou 16) e o modelo do celular. Se não precisar de um modelo específico, deixe **Qualquer modelo** e o Gologin escolhe um para você.
+
+<Warning>
+  O modelo e a versão são definidos quando o perfil é criado. Alterá-los depois cria um dispositivo diferente, com um perfil vazio.
+</Warning>
+
+**Fingerprint de dispositivo realista.** Cada celular usa um fingerprint realista que corresponde ao seu modelo: resolução da tela, densidade de pixels e outros parâmetros do dispositivo. Para apps e sites, ele parece um celular real desse modelo, e não um emulador.
+
+Para ver a lista de modelos que você pode escolher pela API, consulte [Modelos de dispositivo e o catálogo de dispositivos](/pt/cloud-android/automation#modelos-de-dispositivo-e-o-catálogo-de-dispositivos-api).
 
 ## Trabalhando com o celular
 
@@ -57,13 +74,13 @@ Todo perfil do Cloud Android tem backup automático. Apps instalados, logins, co
 
 ## Excluindo um celular
 
-Quando você exclui um perfil do Cloud Android, todos os dados dele são removidos permanentemente do armazenamento, incluindo arquivos, dados de apps e logins salvos. A exclusão completa leva de 5 a 30 dias.
+Quando você exclui um perfil do Cloud Android, todos os dados dele são removidos permanentemente do armazenamento, incluindo arquivos, dados de apps e logins salvos. A exclusão completa leva de 5 a 30 dias, dependendo da fila de exclusão.
 
 ## Proxies
 
 Os celulares do Cloud Android funcionam em servidores do Gologin, então, sem um proxy, sites e apps veem o endereço IP do servidor, e não o seu. Adicione um proxy ao perfil da mesma forma que nos perfis de navegador: todos os tipos de proxy são compatíveis, incluindo os proxies do Gologin e os seus próprios. Proxies móveis parecem mais naturais para um celular, mas qualquer tipo funciona.
 
-**O celular se ajusta ao seu proxy.** O fuso horário, a localização GPS e o idioma do sistema são definidos automaticamente a partir do país do seu proxy, para que o celular fique coerente com o IP. O idioma da interface é inglês por padrão.
+**O celular se ajusta ao seu proxy.** O fuso horário, a localização GPS e o idioma do sistema são definidos automaticamente a partir do país do seu proxy, para que o celular fique coerente com o IP. O idioma da interface é inglês por padrão. Você pode alterar qualquer um desses itens nas configurações do perfil.
 
 **Trocando o proxy com o celular em execução.** Você pode trocar o proxy de um perfil enquanto o celular está em execução. O novo proxy é aplicado sem reiniciar completamente.
 
