@@ -1,6 +1,6 @@
 ---
 title: "Automation with MCP and ADB"
-description: "Manage Cloud Android phones from AI assistants with the Gologin MCP server and connect to them with ADB."
+description: "Manage Cloud Android phones from AI assistants with the Gologin MCP server, connect to them with ADB and use the device catalog API."
 ---
 
 You can manage Cloud Android phones from AI assistants such as Claude Desktop and Cursor using the [Gologin MCP server](/api-reference/ai-integrations/mcp-server). Any client that supports local MCP servers works.
@@ -75,11 +75,32 @@ The phone also appears in `adb devices` on your computer, so you can use Android
 
 - Session time limits apply as usual: 5 minutes in total on the trial and up to 1 hour per session on paid plans. The assistant is told to stop phones when the work is done.
 - The assistant asks you before deleting profiles.
-- If your assistant stops waiting before the phone has started, ask it to check the phone's status again.
+- Starting a phone can take up to about 3 minutes. If your assistant stops waiting earlier, ask it to check the phone's status again.
 - If you start a phone right after stopping it, wait 15–30 seconds while its backup is saved.
 - Your API token is sent only to the Gologin API over HTTPS. It's never shown to the assistant or written to logs. Create a separate token for each computer or assistant, so you can revoke one without affecting the others.
 
 Full setup guide: [gologin-mcp on GitHub](https://github.com/gologinapp/gologin-mcp)
+
+## Device models and the device catalog (API)
+
+When you create a Cloud Android profile, you can choose a specific phone model or let Gologin pick one for you (**Any model**).
+
+**Choosing a specific model.** Models you can choose are listed in the device catalog:
+
+```
+GET /api/workspace/device-catalog
+```
+
+Only models from this list can be requested explicitly when creating a profile.
+
+**Any model.** Gologin picks a model at random from a wider pool of devices. This pool includes models that aren't in the catalog. Such phones run normally, but you can't request that model explicitly later.
+
+**Why some models aren't in the catalog.** A model is added to the catalog only when we have enough distinct device profiles for it. Otherwise, everyone who chose that model would get an identical phone, and apps could see many accounts as one device. With random selection, matches like this are rare.
+
+What this means for integrations:
+
+- Don't rely on reproducing a model that was picked at random. If you need the same model for every profile, choose it from the catalog.
+- Read the catalog with the API instead of hard-coding a list. We keep adding models.
 
 ## See also
 
