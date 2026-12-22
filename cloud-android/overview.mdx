@@ -1,6 +1,6 @@
 ---
 title: "What is Cloud Android"
-description: "Run real Android phones in the cloud from Gologin: who can use it, limits, how to run a phone, backups, deleting a phone and proxies."
+description: "Run real Android phones in the cloud from Gologin: who can use it, limits, how to run a phone, choosing a device, backups, deleting a phone and proxies."
 ---
 
 **Cloud Android** lets you run real Android phones in the cloud - no physical phone needed. Each Cloud Android profile is a separate phone with its own apps and data, so you can work with mobile apps (for example, Instagram) the same way you work with browser profiles. Cloud Android works both in the Gologin desktop app and in the browser.
@@ -13,16 +13,20 @@ What you get with each phone:
 - Automatic backups of apps, logins and data between launches
 - A built-in AI app that generates videos and images right on the phone
 
-## Who can use it
+## Who can use it and limits
 
-Cloud Android is free for all paid Gologin plans. On the free trial, it's available only if you signed up with Google.
-
-| | Phones running at the same time | Time limit |
+| Plan | Cloud Android profiles | Time |
 | --- | --- | --- |
 | Trial (Google sign-up only) | 1 | 5 minutes in total |
-| Paid plans | 1 | 1 hour per session |
+| Any paid plan | 1 | 1 hour per session |
 
-When the time is up, the session ends automatically and your data is saved. Paid plans have no monthly limit - you can start a new session right away.
+**Trial.** Cloud Android is available on the trial only if you signed up with Google. You get 5 minutes in total.
+
+**Paid plans.** Each session lasts up to 1 hour. After that, the session ends automatically. Your data is saved, and you can start the phone again.
+
+### Sharing Cloud Android profiles (coming soon)
+
+You can share a Cloud Android profile with other Gologin users, the same way as browser profiles.
 
 ## Creating and running a Cloud Android profile
 
@@ -30,12 +34,25 @@ When the time is up, the session ends automatically and your data is saved. Paid
 
 1. Click **Cloud Android** in the left menu.
 2. Click **Add Android Profile**.
-3. Set up the proxies and other settings.
-4. Click **Run** on the profile. The first launch takes **up to 15 seconds**, later launches take **up to 2 minutes** (usually about 75 seconds).
-5. When the profile is **running**, click **View** to open the phone window.
-6. To finish, click **Stop**.
+3. Choose the Android version and phone model, or leave **Any model** (coming soon).
+4. Set up the proxy and other settings.
+5. Click **Run** on the profile. Starting a phone can take **up to 2 minutes**.
+6. When the profile is **running**, click **View** to open the phone window.
+7. To finish, click **Stop**.
 
 The number of phones running now is shown at the top of the page (**Currently running**).
+
+## Choosing a device (coming soon)
+
+When you create a profile, you can pick the Android version (15 or 16) and the phone model. If you don't need a specific model, leave **Any model** and Gologin picks one for you.
+
+<Warning>
+  The model and version are fixed when the profile is created. Changing them later creates a different device with an empty profile.
+</Warning>
+
+**Realistic device fingerprint.** Each phone uses a realistic fingerprint that matches its model: screen resolution, pixel density and other device parameters. To apps and websites, it looks like a real phone of that model, not an emulator.
+
+For the list of models you can choose with the API, see [Device models and the device catalog](/cloud-android/automation#device-models-and-the-device-catalog-api).
 
 ## Working with the phone
 
@@ -57,13 +74,13 @@ Every Cloud Android profile is backed up automatically. Installed apps, logins, 
 
 ## Deleting a phone
 
-When you delete a Cloud Android profile, all its data is permanently removed from storage, including files, app data and saved logins. Full deletion takes 5 to 30 days.
+When you delete a Cloud Android profile, all its data is permanently removed from storage, including files, app data and saved logins. Full deletion takes 5 to 30 days, depending on the deletion queue.
 
 ## Proxies
 
 Cloud Android phones run on Gologin servers, so without a proxy, websites and apps see the server's IP address, not yours. Add a proxy to the profile the same way as for browser profiles - all proxy types are supported, including Gologin proxies and your own. Mobile proxies look the most natural for a phone, but any type works.
 
-**The phone matches your proxy.** Timezone, GPS location and system language are set automatically from your proxy's country, so the phone looks consistent with its IP. The interface language is English by default.
+**The phone matches your proxy.** Timezone, GPS location and system language are set automatically from your proxy's country, so the phone looks consistent with its IP. The interface language is English by default. You can change any of these in the profile settings.
 
 **Changing the proxy on a running phone.** You can change a profile's proxy while the phone is running. The new proxy applies without a full restart.
 

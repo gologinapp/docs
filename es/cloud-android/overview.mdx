@@ -1,6 +1,6 @@
 ---
 title: "Qué es Cloud Android"
-description: "Ejecuta teléfonos Android reales en la nube desde Gologin: quién puede usarlo, límites, cómo ejecutar un teléfono, copias de seguridad, eliminar un teléfono y proxies."
+description: "Ejecuta teléfonos Android reales en la nube desde Gologin: quién puede usarlo, límites, cómo ejecutar un teléfono, elegir un dispositivo, copias de seguridad, eliminar un teléfono y proxies."
 ---
 
 **Cloud Android** te permite ejecutar teléfonos Android reales en la nube, sin necesidad de un teléfono físico. Cada perfil de Cloud Android es un teléfono independiente con sus propias apps y datos, así que puedes trabajar con apps móviles (por ejemplo, Instagram) del mismo modo que trabajas con perfiles de navegador. Cloud Android funciona tanto en la app de escritorio de Gologin como en el navegador.
@@ -13,16 +13,20 @@ Qué obtienes con cada teléfono:
 - Copias de seguridad automáticas de apps, inicios de sesión y datos entre un inicio y otro
 - Una app de IA integrada que genera vídeos e imágenes directamente en el teléfono
 
-## Quién puede usarlo
+## Quién puede usarlo y límites
 
-Cloud Android es gratuito en todos los planes de pago de Gologin. En el período de prueba gratuito, solo está disponible si te registraste con Google.
-
-| | Teléfonos en ejecución al mismo tiempo | Límite de tiempo |
+| Plan | Perfiles de Cloud Android | Tiempo |
 | --- | --- | --- |
 | Prueba (solo registro con Google) | 1 | 5 minutos en total |
-| Planes de pago | 1 | 1 hora por sesión |
+| Cualquier plan de pago | 1 | 1 hora por sesión |
 
-Cuando se acaba el tiempo, la sesión termina automáticamente y tus datos se guardan. Los planes de pago no tienen límite mensual: puedes iniciar una nueva sesión de inmediato.
+**Prueba.** En el período de prueba, Cloud Android solo está disponible si te registraste con Google. Tienes 5 minutos en total.
+
+**Planes de pago.** Cada sesión dura hasta 1 hora. Después, la sesión termina automáticamente. Tus datos se guardan y puedes volver a iniciar el teléfono.
+
+### Compartir perfiles de Cloud Android (próximamente)
+
+Puedes compartir un perfil de Cloud Android con otros usuarios de Gologin, de la misma forma que los perfiles de navegador.
 
 ## Crear y ejecutar un perfil de Cloud Android
 
@@ -30,12 +34,25 @@ Cuando se acaba el tiempo, la sesión termina automáticamente y tus datos se gu
 
 1. Haz clic en **Cloud Android** en el menú de la izquierda.
 2. Haz clic en **Add Android Profile**.
-3. Configura los proxies y otros ajustes.
-3. Haz clic en **Run** en el perfil. El primer inicio tarda **hasta 15 segundos** y los siguientes, **hasta 2 minutos** (normalmente unos 75 segundos).
-4. Cuando el perfil esté en estado **running**, haz clic en **View** para abrir la ventana del teléfono.
-5. Para terminar, haz clic en **Stop**.
+3. Elige la versión de Android y el modelo de teléfono, o deja **Any model** (próximamente).
+4. Configura el proxy y otros ajustes.
+5. Haz clic en **Run** en el perfil. Iniciar un teléfono puede tardar **hasta 2 minutos**.
+6. Cuando el perfil esté en estado **running**, haz clic en **View** para abrir la ventana del teléfono.
+7. Para terminar, haz clic en **Stop**.
 
 El número de teléfonos que se están ejecutando en ese momento se muestra en la parte superior de la página (**Currently running**).
+
+## Elegir un dispositivo (próximamente)
+
+Al crear un perfil, puedes elegir la versión de Android (15 o 16) y el modelo de teléfono. Si no necesitas un modelo concreto, deja **Any model** y Gologin elegirá uno por ti.
+
+<Warning>
+  El modelo y la versión se fijan al crear el perfil. Si los cambias más adelante, se crea un dispositivo diferente con un perfil vacío.
+</Warning>
+
+**Fingerprint de dispositivo realista.** Cada teléfono usa un fingerprint realista que coincide con su modelo: resolución de pantalla, densidad de píxeles y otros parámetros del dispositivo. Para las apps y los sitios web, parece un teléfono real de ese modelo, no un emulador.
+
+Para ver la lista de modelos que puedes elegir con la API, consulta [Modelos de dispositivo y catálogo de dispositivos](/es/cloud-android/automation#modelos-de-dispositivo-y-catálogo-de-dispositivos-api).
 
 ## Trabajar con el teléfono
 
@@ -57,13 +74,13 @@ Cada perfil de Cloud Android se guarda automáticamente en una copia de segurida
 
 ## Eliminar un teléfono
 
-Cuando eliminas un perfil de Cloud Android, todos sus datos se borran de forma permanente del almacenamiento, incluidos los archivos, los datos de las apps y los inicios de sesión guardados. La eliminación completa tarda entre 5 y 30 días.
+Cuando eliminas un perfil de Cloud Android, todos sus datos se borran de forma permanente del almacenamiento, incluidos los archivos, los datos de las apps y los inicios de sesión guardados. La eliminación completa tarda entre 5 y 30 días, según la cola de eliminación.
 
 ## Proxies
 
 Los teléfonos de Cloud Android se ejecutan en servidores de Gologin, por lo que, sin un proxy, los sitios web y las apps ven la dirección IP del servidor, no la tuya. Añade un proxy al perfil de la misma forma que en los perfiles de navegador: se admiten todos los tipos de proxy, incluidos los proxies de Gologin y los tuyos propios. Los proxies móviles resultan los más naturales para un teléfono, pero cualquier tipo funciona.
 
-**El teléfono se adapta a tu proxy.** La zona horaria, la ubicación GPS y el idioma del sistema se configuran automáticamente según el país de tu proxy, para que el teléfono sea coherente con su IP. El idioma de la interfaz es el inglés de forma predeterminada.
+**El teléfono se adapta a tu proxy.** La zona horaria, la ubicación GPS y el idioma del sistema se configuran automáticamente según el país de tu proxy, para que el teléfono sea coherente con su IP. El idioma de la interfaz es el inglés de forma predeterminada. Puedes cambiar cualquiera de estos ajustes en la configuración del perfil.
 
 **Cambiar el proxy de un teléfono en ejecución.** Puedes cambiar el proxy de un perfil mientras el teléfono está en ejecución. El nuevo proxy se aplica sin necesidad de un reinicio completo.
 

@@ -1,6 +1,6 @@
 ---
 title: "Tự động hóa với MCP và ADB"
-description: "Quản lý điện thoại Cloud Android từ các trợ lý AI bằng máy chủ MCP của Gologin và kết nối với chúng bằng ADB."
+description: "Quản lý điện thoại Cloud Android từ các trợ lý AI bằng máy chủ MCP của Gologin kết nối với chúng bằng ADB và sử dụng API danh mục thiết bị."
 ---
 
 Bạn có thể quản lý điện thoại Cloud Android từ các trợ lý AI như Claude Desktop và Cursor bằng [máy chủ MCP của Gologin](/vi/api-reference/ai-integrations/mcp-server). Bất kỳ ứng dụng khách nào hỗ trợ máy chủ MCP cục bộ đều hoạt động.
@@ -75,11 +75,32 @@ Khi điện thoại khởi động, máy chủ MCP kết nối với điện tho
 
 - Giới hạn thời gian phiên vẫn áp dụng như bình thường: tổng cộng 5 phút với gói dùng thử và tối đa 1 giờ mỗi phiên với các gói trả phí. Trợ lý được yêu cầu dừng điện thoại khi hoàn tất công việc.
 - Trợ lý sẽ hỏi bạn trước khi xóa hồ sơ.
-- Nếu trợ lý ngừng chờ trước khi điện thoại khởi động xong, hãy yêu cầu trợ lý kiểm tra lại trạng thái điện thoại.
+- Việc khởi động điện thoại có thể mất tối đa khoảng 3 phút. Nếu trợ lý ngừng chờ sớm hơn, hãy yêu cầu trợ lý kiểm tra lại trạng thái điện thoại.
 - Nếu bạn khởi động điện thoại ngay sau khi dừng, hãy đợi 15–30 giây trong khi bản sao lưu được lưu.
 - Mã thông báo API của bạn chỉ được gửi đến API của Gologin qua HTTPS. Mã này không bao giờ được hiển thị cho trợ lý hoặc ghi vào nhật ký. Hãy tạo một mã thông báo riêng cho mỗi máy tính hoặc trợ lý, để bạn có thể thu hồi một mã mà không ảnh hưởng đến các mã khác.
 
 Hướng dẫn thiết lập đầy đủ: [gologin-mcp trên GitHub](https://github.com/gologinapp/gologin-mcp)
+
+## Mẫu thiết bị và danh mục thiết bị (API)
+
+Khi tạo hồ sơ Cloud Android, bạn có thể chọn một mẫu điện thoại cụ thể hoặc để Gologin chọn giúp bạn (**Any model**).
+
+**Chọn một mẫu cụ thể.** Các mẫu bạn có thể chọn được liệt kê trong danh mục thiết bị:
+
+```
+GET /api/workspace/device-catalog
+```
+
+Chỉ có thể yêu cầu rõ ràng các mẫu trong danh sách này khi tạo hồ sơ.
+
+**Any model.** Gologin chọn ngẫu nhiên một mẫu từ một nhóm thiết bị rộng hơn. Nhóm này bao gồm cả những mẫu không có trong danh mục. Những điện thoại như vậy vẫn chạy bình thường, nhưng sau này bạn không thể yêu cầu rõ ràng mẫu đó.
+
+**Tại sao một số mẫu không có trong danh mục.** Một mẫu chỉ được thêm vào danh mục khi chúng tôi có đủ hồ sơ thiết bị khác nhau cho mẫu đó. Nếu không, tất cả những người chọn mẫu đó sẽ nhận được một chiếc điện thoại giống hệt nhau, và ứng dụng có thể coi nhiều tài khoản là một thiết bị. Với cách chọn ngẫu nhiên, những trường hợp trùng khớp như vậy rất hiếm.
+
+Điều này có ý nghĩa gì đối với các tích hợp:
+
+- Đừng dựa vào việc tái tạo một mẫu đã được chọn ngẫu nhiên. Nếu bạn cần cùng một mẫu cho mọi hồ sơ, hãy chọn mẫu đó từ danh mục.
+- Đọc danh mục bằng API thay vì cố định danh sách trong mã. Chúng tôi liên tục bổ sung các mẫu mới.
 
 ## Xem thêm
 

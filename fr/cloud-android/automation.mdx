@@ -1,6 +1,6 @@
 ---
 title: "Automatisation avec MCP et ADB"
-description: "Gérez les téléphones Cloud Android depuis des assistants IA avec le serveur MCP de Gologin et connectez-vous à eux avec ADB."
+description: "Gérez les téléphones Cloud Android depuis des assistants IA avec le serveur MCP de Gologin, connectez-vous à eux avec ADB et utilisez l'API du catalogue d'appareils."
 ---
 
 Vous pouvez gérer les téléphones Cloud Android depuis des assistants IA comme Claude Desktop et Cursor grâce au [serveur MCP de Gologin](/fr/api-reference/ai-integrations/mcp-server). Tout client qui prend en charge les serveurs MCP locaux fonctionne.
@@ -75,11 +75,32 @@ Le téléphone apparaît aussi dans `adb devices` sur votre ordinateur : vous po
 
 - Les limites de temps de session s'appliquent comme d'habitude : 5 minutes au total pendant l'essai et jusqu'à 1 heure par session avec les forfaits payants. L'assistant a pour consigne d'arrêter les téléphones une fois le travail terminé.
 - L'assistant vous demande confirmation avant de supprimer des profils.
-- Si votre assistant cesse d'attendre avant que le téléphone ait démarré, demandez-lui de vérifier à nouveau l'état du téléphone.
+- Le démarrage d'un téléphone peut prendre jusqu'à environ 3 minutes. Si votre assistant cesse d'attendre plus tôt, demandez-lui de vérifier à nouveau l'état du téléphone.
 - Si vous relancez un téléphone juste après l'avoir arrêté, attendez 15 à 30 secondes, le temps que sa sauvegarde soit enregistrée.
 - Votre jeton d'API est envoyé uniquement à l'API Gologin via HTTPS. Il n'est jamais montré à l'assistant ni écrit dans les journaux. Créez un jeton distinct pour chaque ordinateur ou assistant, afin de pouvoir en révoquer un sans affecter les autres.
 
 Guide de configuration complet : [gologin-mcp sur GitHub](https://github.com/gologinapp/gologin-mcp)
+
+## Modèles et catalogue des appareils (API)
+
+Lorsque vous créez un profil Cloud Android, vous pouvez choisir un modèle de téléphone précis ou laisser Gologin en choisir un pour vous (**N'importe quel modèle**).
+
+**Choisir un modèle précis.** Les modèles que vous pouvez choisir sont listés dans le catalogue d'appareils :
+
+```
+GET /api/workspace/device-catalog
+```
+
+Seuls les modèles de cette liste peuvent être demandés explicitement lors de la création d'un profil.
+
+**N'importe quel modèle.** Gologin choisit un modèle au hasard dans un ensemble d'appareils plus large. Cet ensemble comprend des modèles qui ne figurent pas dans le catalogue. Ces téléphones fonctionnent normalement, mais vous ne pourrez pas demander explicitement ce modèle par la suite.
+
+**Pourquoi certains modèles ne figurent pas dans le catalogue.** Un modèle n'est ajouté au catalogue que lorsque nous disposons de suffisamment de profils d'appareils distincts pour lui. Sinon, tous ceux qui choisiraient ce modèle obtiendraient un téléphone identique, et les applications pourraient voir plusieurs comptes comme un seul appareil. Avec la sélection aléatoire, de telles correspondances sont rares.
+
+Ce que cela implique pour les intégrations :
+
+- Ne comptez pas sur la reproduction d'un modèle choisi au hasard. Si vous avez besoin du même modèle pour chaque profil, choisissez-le dans le catalogue.
+- Lisez le catalogue avec l'API au lieu de coder une liste en dur. Nous ajoutons régulièrement de nouveaux modèles.
 
 ## Voir aussi
 

@@ -1,6 +1,6 @@
 ---
 title: "Qu'est-ce que Cloud Android"
-description: "Exécutez de vrais téléphones Android dans le cloud depuis Gologin : qui peut l'utiliser, limites, comment lancer un téléphone, sauvegardes, suppression d'un téléphone et proxys."
+description: "Exécutez de vrais téléphones Android dans le cloud depuis Gologin : qui peut l'utiliser, limites, comment lancer un téléphone, choix d'un appareil, sauvegardes, suppression d'un téléphone et proxys."
 ---
 
 **Cloud Android** vous permet d'exécuter de vrais téléphones Android dans le cloud, sans avoir besoin d'un téléphone physique. Chaque profil Cloud Android est un téléphone distinct avec ses propres applications et ses propres données, ce qui vous permet de travailler avec des applications mobiles (par exemple Instagram) de la même manière qu'avec des profils de navigateur. Cloud Android fonctionne aussi bien dans l'application de bureau Gologin que dans le navigateur.
@@ -13,16 +13,20 @@ Ce que vous obtenez avec chaque téléphone :
 - Des sauvegardes automatiques des applications, des identifiants de connexion et des données entre les lancements
 - Une application d'IA intégrée qui génère des vidéos et des images directement sur le téléphone
 
-## Qui peut l'utiliser
+## Qui peut l'utiliser et limites
 
-Cloud Android est gratuit pour tous les forfaits payants de Gologin. Pendant l'essai gratuit, il n'est disponible que si vous vous êtes inscrit avec Google.
-
-| | Téléphones en cours d'exécution simultanée | Limite de temps |
+| Forfait | Profils Cloud Android | Temps |
 | --- | --- | --- |
 | Essai (inscription avec Google uniquement) | 1 | 5 minutes au total |
-| Forfaits payants | 1 | 1 heure par session |
+| Tout forfait payant | 1 | 1 heure par session |
 
-Une fois le temps écoulé, la session se termine automatiquement et vos données sont enregistrées. Les forfaits payants n'ont pas de limite mensuelle : vous pouvez démarrer une nouvelle session immédiatement.
+**Essai.** Pendant l'essai, Cloud Android n'est disponible que si vous vous êtes inscrit avec Google. Vous disposez de 5 minutes au total.
+
+**Forfaits payants.** Chaque session dure jusqu'à 1 heure. Ensuite, la session se termine automatiquement. Vos données sont enregistrées et vous pouvez relancer le téléphone.
+
+### Partager des profils Cloud Android (bientôt disponible)
+
+Vous pouvez partager un profil Cloud Android avec d'autres utilisateurs de Gologin, de la même manière que les profils de navigateur.
 
 ## Créer et exécuter un profil Cloud Android
 
@@ -30,12 +34,25 @@ Une fois le temps écoulé, la session se termine automatiquement et vos donnée
 
 1. Cliquez sur **Cloud Android** dans le menu de gauche.
 2. Cliquez sur **Ajouter un profil Android**.
-3. Configurez les proxys et les autres paramètres.
-3. Cliquez sur **Exécuter** sur le profil. Le premier lancement prend **jusqu'à 15 secondes**, les lancements suivants **jusqu'à 2 minutes** (environ 75 secondes en général).
-4. Lorsque le profil est en **course**, cliquez sur **Voir** pour ouvrir la fenêtre du téléphone.
-5. Pour terminer, cliquez sur **Arrêter**.
+3. Choisissez la version d'Android et le modèle de téléphone, ou laissez **N'importe quel modèle** (bientôt disponible).
+4. Configurez le proxy et les autres paramètres.
+5. Cliquez sur **Exécuter** sur le profil. Le démarrage d'un téléphone peut prendre **jusqu'à 2 minutes**.
+6. Lorsque le profil est en **course**, cliquez sur **Voir** pour ouvrir la fenêtre du téléphone.
+7. Pour terminer, cliquez sur **Arrêter**.
 
 Le nombre de téléphones en cours d'exécution est affiché en haut de la page (**Actuellement en course**).
+
+## Choisir un appareil (bientôt disponible)
+
+Lorsque vous créez un profil, vous pouvez choisir la version d'Android (15 ou 16) et le modèle de téléphone. Si vous n'avez pas besoin d'un modèle précis, laissez **N'importe quel modèle** et Gologin en choisit un pour vous.
+
+<Warning>
+  Le modèle et la version sont fixés à la création du profil. Les modifier ensuite crée un autre appareil avec un profil vide.
+</Warning>
+
+**Empreinte d'appareil réaliste.** Chaque téléphone utilise une empreinte réaliste qui correspond à son modèle : résolution d'écran, densité de pixels et autres paramètres de l'appareil. Pour les applications et les sites web, il ressemble à un vrai téléphone de ce modèle, et non à un émulateur.
+
+Pour la liste des modèles que vous pouvez choisir avec l'API, consultez [Modèles et catalogue des appareils](/fr/cloud-android/automation#modèles-et-catalogue-des-appareils-api).
 
 ## Utiliser le téléphone
 
@@ -57,13 +74,13 @@ Chaque profil Cloud Android est sauvegardé automatiquement. Les applications in
 
 ## Supprimer un téléphone
 
-Lorsque vous supprimez un profil Cloud Android, toutes ses données sont définitivement effacées du stockage, y compris les fichiers, les données des applications et les identifiants de connexion enregistrés. La suppression complète prend de 5 à 30 jours.
+Lorsque vous supprimez un profil Cloud Android, toutes ses données sont définitivement effacées du stockage, y compris les fichiers, les données des applications et les identifiants de connexion enregistrés. La suppression complète prend de 5 à 30 jours, selon la file d'attente de suppression.
 
 ## Proxys
 
 Les téléphones Cloud Android fonctionnent sur les serveurs de Gologin. Sans proxy, les sites web et les applications voient donc l'adresse IP du serveur, et non la vôtre. Ajoutez un proxy au profil de la même manière que pour les profils de navigateur : tous les types de proxy sont pris en charge, y compris les proxys Gologin et les vôtres. Les proxys mobiles paraissent les plus naturels pour un téléphone, mais tous les types fonctionnent.
 
-**Le téléphone s'adapte à votre proxy.** Le fuseau horaire, la localisation GPS et la langue du système sont définis automatiquement selon le pays de votre proxy, afin que le téléphone soit cohérent avec son adresse IP. La langue de l'interface est l'anglais par défaut.
+**Le téléphone s'adapte à votre proxy.** Le fuseau horaire, la localisation GPS et la langue du système sont définis automatiquement selon le pays de votre proxy, afin que le téléphone soit cohérent avec son adresse IP. La langue de l'interface est l'anglais par défaut. Vous pouvez modifier chacun de ces éléments dans les paramètres du profil.
 
 **Changer le proxy d'un téléphone en cours d'exécution.** Vous pouvez changer le proxy d'un profil pendant que le téléphone fonctionne. Le nouveau proxy s'applique sans redémarrage complet.
 
