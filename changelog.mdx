@@ -9,6 +9,27 @@ hidden: true
 
 export const ChangelogBoard = () => {
   const RAW = `
+2026-12|Dec 21|App 4.53.2|desktop|New|"Stop profiles and log out" button|When you log out with |running profiles|, the app can stop them and save session data first.|browser-profiles/profile-management/creating-and-launching-profiles
+2026-12|Dec 21|App 4.53.2|desktop|Improved|Shared profiles and an expired owner subscription||Shared profiles| can no longer be launched when the owner's subscription has expired. A message tells you to contact the owner.|general/team-collaboration/sharing-profiles
+2026-12|Dec 21|App 4.53.2|desktop|Fixed|Restored profiles keep their place||Restored profiles| return to their original place in the profile list.|browser-profiles/profile-management/profile-sorting
+2026-12|Dec 21|App 4.53.2|desktop|Fixed|Invoices for add-ons without an active plan||Invoices| are now generated for add-on purchases when the workspace has no active plan.|general/account-and-billing/invoices
+2026-12|Dec 21|App 4.53.2|desktop|Fixed|Support chat on the checkout page|The checkout page shows the |support chat| again instead of a Telegram button.|
+2026-12|Dec 21|App 4.53.2|desktop|Fixed|Sidebar banner carousel with long titles|The |banner carousel| in the sidebar no longer overflows on long titles.|
+2026-12|Dec 19|Android app 3.6.157|android|New|Delete your account from the app|You can now |delete your account| directly in the Android app.|account-and-app-settings
+2026-12|Dec 19|Android app 3.6.157|android|New|App lock|Protect the Android app with |App lock|.|account-and-app-settings
+2026-12|Dec 19|Android app 3.6.157|android|Improved|New Settings page|The |Settings page| has a new design.|account-and-app-settings
+2026-12|Dec 19|Android app 3.6.157|android|Improved|New quick profile creation||Quick profile creation| has a new design.|creating-and-managing-profiles
+2026-12|Dec 19|Android app 3.6.157|android|Improved|Easier team invitations|Inviting |members to your workspace| is now easier.|account-and-app-settings
+2026-12|Dec 19|Android app 3.6.157|android|Fixed|Install and update next to the standalone Orbita app|The app installs and updates correctly when the standalone |Orbita app| is already on the device.|gologin-android-overview
+2026-12|Dec 19|Android app 3.6.157|android|Fixed|Changing the account email|Fixed errors when |changing the account email|.|account-and-app-settings
+2026-12|Dec 19|Android app 3.6.157|android|Fixed|Notifications at the profile limit|Fixed the notifications shown when the |profile creation limit| is reached.|creating-and-managing-profiles
+2026-12|Dec 17|Connected Accounts v2026.12.17.1-3|accounts|New|Message attachments in LinkedIn conversations|Incoming images, files and voice messages now show up in the |inbox| and in the API. You can send files up to 20 MB per message.|ai/connected-accounts
+2026-12|Dec 17|Connected Accounts v2026.12.17.1-3|accounts|New|Sync modes|Besides live sync, an account can now sync on an |interval| (every 30 min to 4 h) or not at all.|ai/connected-accounts
+2026-12|Dec 17|Connected Accounts v2026.12.17.1-3|accounts|New|Online hours|Choose the days and hours, in the account's time zone, when an account |syncs in the background|.|ai/connected-accounts
+2026-12|Dec 17|Connected Accounts v2026.12.17.1-3|accounts|Improved|Simpler account connection|Connecting an account no longer asks about sync. A popup shows how the account syncs and links to the |Sync & online hours| panel.|ai/connected-accounts
+2026-12|Dec 17|Connected Accounts v2026.12.17.1-3|accounts|Improved|Cookie export hint|The cookie connect form now explains how to |export cookies| with CookieManager.|ai/connected-accounts
+2026-12|Dec 17|Connected Accounts v2026.12.17.1-3|accounts|Fixed|Sign-in with approval in the LinkedIn app||Connecting an account| with approval in the LinkedIn app works again.|ai/connected-accounts
+2026-12|Dec 17|Connected Accounts v2026.12.17.1-3|accounts|Fixed|More reliable connection with cookies|The whole |cookie export| now reaches the account.|ai/connected-accounts
 2026-12|Dec 15|App 4.49.0|desktop|New|New Year offers|Free users get a discount on the Professional plan, and monthly subscribers get a bonus for switching to |annual billing|.|general/account-and-billing/pricing
 2026-12|Dec 15|App 4.49.0|cbrowser|New|Annual billing for Cloud Browser limits|The Upgrade Cloud Browsing Limits window now lets you pay for |extra hours and launches| annually.|upgrading-cloud-browser-limits
 2026-12|Dec 15|App 4.49.0|desktop|New|Mobile pricing page in the web app|The |pricing page| in the web app now has a mobile version.|general/account-and-billing/pricing
@@ -418,6 +439,7 @@ export const ChangelogBoard = () => {
     cloud: ['Cloud Android', '#8B5CF6'],
     cbrowser: ['Cloud Browser', '#EC4899'],
     ai: ['AI Assistant', '#EF4444'],
+    accounts: ['Connected Accounts', '#0D9488'],
   };
   const TYPES = ['New', 'Improved', 'Fixed'];
   const [prod, setProd] = useState('all');
